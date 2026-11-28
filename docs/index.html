@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melorb 弥洛：免费 DAW，AI 编曲和直播调音台软件</title>
+  <meta name="description" content="Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件：能编曲、录音、混音，带降噪，支持 ASIO®、VST3、MIDI，也能让 MCP 的 AI 接入编曲。">
+  <meta name="keywords" content="Melorb,弥洛,免费 DAW,AI 编曲,直播调音台,直播声卡 软件,降噪,ASIO,VST3,MCP,AI 音乐工作站,音频工作站,Windows 音乐软件">
+  <meta name="author" content="Mint">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="theme-color" content="#e6eff8">
+  <link rel="canonical" href="https://link2theworld.github.io/melorb-app/">
+  <link rel="alternate" hreflang="zh-CN" href="https://link2theworld.github.io/melorb-app/">
+  <link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/">
+  <link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://link2theworld.github.io/melorb-app/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Melorb">
+  <meta property="og:title" content="Melorb 弥洛：免费 DAW，AI 编曲和直播调音台软件">
+  <meta property="og:description" content="Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件：能编曲、录音、混音，带降噪，支持 ASIO®、VST3、MIDI，也能让 MCP 的 AI 接入编曲。">
+  <meta property="og:url" content="https://link2theworld.github.io/melorb-app/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:image" content="https://link2theworld.github.io/melorb-app/assets/img/og-zh.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Melorb 1.0.0 公开测试版：Windows 上免费的音乐工作站，图中是 DAW 外观的编曲页">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Melorb 弥洛：免费 DAW，AI 编曲和直播调音台软件">
+  <meta name="twitter:description" content="Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件：能编曲、录音、混音，带降噪，支持 ASIO®、VST3、MIDI，也能让 MCP 的 AI 接入编曲。">
+  <meta name="twitter:image" content="https://link2theworld.github.io/melorb-app/assets/img/og-zh.png">
+  <meta name="twitter:image:alt" content="Melorb 1.0.0 公开测试版：Windows 上免费的音乐工作站，图中是 DAW 外观的编曲页">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://link2theworld.github.io/melorb-app/#website",
+      "url": "https://link2theworld.github.io/melorb-app/",
+      "name": "Melorb（弥洛）",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "ko"
+      ],
+      "publisher": {
+        "@id": "https://link2theworld.github.io/melorb-app/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://link2theworld.github.io/melorb-app/#author",
+      "name": "Mint",
+      "alternateName": "YUSUHAO",
+      "url": "https://github.com/Link2theWorld",
+      "sameAs": [
+        "https://github.com/Link2theWorld"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://link2theworld.github.io/melorb-app/#webpage",
+      "url": "https://link2theworld.github.io/melorb-app/",
+      "name": "Melorb 弥洛：免费 DAW，AI 编曲和直播调音台软件",
+      "description": "Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件：能编曲、录音、混音，带降噪，支持 ASIO®、VST3、MIDI，也能让 MCP 的 AI 接入编曲。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://link2theworld.github.io/melorb-app/#website"
+      },
+      "about": {
+        "@id": "https://link2theworld.github.io/melorb-app/#software"
+      },
+      "author": {
+        "@id": "https://link2theworld.github.io/melorb-app/#author"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://link2theworld.github.io/melorb-app/assets/img/og-zh.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-11-28"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://link2theworld.github.io/melorb-app/#software",
+      "name": "Melorb",
+      "alternateName": "弥洛",
+      "url": "https://link2theworld.github.io/melorb-app/",
+      "description": "Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件。你可以在窗口里播放、编辑和录制歌曲，支持 MCP 的 AI agent 也能通过 melorb_mcp.exe 接入，和人一起编曲、混音、录音。",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Digital audio workstation, AI-agent music production, live-streaming audio mixer",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Windows 10 或 11 x64；Microsoft Edge WebView2 运行时；按应用捕获需要 Windows 11 或 Windows 10 build 20348 及以上",
+      "featureList": [
+        "AI agent 通过 MCP（melorb_mcp.exe）编曲：54 个工具、音符文本、五类乐器、46 种整批生效并可撤销的编辑操作",
+        "编曲页：实时播放、编辑、把声卡和 MIDI 录进时间线、VST3 乐器和效果、导出 WAV 和 FLAC",
+        "16 种内置效果、侧链、总线与发送、自动化、离线渲染、响度与频谱分析",
+        "直播调音台：Stream 与 Monitor 输出、按应用捕获、独立闪避、VocalFlex、降噪",
+        "声卡：ASIO 与 WASAPI，以及把几张声卡的设备合在一起用的多设备声卡"
+      ],
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "ko"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": "https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe",
+      "installUrl": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1",
+      "releaseNotes": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1",
+      "screenshot": [
+        "https://link2theworld.github.io/melorb-app/assets/img/daw-zh.webp",
+        "https://link2theworld.github.io/melorb-app/assets/img/song-zh.webp",
+        "https://link2theworld.github.io/melorb-app/assets/img/mix-zh.webp"
+      ],
+      "author": {
+        "@id": "https://link2theworld.github.io/melorb-app/#author"
+      },
+      "publisher": {
+        "@id": "https://link2theworld.github.io/melorb-app/#author"
+      },
+      "copyrightHolder": {
+        "@id": "https://link2theworld.github.io/melorb-app/#author"
+      },
+      "sameAs": [
+        "https://github.com/Link2theWorld/melorb-app"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://link2theworld.github.io/melorb-app/#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Melorb 是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（例如 Claude Code）通过 melorb_mcp.exe 接入，和你一起编曲、混音、录音。1.0.0 是公开测试版。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 免费吗？用什么协议？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Melorb 免费下载、免费使用，个人和商业用途都可以。它是闭源的免费软件，版权归 YUSUHAO 所有，按它自己的最终用户许可发布：不允许修改、反编译或逆向，也不允许再分发。许可全文是安装文件夹和发布仓库里的 LICENSE 文件。以后可能推出部分付费的增值功能，现在还没有定价。第三方声音库有各自的许可，入门包用到的是 CC0、CC BY 和 MIT。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 能放心运行吗？为什么 Windows 弹出 SmartScreen 警告？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Melorb 1.0.0 的安装包和免安装压缩包没有代码签名，所以和所有未签名的程序一样，会触发 Windows SmartScreen 的警告。请只从 Melorb 的发布页下载，用 PowerShell 的 Get-FileHash 核对 SHA-256 和 SHA256SUMS.txt 一致，再点“更多信息”和“仍要运行”。校验值能说明文件完整、和发布页上的是同一个，说明不了是谁构建的，那要靠代码签名。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么下载和安装 Melorb？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.1，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 需要什么系统？有 macOS 版吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Melorb 需要 Windows 10 或 11（x64）和 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows N 和 KN 版要先装“媒体功能包”。按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。没有 macOS 版：代码里留着 CoreAudio 分支，但从没在 Mac 上编译或运行过。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "哪些 AI 客户端能接入 Melorb？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "任何支持 MCP 的客户端都可以登记 melorb_mcp.exe。文档里点名的是 Claude Code 和 Antigravity，Melorb 窗口里的乐队栏能按名字认出 Claude、Codex、Gemini 和 Grok。需要说明的是，还没有人在真实客户端里从头到尾手动跑过一遍，目前只有脚本和自动化测试里的模拟客户端连过。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 会一句话生成整首歌吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。Melorb 不含文生音乐模型，这是有意的设计：AI agent 用的是和人一样的工具，写音符、选乐器、挂效果、渲染、量响度。每一步都留在工程里，你看得到，也改得动。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 会不会乱改我的直播或文件？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "你没放行的东西它碰不到。agent 只能读写你用 --work 指定的文件夹和录音文件夹，路径先解析成最终路径再检查。它不能改声卡、输出声道、捕获哪个应用，也不能增删音源。只有你用 --agent 启动 Melorb，它才能碰直播机架。每次改动窗口里都有提示，通知区域图标可以随时停止 AI 录音或关闭 AI 入口。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 里的 ASIO® 和 WASAPI 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ASIO 延迟最低，但一张声卡通常同一时间只能给一个软件用；WASAPI 可以和别的软件共用声卡，延迟更大。Melorb 1.0.0 的设备页有一个切换按钮：选 ASIO 时，有 ASIO 驱动的声卡会经驱动以 128 帧打开，驱动被别的程序占着就退回 WASAPI。ASIO 是 Steinberg Media Technologies GmbH 的注册商标。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 能同时用一个声卡接口的好几路输出吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能，在 WASAPI 模式下。Windows 会把很多声卡接口列成几个两声道设备，Melorb 把同一张卡的所有设备合成一张卡用，每一对输出和每个输入都能用；还能再加别的卡的设备，最多 8 个。在测试机上，附加输出多约 43 到 47 ms 的延迟，附加输入多约 33 ms；这不是低延迟的路，低延迟要用 ASIO。只在一台机器、48 kHz 下测过。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 里能用自己的 VST3 插件吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能。VST3 效果器可以用在直播机架和歌曲里，VST3 乐器可以用在歌曲里。每个插件在自己的进程中运行，崩溃或卡死不会拖垮 Melorb。真实的第三方乐器和它们在歌里的编辑器窗口还没有试过。VST 是 Steinberg Media Technologies GmbH 的商标。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 能给麦克风降噪吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能，用内置的 min0ise 降噪（自身不加延迟），或者用低延迟的 SpeexDSP。min0ise 支持 44.1 和 48 kHz。它在测试集和一张声卡上量过，但还没有人在 Melorb 里听过效果。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 现在有什么还不能用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "没有人认真听过任何输出；没有在真实的 MCP 客户端里手动跑过；只在一张物理声卡上测过；硬件 MIDI 键盘和歌里的第三方 VST3 乐器没试过；录音的落点没有验证。没有文生音乐、音高修正、MP3 和 Opus 导出，也没有 macOS 版。完整清单见“现状”一节。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Melorb 是谁做的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Melorb 由个人开发者 YUSUHAO（也叫 Mint）开发，版权归 YUSUHAO 所有，GitHub 账号是 Link2theWorld。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://link2theworld.github.io/melorb-app/#howto",
+      "name": "把 AI agent 接到 Melorb 并做一首歌",
+      "description": "装好 Melorb，在 MCP 客户端里登记 melorb_mcp.exe，让 agent 在 Melorb 里编曲、渲染、分析并修改。",
+      "inLanguage": "zh-CN",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "melorb_mcp.exe"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "MCP client"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "安装 Melorb",
+          "text": "在下载一节拿安装包或免安装压缩包。免费，装好就能用。",
+          "url": "https://link2theworld.github.io/melorb-app/#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "登记 melorb_mcp.exe",
+          "text": "它和 melorb_host.exe 在同一个文件夹。下面是 Claude Code 等客户端的配置写法，路径换成你自己的。--work 可以写多个。",
+          "url": "https://link2theworld.github.io/melorb-app/#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "可选：装声音库",
+          "text": "自己运行脚本。Melorb 本身不下载任何东西。默认装 16 个库，下载约 336.5 MiB，许可是 CC0、CC BY 和 MIT。没有声音库时，SFZ 和 SoundFont 乐器没有声音可用，内置合成器和鼓机不受影响。",
+          "url": "https://link2theworld.github.io/melorb-app/#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "可选：用直播机架",
+          "text": "要让 agent 调直播机架、录分轨，或者播放、录制歌曲，用 --agent 启动 Melorb 窗口。不带这个参数，agent 碰不到窗口里的机架。",
+          "url": "https://link2theworld.github.io/melorb-app/#setup"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="Melorb"><svg class="mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="25" cy="32" r="17" fill="#2f6fb5" fill-opacity=".85"/><circle cx="39" cy="32" r="17" fill="#b83a73" fill-opacity=".8"/></svg><span class="wordmark">Melorb</span></a>
+    <nav class="nav" aria-label="页面导航"><ul><li><a href="#download">下载</a></li><li><a href="#how">AI 怎么做歌</a></li><li><a href="#song">窗口里做歌</a></li><li><a href="#arrange">编曲</a></li><li><a href="#mix">混音</a></li><li><a href="#record">录音与剪辑</a></li><li><a href="#limits">AI 的边界</a></li><li><a href="#live">直播调音台</a></li><li><a href="#devices">声卡</a></li><li><a href="#setup">接入 AI</a></li><li><a href="#status">现状</a></li><li><a href="#faq">常见问题</a></li></ul></nav>
+    <a class="lang" href="en/" hreflang="en" lang="en" title="Read this page in English">English</a>
+    <a class="lang" href="ko/" hreflang="ko" lang="ko" title="한국어로 읽기">한국어</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h-top">
+  <div class="wrap">
+    <p class="eyebrow">免费 · 公开测试版 · Windows</p>
+    <h1 id="h-top"><span class="nb">Melorb（弥洛）：</span><span class="nb">免费的</span><span class="nb">音乐工作站</span><span class="nb">和直播调音台</span></h1>
+    <p class="definition">Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（如 Claude Code）也能经 melorb_mcp.exe 接入，用和人一样的工具编曲、混音、录音。1.0.0 是公开测试版。</p>
+    <p class="cta">
+      <a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe" rel="noopener">下载安装包（Windows）</a>
+      <a class="btn" href="#download">全部下载和校验</a>
+      <a class="btn" href="#setup">接入你的 AI agent</a>
+    </p>
+    <p class="note">公开测试版，适用于 Windows 10 和 11（x64）。文件没有做代码签名，Windows SmartScreen 会提示风险：先核对 SHA-256，再点“更多信息”，然后点“仍要运行”。</p>
+    <p class="updated">1.0.0 公开测试版 · 更新于 <time datetime="2026-11-28">2026-11-28</time></p>
+    <figure class="shot paper" data-tape="stripes">
+      <img src="assets/img/daw-zh.webp" alt="Melorb 的编曲页，DAW 外观：顶部是播放、停止、循环的走带条和录音、MIDI 控件，时间线上有鼓、贝斯、和弦垫、主音和采样循环五条轨，右侧是 AI 改动的记录，底部是设备链" width="1200" height="750" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption>编曲页的 DAW 外观。这是浏览器预览里的演示歌《夜行列车》：播放是模拟的，数字是编的。</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="facts" aria-label="数字一览">
+  <div class="wrap">
+    <ul>
+      <li data-tape="stripes"><b>54</b><span>个 MCP 工具</span></li>
+      <li data-tape="dots"><b>46</b><span>种歌曲编辑操作</span></li>
+      <li data-tape="checks"><b>16</b><span>种内置效果</span></li>
+      <li data-tape="zigzag"><b>5</b><span>类乐器音源</span></li>
+      <li data-tape="solid"><b>16</b><span>轨 AI 分轨录音</span></li>
+      <li data-tape="plain"><b>180</b><span>秒回溯录音</span></li>
+    </ul>
+  </div>
+</section>
+<section class="block" id="download" aria-labelledby="h-download">
+  <div class="wrap">
+    <h2 id="h-download">下载 Melorb 1.0.0（公开测试版）</h2>
+    <p class="lead">Melorb 免费。1.0.0 是公开测试版：功能做完了也测过，但有几部分没在真实硬件上跑过，也没人认真听过（见下面的“现在的状态”）。直接装安装包，不想安装就用免安装的压缩包。</p>
+    <ul class="downloads">
+      <li class="paper" data-tape="stripes"><h3>安装包</h3><p>只装给当前 Windows 用户，装在本地应用数据文件夹，不需要管理员权限。不装驱动，不改 Windows 的音频设置；卸载时保留你的设置、歌曲和录音。安装向导是英文的，Melorb 本身有中文、英文和韩文。</p><p><a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe" rel="noopener">Melorb-1.0.0-win64-setup.exe</a></p></li>
+      <li class="paper" data-tape="dots"><h3>免安装压缩包</h3><p>解压到哪里都行，运行 melorb_host.exe。文件和安装包里的一样。Melorb 仍会把设置和日志放在你的用户文件夹（本地应用数据）里。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip" rel="noopener">Melorb-1.0.0-win64-portable.zip</a></p></li>
+      <li class="paper" data-tape="checks"><h3>校验文件</h3><p>两个文件的 SHA-256，用来确认你下载的文件完整、没被改过。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a></p></li>
+    </ul>
+    <p class="links-row"><a href="https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1" rel="noopener">发布页和更新说明</a> · <a href="https://github.com/Link2theWorld/melorb-app/releases" rel="noopener">全部版本</a> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的 Melorb 发布仓库</a></p>
+    <div class="paper warn" data-tape="solid">
+      <h3 id="smartscreen">Windows 会提示风险：这些文件没有代码签名</h3>
+      <p>这些文件没有做代码签名，运行安装包或 melorb_host.exe 时，Microsoft Defender SmartScreen 多半会弹出“Windows 已保护你的电脑”。没有签名的程序都会这样。如果文件是从上面的发布页下载的、SHA-256 也对得上，就这样继续：</p>
+      <ol class="plain">
+        <li>在蓝色的窗口里点“更多信息”。</li>
+        <li>再点“仍要运行”。</li>
+        <li>用免安装压缩包时，第一次启动 melorb_host.exe，Windows 可能再问一次同样的问题。</li>
+      </ol>
+      <p>校验值只能说明文件和发布页上的是同一个、传输中没有损坏，说明不了是谁构建的。这正是代码签名才能补上的，这个测试版没有签名。</p>
+    </div>
+    <h3 class="after" id="verify">运行之前先核对 SHA-256</h3>
+    <p>在 PowerShell 里，进到下载文件的文件夹，算出文件的哈希值，和 SHA256SUMS.txt 里对应的那一行比较，两者必须一模一样。</p>
+    <figure class="code" id="code-verify"><figcaption>PowerShell</figcaption><pre><code>Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt</code></pre></figure>
+    <p>免安装压缩包也一样，对照 SHA256SUMS.txt 里它自己的那一行。</p>
+    <div class="paper" data-tape="plain">
+      <h3>系统要求</h3>
+      <ul class="plain">
+        <li>Windows 10 或 11，64 位（x64）。没有 macOS 版。</li>
+        <li>窗口需要 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows 10 上缺了的话，安装程序会提示，但不会替你下载。</li>
+        <li>Windows N 和 KN 版要先装“媒体功能包”，否则 Melorb 启动不了。</li>
+        <li>按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="block" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how">怎么和 AI 一起做一首歌</h2>
+    <p class="lead">你说想要什么，agent 用 Melorb 的工具动手，你在旁边看着，不满意就退回。</p>
+    <ol class="cards" aria-label="四个步骤">
+      <li class="paper" data-tape="dots"><h3>登记 melorb_mcp.exe</h3><p>在 Claude Code 等支持 MCP 的客户端里登记 <code>melorb_mcp.exe</code>，用 <code>--work</code> 指定 agent 能碰的文件夹。这一步由你自己做，Melorb 不会改任何客户端的配置。</p></li>
+      <li class="paper" data-tape="checks"><h3>说出你要什么</h3><p>像对一位编曲师那样说：写一首 124 BPM、A 小调的小样，鼓、贝斯、和弦垫、主音各一条轨。</p></li>
+      <li class="paper" data-tape="zigzag"><h3>agent 动手</h3><p>agent 用 <code>melorb_song_new</code> 建歌，用 <code>melorb_song_edit</code> 一批批写音符、选乐器、加效果，用 <code>melorb_song_render</code> 渲染，再用 <code>melorb_song_analyze</code> 量响度和频谱。不满意就回去改。</p></li>
+      <li class="paper" data-tape="solid"><h3>你来看，也能退回</h3><p>每一批改动整批生效或整批不生效，旧版本存进工程的 history 文件夹，<code>melorb_song_undo</code> 退回一步。编曲页显示 agent 做过的改动和渲染出的版本。</p></li>
+    </ol>
+    <figure class="shot paper narrow" data-tape="zigzag">
+      <img src="assets/img/song-zh.webp" alt="Melorb 的编曲页，Mint 外观：鼓、贝斯、和弦垫、主音和采样循环五条轨，总输出的混音泡泡和发送线，右侧是两个渲染出的版本；标签写着“只读：AI 来改，你在这里看”" width="1200" height="750" loading="lazy" decoding="async">
+      <figcaption>编曲页的 Mint 外观是只读的：AI 来改，你在这里看。浏览器预览里的演示工程。</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="block" id="song" aria-labelledby="h-song">
+  <div class="wrap">
+    <h2 id="h-song">在窗口里播放、编辑和录制歌曲</h2>
+    <p class="lead">做音乐不一定要有 AI agent：编曲页的 DAW 外观就是一条能播放、能编辑、能录音的时间线。</p>
+    <ul class="specs">
+        <li><strong>实时播放。</strong>歌曲作为直播机架里一个叫 Song 的音源出声，默认只进 Monitor，有播放、停止、定位、循环和总输出的响度表。</li>
+        <li><strong>动手编辑。</strong>在时间线上改音符和片段，能撤销、重做，还有自动化和控制器泳道、标记和段落。</li>
+        <li><strong>录进时间线。</strong>声卡输入和 MIDI 键盘都能录，有预备拍、节拍器和插入范围。循环录音会留下好几个 take，你挑出满意的几段拼成一条（合成，comp）。</li>
+        <li><strong>VST3 乐器和效果。</strong>你已有的插件可以放进歌里。每个插件在自己的进程里运行，也能打开插件自己的编辑器窗口。</li>
+        <li><strong>混音台和导出。</strong>混音台视图，效果链里有侧链、多段压缩、立体声工具、瞬态塑形和线性相位均衡；导出 WAV 或 FLAC，并按目标响度收尾。</li>
+        <li><strong>五个起步模板。</strong>四个和弦一段鼓、流行、电子、管弦乐草图、独奏钢琴。它们只用内置合成器和鼓机，不装音色包也能用。</li>
+        <li><strong>你的语言。</strong>窗口（含简单模式）有中文、英文和韩文。</li>
+      </ul>
+  </div>
+</section>
+<section class="block" id="arrange" aria-labelledby="h-arrange">
+  <div class="wrap">
+    <h2 id="h-arrange">编曲：agent 在工程里写音符、选乐器</h2>
+    <p class="lead">编曲在一个 .melorb 工程文件夹里完成：agent 用音符文本写旋律、鼓点和低音，给每条轨挑一种乐器，一批改动一次生效。</p>
+    <div class="split">
+      <ul class="specs">
+        <li><strong>五类乐器。</strong>内置合成器（synth）、鼓机（drumsynth）、SFZ 采样器（sfizz）、SoundFont 播放器（FluidSynth，读 SF2 和 SF3）和 VST3 乐器。采样器和 SoundFont 要先装声音库。</li>
+        <li><strong>音符像文本一样写。</strong>每行一个音符：拍、时长、音高、力度。中央 C 是 C4，# 开头是注释。</li>
+        <li><strong>工程是一个文件夹。</strong><code>&lt;名字&gt;.melorb</code> 里有 project.json、audio、renders、history。速度图可以中途变速，拍号、调，以及音量、声像、效果参数、发送量的自动化都在里面。</li>
+        <li><strong>能导入已有素材。</strong>标准 MIDI 文件（格式 0 和 1）、WAV、FLAC、MP3，也能把一次分轨录音放进歌里。</li>
+        <li><strong>46 种编辑操作，整批生效。</strong>增删音轨、写音符、改乐器、挂效果、设发送、写自动化、分组 take 并合成、打标记、量化、摇摆和人性化音符等。一批里任何一步出错，工程文件一字节不变，错误会说是第几个操作的哪个字段。</li>
+      </ul>
+      <figure class="code" id="code-notes"><figcaption>音符文本的例子</figcaption><pre><code># 拍  时长  音高  力度
+1     1/2   A2    104
+1.5   1/2   A3     90
+2     1     A2    100   # 低音</code></pre></figure>
+    </div>
+  </div>
+</section>
+<section class="block" id="mix" aria-labelledby="h-mix">
+  <div class="wrap">
+    <h2 id="h-mix">混音：每条轨一条效果链，渲染完马上量</h2>
+    <p class="lead">每条轨、每条总线和总输出各有一条效果链，离线渲染之后，agent（或你）用同一套工具测响度、看频谱，再回去调。</p>
+    <ul class="specs">
+        <li><strong>16 种内置效果，外加 VST3。</strong>十种 Mintaria Pantheon 处理器：门限 Janus、压缩 Atlas、均衡 Iris、去齿音 Medusa、人声推子 Helios、混响 Elysium、延迟 Echo、合唱 Sirens、响度最大化 Aegis、电子管饱和 Vesta。另有 24 段的 ProEQ、真峰值限制器 truepeak、多段压缩、立体声工具、瞬态塑形和线性相位均衡。</li>
+        <li><strong>侧链、总线和发送。</strong>压缩、门限（用作闪避）、人声推子和 ProEQ 的频段可以听另一条轨。推子前或推子后发送到总线，总线有自己的效果链。</li>
+        <li><strong>渲染带报告。</strong>输出母线 WAV，可选每条轨的分轨和声谱图。报告里有综合响度（LUFS）、真峰值和削波采样数。同一台机器上，同一首歌渲染两次得到逐位相同的文件。</li>
+        <li><strong>分析和母带处理给出数字。</strong>响度、频谱、立体声、速度、调和音高，估计值标明并带置信度。收尾工具能把文件做到目标响度（有流媒体、播客、广播的预设）并写成 WAV 或 FLAC，另一个工具把混音和参考曲做对比。</li>
+        <li><strong>真峰值上限靠得住。</strong>在总输出末尾放 truepeak 设上限，用 Melorb 自己的分析工具测出的真峰值不超过上限，容差 0.05 dB。</li>
+      </ul>
+  </div>
+</section>
+<section class="block" id="record" aria-labelledby="h-record">
+  <div class="wrap">
+    <h2 id="h-record">录音与剪辑：分轨、回溯，不用拼 ffmpeg 命令</h2>
+    <p class="lead">在直播机架上，agent 可以同时录最多 16 轨，每轨取干声或处理后的声音；你自己随时按 F9，存下最近 180 秒，也能在窗口里把声音录进歌里。</p>
+    <ul class="specs">
+        <li><strong>分轨录音只给 agent 用。</strong>每轨是一个音源在一个取音点的 32 位浮点立体声 WAV。取音点有两个：dry 是输入原样，processed 是音源处理链之后。所有文件从同一刻开始、一样长，take.json 记录丢帧情况。要用 <code>--agent</code> 启动 Melorb 窗口。</li>
+        <li><strong>180 秒回溯。</strong>F9 把 Stream 输出最近 180 秒的成品混音存成 WAV，Melorb 窗口在最前面时有效。agent 也能触发。</li>
+        <li><strong>整混录音。</strong>录下 Stream 输出的混音，存成立体声 WAV。</li>
+        <li><strong>音频剪辑。</strong><code>melorb_audio_edit</code> 做裁剪、淡入淡出、拼接、增益、响度归一、去静音、重采样、变速变调、声道转换、混音和切段。不覆盖原文件，也不需要工程。这些事 agent 以前多半靠拼 ffmpeg 命令，现在由 Melorb 自己做。</li>
+        <li><strong>录完直接进歌。</strong><code>melorb_song_import</code> 能把一次分轨录音里的各条干声放成音频轨，按时间对齐。窗口用 <code>--agent</code> 启动时，agent 也能自己把声音录进歌里。</li>
+      </ul>
+  </div>
+</section>
+<section class="block" id="limits" aria-labelledby="h-limits">
+  <div class="wrap">
+    <h2 id="h-limits">AI 能做什么，不能做什么</h2>
+    <p class="lead">agent 只拿到你放行的东西，做了什么你都看得到。</p>
+    <div class="cols3">
+      <div class="paper col can"><h3>能做</h3><ul class="plain">
+        <li>在你放行的文件夹里建歌、写音符、选乐器、加效果、渲染、分析、剪音频。</li>
+        <li>读歌的状态，把改动整批提交或整批放弃。</li>
+        <li>你用 <code>--agent</code> 启动窗口后，经 <code>melorb_live_set</code> 调直播机架的音量、闪避、均衡、压缩、混响等，也能播放歌曲、把声音录进歌里、打开 MIDI 输入。</li>
+      </ul></div>
+      <div class="paper col cannot"><h3>不能做</h3><ul class="plain">
+        <li>改声卡、输出声道、捕获哪个应用，增删设备，增删音源和输出。</li>
+        <li>碰放行文件夹以外的文件。路径先解析成最终路径再检查，<code>..</code>、链接和 8.3 短名都绕不出去。</li>
+        <li>覆盖已有文件。输出一律写成新文件。</li>
+        <li>不带 <code>--agent</code> 启动窗口时，碰正在直播的机架。</li>
+      </ul></div>
+      <div class="paper col see"><h3>你看得到</h3><ul class="plain">
+        <li>窗口标题写“AI 已连接”，分轨录音时写“● AI 正在分轨录音”。</li>
+        <li>界面弹出提示，例如“Claude 调整了 麦克风 1 的压缩”。</li>
+        <li>通知区域图标的右键菜单可以停止 AI 分轨录音，或关闭 AI 入口。</li>
+        <li>编曲页的 Mint 外观只读：AI 来改，你在这里看。</li>
+      </ul></div>
+    </div>
+    <figure class="shot paper narrow" data-tape="dots">
+      <img src="assets/img/band-zh.webp" alt="Melorb 混音页的左上角：侧边的乐队栏有“我”、Claude 和 Codex 三张贴纸，顶部的便利贴写着“Claude 调整了 麦克风 1 的压缩”" width="760" height="570" loading="lazy" decoding="async">
+      <figcaption>乐队栏列出连着的 AI，每次调整都有提示。</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="block" id="compare" aria-labelledby="h-compare">
+  <div class="wrap">
+    <h2 id="h-compare">Melorb、AI 音乐生成器和传统 DAW 有什么不同</h2>
+    <p class="lead">三类工具解决的是不同的事。下表只比较做法，不针对任何具体产品。</p>
+    <div class="table-wrap" role="region" aria-label="Melorb 与两类常见工具的对比" tabindex="0">
+      <table>
+        <caption>Melorb 与两类常见工具的对比</caption>
+        <thead><tr><td></td><th scope="col" class="us">Melorb</th><th scope="col">一句话生成整首歌的 AI 音乐生成器</th><th scope="col">传统 DAW</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">谁来动手</th><td class="us">你、用工具的 AI agent，或者两者一起</td><td>模型一次生成整首歌</td><td>人手工操作</td></tr>
+          <tr><th scope="row">每一步能不能看、能不能改</th><td class="us">能。每个音符、效果和电平都在工程里</td><td>通常不能，只能重新生成</td><td>能</td></tr>
+          <tr><th scope="row">产出</th><td class="us">带轨道、音符和效果链的工程，加渲染出的音频</td><td>一个成品音频文件</td><td>带轨道的工程，加导出的音频</td></tr>
+          <tr><th scope="row">在哪里运行</th><td class="us">本机</td><td>通常在云端</td><td>本机</td></tr>
+          <tr><th scope="row">是否免费</th><td class="us">免费使用，以后可能有付费的增值功能</td><td>不一定，常见的是按额度或订阅收费</td><td>多数要付费</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="block" id="live" aria-labelledby="h-live">
+  <div class="wrap">
+    <h2 id="h-live">直播调音台：Melorb 最初的用法</h2>
+    <p class="lead">Melorb 最初是直播混音软件：把游戏、音乐、语音按应用接进来，混好后送给 OBS，同时在耳机里听自己。</p>
+    <ul class="specs">
+        <li><strong>两个输出泡泡。</strong>Stream 是观众听到的，Monitor 是你自己听的。声音拖进哪个泡泡就去哪个输出，一条音源在每个输出里有自己的效果链。机架有 8 个音源、4 个输出。</li>
+        <li><strong>按应用捕获。</strong>用 Windows 的进程回环单独接游戏、音乐、语音软件的声音，应用原来的输出不受影响。</li>
+        <li><strong>每个输出独立闪避。</strong>人声一出声，同一输出里的伴奏自动让一点，各输出互不影响。VocalFlex 用一个二维控制球同时调均衡、话放染色、压缩和去齿音。</li>
+        <li><strong>降噪。</strong>内置作者自己做的人声降噪 min0ise，和 Melorb 在同一个进程里运行，自身不加延迟（报告 0 ms），可以调强度和最多压低量，还有“高频直通”：高频更通透，代价是高频噪声会留下。SpeexDSP 是低延迟的另一种选择。</li>
+        <li><strong>一键优化人声和回溯。</strong>一个按钮同时打开降噪、去嗡声、稳住音量、去齿音，不满意点撤销。F9 存下最近 180 秒。</li>
+        <li><strong>简单模式。</strong>竖屏界面，只有麦克风、伴奏、音效三路，给不想看专业参数的主播。</li>
+      </ul>
+    <div class="shots">
+      <figure class="shot paper" data-tape="zigzag">
+        <img src="assets/img/mix-zh.webp" alt="Melorb 的混音页：左边蓝色的 Stream 泡泡里有语音、麦克风 1、游戏和音乐，右边粉色的 Monitor 泡泡里有游戏和语音，底部可以添加声音" width="1200" height="750" loading="lazy" decoding="async">
+        <figcaption>混音页：两个输出泡泡。浏览器预览里的演示场景。</figcaption>
+      </figure>
+      <figure class="shot paper phone" data-tape="checks">
+        <img src="assets/img/simple-zh.webp" alt="Melorb 的简单模式：竖屏，有麦克风、伴奏和音效三张卡片，麦克风卡片里有混响、人声降噪美化和耳返开关" width="440" height="700" loading="lazy" decoding="async">
+        <figcaption>简单模式，中文界面。浏览器预览。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="block" id="devices" aria-labelledby="h-devices">
+  <div class="wrap">
+    <h2 id="h-devices">声卡：ASIO®、WASAPI 和多设备声卡</h2>
+    <p class="lead">Melorb 通过 ASIO 或 WASAPI 使用你的声卡，并显示它能估计出的延迟。ASIO 是低延迟的那条路。</p>
+    <ul class="specs">
+        <li><strong>ASIO 和 WASAPI。</strong>设备页有一个切换按钮，亮着的是真正在跑的那个。ASIO 延迟最低，但一张声卡通常只能给一个软件用；WASAPI 可以和别的软件一起用这张卡。选了 ASIO 时，有 ASIO 驱动的声卡会经驱动以 128 帧打开；驱动被别的程序占着，Melorb 先用 WASAPI，等驱动空出来再换过去。</li>
+        <li><strong>一个声卡接口同时用好几路输出。</strong>在 WASAPI 模式下，Windows 会把一个声卡接口列成好几个两声道设备。Melorb 把同一张卡的所有 Windows 设备合成一张卡用，每一对输出和每个输入都能用，还能再加别的卡的设备（包括虚拟声卡线），最多 8 个。</li>
+        <li><strong>代价是延迟。</strong>每个附加设备在自己的线程上运行，经带漂移校正的缓冲接进来，窗口在每个口上标出多出的延迟。在测试机上（48 kHz），附加输出多约 43 到 47 ms，附加输入多约 33 ms，虚拟设备多约 45 到 62 ms。这不是低延迟的路，要低延迟请用 ASIO。</li>
+        <li><strong>只在一台机器上测过。</strong>测试用的是一张 Antelope Zen Quadro 和虚拟声卡线，采样率 48 kHz。拔插声卡、采样率不同的设备、附加设备出故障的情形没有验证。</li>
+      </ul>
+    <p class="asio-mark"><img src="assets/img/asio-compatible.png" alt="ASIO Compatible 标志" width="474" height="443" loading="lazy" decoding="async"><span>ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 Steinberg Media Technologies GmbH 的注册商标。）</span></p>
+  </div>
+</section>
+<section class="block" id="setup" aria-labelledby="h-setup">
+  <div class="wrap">
+    <h2 id="h-setup">接入你的 AI agent</h2>
+    <p class="lead">装好 Melorb，在 MCP 客户端里登记 melorb_mcp.exe，就可以让 agent 开工。</p>
+    <h3 class="after">四步接上</h3>
+    <ol class="setup-steps">
+      <li id="install"><strong>安装 Melorb</strong><p>在<a href="#download">下载一节</a>拿安装包或免安装压缩包。免费，装好就能用。</p></li>
+      <li><strong>登记 melorb_mcp.exe</strong><p>它和 melorb_host.exe 在同一个文件夹。下面是 Claude Code 等客户端的配置写法，路径换成你自己的。<code>--work</code> 可以写多个。</p><figure class="code" id="code-mcp"><figcaption>MCP 客户端配置</figcaption><pre><code>{ &quot;mcpServers&quot;: { &quot;melorb&quot;: { &quot;command&quot;: &quot;C:\\path\\to\\melorb_mcp.exe&quot;, &quot;args&quot;: [&quot;--work&quot;, &quot;D:\\audio&quot;] } } }</code></pre></figure></li>
+      <li><strong>可选：装声音库</strong><p>自己运行脚本。Melorb 本身不下载任何东西。默认装 16 个库，下载约 336.5 MiB，许可是 CC0、CC BY 和 MIT。没有声音库时，SFZ 和 SoundFont 乐器没有声音可用，内置合成器和鼓机不受影响。</p><figure class="code" id="code-sounds"><figcaption>安装声音库</figcaption><pre><code>powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1</code></pre></figure></li>
+      <li><strong>可选：用直播机架</strong><p>要让 agent 调直播机架、录分轨，或者播放、录制歌曲，用 <code>--agent</code> 启动 Melorb 窗口。不带这个参数，agent 碰不到窗口里的机架。</p><figure class="code" id="code-host"><figcaption>启动窗口</figcaption><pre><code>.\melorb_host.exe --agent</code></pre></figure></li>
+    </ol>
+  </div>
+</section>
+<section class="block" id="status" aria-labelledby="h-status">
+  <div class="wrap">
+    <h2 id="h-status">1.0.0 公开测试版现在的状态</h2>
+    <p class="lead">以下是 2026-11-28 的实际情况，来自项目自己的测试和进度记录。没有写成“能用”的，就是没验证过。</p>
+    <div class="paper note-paper" data-tape="solid">
+      <ul class="plain">
+        <li><strong>公开测试版，没有代码签名。</strong>运行文件时 Windows SmartScreen 会提示风险。</li>
+        <li><strong>没有人认真听过任何输出。</strong>处理器、乐器、模板、母带处理、录音、降噪都没有。响度、频谱和速度都是量出来的数字，不代表好听。</li>
+        <li><strong>还没有在真实的 MCP 客户端里手动跑过。</strong>目前只有脚本和自动化测试里模拟的客户端连过。</li>
+        <li><strong>只在一张物理声卡上测过。</strong>真实声卡的运行用的是一张 Antelope Zen Quadro（ASIO 和 WASAPI），加虚拟声卡线。物理话筒和耳机、长时间运行、别的声卡、ASIO 上声学往返的延迟都没有测。</li>
+        <li><strong>录音的落点没有验证。</strong>真实声卡的运行里，声卡输入是数字静音，所以录音落在哪里、延迟补偿对不对都没有量过，要接一根回环线才能量。</li>
+        <li><strong>MIDI 和插件。</strong>没有用过硬件 MIDI 键盘，只测了模拟设备。第三方 VST3 乐器和它们在歌里的编辑器窗口从没跑过。扫描和运行效果器在 2026-10 用 305 个插件模块试过。</li>
+        <li><strong>min0ise 量过，没听过。</strong>在公开测试集和一张声卡上跑过，话筒是静音的。同时多个音源、64 帧缓冲、长时间运行和 96 kHz 都没测。</li>
+        <li><strong>多设备声卡是新的。</strong>只在一台机器、48 kHz 下测过。拔插声卡、在 Windows 里改名或停用设备、别的采样率、附加设备出故障都没验证。</li>
+        <li><strong>已知的限制。</strong>歌里有插件时，边播边改会切断正在响的音符和混响尾音。起播会晚约 0.1 秒。节拍器没有音量。真实声卡每次运行里有几次回调超过缓冲周期（最长 4.1 ms），原因没找到。</li>
+        <li><strong>声音库有缺口。</strong>默认套装里没有音乐会三角钢琴，也没有 Rhodes、合唱、原声贝斯和钢弦吉他。弦乐和铜管只有 General MIDI 音色。</li>
+        <li><strong>这个版本没有的。</strong>文生音乐（这是设计选择）、音高修正和自动调音、多轨对齐、卷积混响、MP3 和 Opus 导出、macOS。同一首歌被两个宿主同时修改没有保护。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="block" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq">Melorb 常见问题</h2>
+    <div class="faq-list">
+      <div class="faq-item paper"><h3>Melorb 是什么？</h3><p>Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（例如 Claude Code）通过 melorb_mcp.exe 接入，和你一起编曲、混音、录音。1.0.0 是公开测试版。</p></div>
+      <div class="faq-item paper"><h3>Melorb 免费吗？用什么协议？</h3><p>Melorb 免费下载、免费使用，个人和商业用途都可以。它是闭源的免费软件，版权归 YUSUHAO 所有，按它自己的最终用户许可发布：不允许修改、反编译或逆向，也不允许再分发。许可全文是安装文件夹和发布仓库里的 LICENSE 文件。以后可能推出部分付费的增值功能，现在还没有定价。第三方声音库有各自的许可，入门包用到的是 CC0、CC BY 和 MIT。</p></div>
+      <div class="faq-item paper"><h3>Melorb 能放心运行吗？为什么 Windows 弹出 SmartScreen 警告？</h3><p>Melorb 1.0.0 的安装包和免安装压缩包没有代码签名，所以和所有未签名的程序一样，会触发 Windows SmartScreen 的警告。请只从 Melorb 的发布页下载，用 PowerShell 的 Get-FileHash 核对 SHA-256 和 SHA256SUMS.txt 一致，再点“更多信息”和“仍要运行”。校验值能说明文件完整、和发布页上的是同一个，说明不了是谁构建的，那要靠代码签名。</p></div>
+      <div class="faq-item paper"><h3>怎么下载和安装 Melorb？</h3><p>打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.1，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。</p></div>
+      <div class="faq-item paper"><h3>Melorb 需要什么系统？有 macOS 版吗？</h3><p>Melorb 需要 Windows 10 或 11（x64）和 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows N 和 KN 版要先装“媒体功能包”。按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。没有 macOS 版：代码里留着 CoreAudio 分支，但从没在 Mac 上编译或运行过。</p></div>
+      <div class="faq-item paper"><h3>哪些 AI 客户端能接入 Melorb？</h3><p>任何支持 MCP 的客户端都可以登记 melorb_mcp.exe。文档里点名的是 Claude Code 和 Antigravity，Melorb 窗口里的乐队栏能按名字认出 Claude、Codex、Gemini 和 Grok。需要说明的是，还没有人在真实客户端里从头到尾手动跑过一遍，目前只有脚本和自动化测试里的模拟客户端连过。</p></div>
+      <div class="faq-item paper"><h3>Melorb 会一句话生成整首歌吗？</h3><p>不会。Melorb 不含文生音乐模型，这是有意的设计：AI agent 用的是和人一样的工具，写音符、选乐器、挂效果、渲染、量响度。每一步都留在工程里，你看得到，也改得动。</p></div>
+      <div class="faq-item paper"><h3>AI 会不会乱改我的直播或文件？</h3><p>你没放行的东西它碰不到。agent 只能读写你用 --work 指定的文件夹和录音文件夹，路径先解析成最终路径再检查。它不能改声卡、输出声道、捕获哪个应用，也不能增删音源。只有你用 --agent 启动 Melorb，它才能碰直播机架。每次改动窗口里都有提示，通知区域图标可以随时停止 AI 录音或关闭 AI 入口。</p></div>
+      <div class="faq-item paper"><h3>Melorb 里的 ASIO® 和 WASAPI 有什么区别？</h3><p>ASIO 延迟最低，但一张声卡通常同一时间只能给一个软件用；WASAPI 可以和别的软件共用声卡，延迟更大。Melorb 1.0.0 的设备页有一个切换按钮：选 ASIO 时，有 ASIO 驱动的声卡会经驱动以 128 帧打开，驱动被别的程序占着就退回 WASAPI。ASIO 是 Steinberg Media Technologies GmbH 的注册商标。</p></div>
+      <div class="faq-item paper"><h3>Melorb 能同时用一个声卡接口的好几路输出吗？</h3><p>能，在 WASAPI 模式下。Windows 会把很多声卡接口列成几个两声道设备，Melorb 把同一张卡的所有设备合成一张卡用，每一对输出和每个输入都能用；还能再加别的卡的设备，最多 8 个。在测试机上，附加输出多约 43 到 47 ms 的延迟，附加输入多约 33 ms；这不是低延迟的路，低延迟要用 ASIO。只在一台机器、48 kHz 下测过。</p></div>
+      <div class="faq-item paper"><h3>Melorb 里能用自己的 VST3 插件吗？</h3><p>能。VST3 效果器可以用在直播机架和歌曲里，VST3 乐器可以用在歌曲里。每个插件在自己的进程中运行，崩溃或卡死不会拖垮 Melorb。真实的第三方乐器和它们在歌里的编辑器窗口还没有试过。VST 是 Steinberg Media Technologies GmbH 的商标。</p></div>
+      <div class="faq-item paper"><h3>Melorb 能给麦克风降噪吗？</h3><p>能，用内置的 min0ise 降噪（自身不加延迟），或者用低延迟的 SpeexDSP。min0ise 支持 44.1 和 48 kHz。它在测试集和一张声卡上量过，但还没有人在 Melorb 里听过效果。</p></div>
+      <div class="faq-item paper"><h3>Melorb 现在有什么还不能用？</h3><p>没有人认真听过任何输出；没有在真实的 MCP 客户端里手动跑过；只在一张物理声卡上测过；硬件 MIDI 键盘和歌里的第三方 VST3 乐器没试过；录音的落点没有验证。没有文生音乐、音高修正、MP3 和 Opus 导出，也没有 macOS 版。完整清单见“现状”一节。</p></div>
+      <div class="faq-item paper"><h3>Melorb 是谁做的？</h3><p>Melorb 由个人开发者 YUSUHAO（也叫 Mint）开发，版权归 YUSUHAO 所有，GitHub 账号是 Link2theWorld。</p></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="cite" aria-labelledby="h-cite">
+  <div class="wrap">
+    <h2 id="h-cite">Melorb 的关键事实和引用方式</h2>
+    <p class="lead">下面每一条都能单独摘出来引用，不用带上页面的其他部分。</p>
+    <div class="paper" data-tape="plain">
+      <ul class="plain keyfacts">
+        <li>Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件，版本 1.0.0 公开测试版。</li>
+        <li>Melorb 是闭源的免费软件：免费下载和使用，版权归 YUSUHAO，不允许修改、反编译或再分发。</li>
+        <li>Melorb 运行在 Windows 10 和 11（x64）上，需要 Microsoft Edge WebView2 运行时；没有 macOS 版。</li>
+        <li>Melorb 的安装包和免安装压缩包没有代码签名，所以 Windows SmartScreen 会警告；它们的 SHA-256 在发布页的 SHA256SUMS.txt 里。</li>
+        <li>Melorb 通过 melorb_mcp.exe 提供 54 个 MCP 工具，AI agent 能用它们建歌、编辑、渲染、分析和录音。</li>
+        <li>Melorb 的每一批歌曲编辑（46 种操作）整批生效或整批不生效，一批是一个撤销步。</li>
+        <li>Melorb 有 16 种内置效果和五类乐器音源（合成器、鼓机、SFZ、SoundFont、VST3），离线渲染时带响度报告。</li>
+        <li>Melorb 支持 ASIO® 和 WASAPI；WASAPI 模式下，能把一张声卡的所有 Windows 设备和别的卡的设备合成一张卡用。</li>
+        <li>Melorb 没有文生音乐模型：AI agent 用的是和人一样的工具。</li>
+        <li>Melorb 的窗口有中文、英文和韩文。</li>
+        <li>还没有人认真听过 Melorb 的输出，Melorb 只在一张物理声卡上测过。</li>
+      </ul>
+    </div>
+    <p class="after"><strong>建议的引用写法</strong></p>
+    <p class="cite"><code>Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。https://link2theworld.github.io/melorb-app/（更新于 2026-11-28）。</code></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="links">© 2026 YUSUHAO · 免费软件，保留所有权利 · <a href="en/" hreflang="en" lang="en">English</a> · <a href="ko/" hreflang="ko" lang="ko">한국어</a></p>
+    <p>作者 <a href="https://github.com/Link2theWorld" rel="author noopener">Mint</a> · 更新于 <time datetime="2026-11-28">2026-11-28</time> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的发布</a></p>
+    <p class="small">界面截图来自 Melorb 的界面在浏览器预览里的演示数据。文中提到的 AI 客户端名称只说明接入方式，不代表与这些公司有关。</p>
+    <p class="small">ASIO 是 Steinberg Media Technologies GmbH 的注册商标。VST 是 Steinberg Media Technologies GmbH 的商标。其他产品名称是各自所有者的商标。</p>
+  </div>
+</footer>
+</body>
+</html>

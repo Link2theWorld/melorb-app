@@ -1,0 +1,55 @@
+name: Bug report / 问题反馈 / 버그 신고
+description: Something does not work in Melorb. 用起来有问题。 동작하지 않는 것이 있습니다.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Melorb 1.0.0 is a public beta. Please check the "Current status" list in the README first. English, 中文 or 한국어 is fine.
+        这是公开测试版。请先看 README 里的“现在的状态”。可以用中文、English 或 한국어 填写。
+        공개 베타입니다. 먼저 README의 "현재 상태"를 확인해 주세요. 한국어, English, 中文 모두 괜찮습니다.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 发生了什么？ / 무슨 일이 있었나요?
+      description: What you did, what you expected, what you got. 做了什么、期望什么、实际怎样。 한 일, 기대한 결과, 실제 결과.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / Windows 版本 / Windows 버전
+      description: For example Windows 11 23H2 (Settings, System, About). 例如 Windows 11 23H2（设置、系统、系统信息）。 예: Windows 11 23H2 (설정, 시스템, 정보).
+    validations:
+      required: true
+  - type: input
+    id: interface
+    attributes:
+      label: Audio interface / 声卡 / 오디오 인터페이스
+      description: Brand and model, or "built-in". 品牌和型号，或“电脑自带”。 제조사와 모델, 또는 "내장".
+    validations:
+      required: true
+  - type: dropdown
+    id: driver
+    attributes:
+      label: WASAPI or ASIO / 驱动方式 / 드라이버 방식
+      options:
+        - WASAPI
+        - ASIO
+        - Both / 都用过 / 둘 다
+        - Not sure / 不确定 / 모름
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: Content of VERSION.txt / VERSION.txt 的内容 / VERSION.txt 내용
+      description: The file is in the Melorb folder. Melorb 文件夹里的 VERSION.txt。 Melorb 폴더에 있는 VERSION.txt.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else / 其他信息 / 추가 정보
+      description: Steps to repeat it, screenshots, MCP client if any. 复现步骤、截图、用到的 MCP 客户端。 재현 방법, 스크린샷, 사용한 MCP 클라이언트.

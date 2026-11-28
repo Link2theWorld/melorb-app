@@ -1,0 +1,107 @@
+[English](README.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
+
+# Melorb: free DAW, AI music workstation and live-streaming audio mixer for Windows
+
+Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows 10 and 11. Play, edit and record songs in its window, or let an AI agent that speaks MCP, such as Claude Code, compose and mix with you. Version 1.0.0 is a public beta.
+
+Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1)
+
+## Download Melorb for Windows
+
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt): the SHA-256 of the release files.
+- [All releases](https://github.com/Link2theWorld/melorb-app/releases)
+
+**Public beta, not code-signed.** Windows SmartScreen will probably show "Windows protected your PC" when you run the installer or `melorb_host.exe`. If you downloaded from the release page and the SHA-256 matches, choose **More info**, then **Run anyway**. A checksum shows the file is intact and is the one on the release page; it does not show who built it, which only a code signature would.
+
+Check the file first, in PowerShell, in the folder you downloaded to, and compare with the matching line in `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
+```
+
+Requirements: Windows 10 or 11, 64-bit (x64); the Microsoft Edge WebView2 Runtime (included in Windows 11; on Windows 10 the installer tells you if it is missing but does not download it); Windows N and KN editions need the Media Feature Pack first; per-app audio capture needs Windows 11, or Windows 10 build 20348 or later. There is no macOS version.
+
+## Screenshots
+
+![Melorb song page in its DAW look: transport bar, recording and MIDI controls, five tracks on a timeline, a log of the AI's changes and a device chain](assets/daw-en.webp)
+
+![Melorb mix page: a blue Stream orb and a pink Monitor orb with game, music, voice chat and microphone sources](assets/mix-en.webp)
+
+Both are from the interface in a browser preview with demo data: playback is simulated and the numbers are made up.
+
+## What Melorb does
+
+**Live rack for streaming**
+- Two output orbs: Stream (what the audience hears) and Monitor (what you hear). 8 sources, 4 outputs, each source with its own effect chain per output.
+- Per-app capture of games, music and voice chat through Windows process loopback.
+- Ducking per output, VocalFlex (EQ, tube colour, compression and de-essing on one two-dimensional control), one-click voice clean-up, and a 180-second flashback on F9.
+- Noise suppression: the built-in min0ise voice denoiser (reports 0 ms delay of its own) or SpeexDSP.
+- A simple mode in a portrait window, with a microphone, a backing music and an effects lane.
+
+**Song, arrange, record**
+- Play a song in real time, edit notes and clips on a timeline, and record sound-card input and a MIDI keyboard into it, with count-in, metronome, punch range, loop recording and comping.
+- Five starter templates that need no sound pack; SFZ, SoundFont and VST3 instruments if you add them.
+- Import standard MIDI, WAV, FLAC and MP3; export WAV or FLAC finished to a target loudness.
+
+**Mixing and effects**
+- 16 built-in effect types (gate, compressor, EQ, de-esser, vocal rider, reverb, delay, chorus, loudness maximiser, tube saturation, 24-band ProEQ, true-peak limiter, multiband compressor, stereo tool, transient shaper, linear-phase EQ) plus VST3 effects, each plugin in its own process.
+- Sidechain, buses and sends, automation, offline render with a loudness report, analysis and mastering tools.
+
+**AI agents over MCP**
+- `melorb_mcp.exe` offers 54 MCP tools. An agent creates songs, writes notes as text, picks instruments, adds effects, renders, analyses and records, in batches of up to 46 kinds of edit that apply completely or not at all, with undo.
+- The agent only reaches the folders you allow, cannot change your sound card or overwrite files, and everything it does shows in the window. Melorb has no text-to-music model: the agent uses the same tools a person would.
+
+**Audio devices, multi-device card and ASIO®**
+- Choose ASIO® or WASAPI on the device page. ASIO has the lowest delay; WASAPI shares the card with other programs.
+- In WASAPI mode Melorb uses all Windows devices of one sound card together, and lets you add devices of other cards (up to 8), as one card. On the test machine an added output added about 43 to 47 ms, an added input about 33 ms and virtual devices about 45 to 62 ms: it is not the low-latency path.
+
+![ASIO Compatible logo](assets/asio-compatible.png)
+
+ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a trademark of Steinberg Media Technologies GmbH.
+
+## Quick start
+
+1. Install Melorb (or unzip the portable zip) and start it from the Start menu (or `melorb_host.exe`). The first run asks for the language: Chinese, English or Korean.
+2. Open **Settings**, then **Sound devices**, and choose your audio interface. The window says in colour whether hearing yourself is fast.
+3. To let an AI agent in, register `melorb_mcp.exe` (it sits next to `melorb_host.exe`) in your MCP client. This is your own step; Melorb never edits a client's configuration:
+
+   ```json
+   { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+   ```
+
+   `--work` is a folder the agent may use and can be repeated. To let the agent adjust the live rack or record, start the window with `melorb_host.exe --agent`.
+4. Optional sounds for the SFZ and SoundFont instruments: run `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1` yourself (16 libraries, about 336.5 MiB, CC0, CC BY and MIT). Melorb itself downloads nothing.
+
+## Current status and known limits
+
+This is a public beta. The state on 2026-11-28:
+
+- Nobody has listened critically to any output: processors, instruments, templates, mastering, recordings, noise suppression.
+- Not yet run by hand with a real MCP client; only scripts and simulated clients connected.
+- Real-hardware tests used one sound card (Antelope Zen Quadro, ASIO and WASAPI) and virtual cables. A physical microphone, long sessions, other cards and the acoustic round-trip delay were not tested.
+- Recording alignment and latency compensation are unverified (the card input was digital silence in the runs). No hardware MIDI keyboard was tried; real third-party VST3 instruments inside songs were never run.
+- The multi-device card was tested on one machine at 48 kHz. Unplugging cards, other sample rates and faulty added devices are not verified.
+- min0ise was measured on a test set and on one sound card, not listened to; many sources, 64-frame buffers and 96 kHz were not tested.
+- Known limits: with plugins in a song, editing while playing cuts sounding notes and reverb tails; playback starts about 0.1 s late; the metronome has no volume control.
+- Not in this release: text-to-music (by design), pitch correction, multitrack alignment, convolution reverb, MP3 and Opus export, macOS. The default sound pack has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar.
+
+## FAQ
+
+- **Is it free?** Yes, to download and use, for personal and commercial work. Some paid add-on features may come later; nothing is priced.
+- **Is it safe to run?** The files are not code-signed, so SmartScreen warns. Download only from this repository's release page and check the SHA-256 as above.
+- **Which AI clients connect?** Any MCP client can register `melorb_mcp.exe`; Claude Code and Antigravity are named in the documentation. None has been run by hand yet.
+- **Can I use several outputs of one audio interface at once?** Yes, in WASAPI mode (see the multi-device card above). Use ASIO when you need low delay.
+- **Does it make a whole song from one sentence?** No, by design. The agent works step by step with tools you can see and undo.
+- **Is there a macOS version?** No.
+
+More questions are answered on the website: <https://link2theworld.github.io/melorb-app/en/#faq>.
+
+## Feedback
+
+Please open an issue in this repository: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Include your Windows version, your audio interface, whether you use WASAPI or ASIO, and the content of `VERSION.txt` from the Melorb folder.
+
+## Licence
+
+Melorb is closed-source freeware, copyright YUSUHAO (Mint). It is free to use for personal and commercial work under its end-user licence (the `LICENSE` file in the release files and in this repository), which does not allow modifying, decompiling, reverse engineering or redistributing it. Third-party components keep their own licences, listed in `THIRD-PARTY-NOTICES.md`. FluidSynth ships as a replaceable `libfluidsynth-3.dll` under the LGPL-2.1-or-later; its source as used in Melorb is attached to the release as `fluidsynth-source-melorb-1.0.0.zip`, and can also be requested from the author as `LICENSE` section 4 describes.

@@ -1,0 +1,107 @@
+[English](README.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
+
+# Melorb: 무료 DAW, AI 작곡, 방송용 오디오 믹서 (Windows)
+
+Melorb(弥洛)는 Windows 10·11용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡·믹싱도 할 수 있습니다. 1.0.0은 공개 베타입니다.
+
+웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1)
+
+## Melorb 다운로드 (Windows)
+
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없습니다.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
+- [모든 릴리스](https://github.com/Link2theWorld/melorb-app/releases)
+
+**공개 베타이며 코드 서명이 없습니다.** 설치 파일이나 `melorb_host.exe`를 실행하면 Windows SmartScreen이 "Windows에서 PC를 보호했습니다" 같은 화면을 띄울 가능성이 높습니다. 릴리스 페이지에서 받은 파일이고 SHA-256 값이 일치한다면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 체크섬은 파일이 온전하고 릴리스 페이지의 파일과 같다는 것만 보여 줍니다. 누가 빌드했는지는 코드 서명이 있어야 알 수 있습니다.
+
+먼저 파일을 확인하세요. PowerShell에서 파일을 받은 폴더로 이동해 아래 명령을 실행하고, `SHA256SUMS.txt`에서 같은 파일 이름이 적힌 줄과 비교합니다.
+
+```powershell
+Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
+```
+
+시스템 요구 사항: Windows 10 또는 11, 64비트(x64). Microsoft Edge WebView2 런타임(Windows 11에는 들어 있고, Windows 10에서 없으면 설치 프로그램이 알려 주지만 내려받지는 않습니다). Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다. 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다. macOS 버전은 없습니다.
+
+## 화면
+
+![DAW 모양으로 본 Melorb 작곡 화면: 재생 컨트롤, 녹음·MIDI 컨트롤, 타임라인의 다섯 트랙, AI가 바꾼 내용의 기록, 장치 체인](assets/daw-ko.webp)
+
+![Melorb 믹싱 화면: 게임·음악·음성 채팅·마이크 소스가 들어 있는 파란 Stream 버블과 분홍 Monitor 버블](assets/mix-ko.webp)
+
+두 화면 모두 브라우저 미리보기의 데모 데이터입니다. 재생은 흉내일 뿐이고 숫자도 가짜입니다.
+
+## Melorb로 할 수 있는 일
+
+**방송용 믹서 랙**
+- 출력 버블 두 개: Stream은 시청자가 듣는 소리, Monitor는 내가 듣는 소리입니다. 소스 8개, 출력 4개이며 소스마다 출력별로 자기 이펙트 체인이 있습니다.
+- Windows 프로세스 루프백으로 게임·음악·음성 채팅을 앱별로 캡처합니다.
+- 출력마다 따로 더킹, VocalFlex(EQ·진공관 색채·컴프레서·디에싱을 2차원 컨트롤 하나로), 한 번에 목소리 정리, F9로 최근 180초 플래시백.
+- 노이즈 제거: 내장 min0ise 음성 노이즈 제거(자체 지연 없음, 0 ms 보고) 또는 SpeexDSP.
+- 간편 모드: 세로형 창에 마이크·반주·효과음 세 줄.
+
+**작곡·편곡·녹음**
+- 곡을 실시간으로 재생하고, 타임라인에서 음표와 클립을 편집하고, 오디오 인터페이스 입력과 MIDI 키보드를 녹음합니다. 카운트인, 메트로놈, 펀치 범위, 루프 녹음, 콤핑을 지원합니다.
+- 음색 팩 없이 쓰는 시작용 템플릿 5개. 라이브러리를 설치하면 SFZ, SoundFont, VST3 악기도 쓸 수 있습니다.
+- 표준 MIDI, WAV, FLAC, MP3를 가져오고, WAV나 FLAC로 목표 라우드니스에 맞춰 내보냅니다.
+
+**믹싱과 이펙트**
+- 내장 이펙트 16종(게이트, 컴프레서, EQ, 디에서, 보컬 라이더, 리버브, 딜레이, 코러스, 라우드니스 맥시마이저, 진공관 새추레이션, 24밴드 ProEQ, 트루 피크 리미터, 멀티밴드 컴프레서, 스테레오 도구, 트랜지언트 셰이퍼, 리니어 페이즈 EQ)과 VST3 이펙트. 플러그인은 각자 별도 프로세스에서 돕니다.
+- 사이드체인, 버스와 센드, 오토메이션, 라우드니스 보고서가 붙는 오프라인 렌더링, 분석·마스터링 도구.
+
+**MCP로 AI 에이전트 연결**
+- `melorb_mcp.exe`가 MCP 도구 54개를 제공합니다. 에이전트는 곡을 만들고, 음표를 텍스트로 쓰고, 악기를 고르고, 이펙트를 걸고, 렌더링·분석·녹음을 합니다. 편집은 최대 46가지 작업을 묶음 단위로 전부 적용하거나 전혀 적용하지 않으며, 되돌릴 수 있습니다.
+- 에이전트는 허락한 폴더만 만질 수 있고, 오디오 인터페이스를 바꾸거나 파일을 덮어쓸 수 없으며, 하는 일은 모두 창에 보입니다. Melorb에는 텍스트로 음악을 만드는 모델이 없고, 에이전트는 사람과 같은 도구를 씁니다.
+
+**오디오 장치, 멀티 장치 카드, ASIO®**
+- 장치 화면에서 ASIO®와 WASAPI 중에 고릅니다. ASIO는 지연이 가장 짧고, WASAPI는 다른 프로그램과 인터페이스를 같이 쓸 수 있습니다.
+- WASAPI 모드에서 Melorb는 같은 카드의 Windows 장치를 모두 카드 한 장처럼 묶어 쓰고, 다른 카드의 장치도 최대 8개까지 더할 수 있습니다. 테스트 컴퓨터에서 추가 출력은 약 43~47 ms, 추가 입력은 약 33 ms, 가상 장치는 약 45~62 ms가 더해졌습니다. 레이턴시가 낮은 길은 아닙니다.
+
+![ASIO Compatible 로고](assets/asio-compatible.png)
+
+ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 Steinberg Media Technologies GmbH의 등록 상표입니다.) VST는 Steinberg Media Technologies GmbH의 상표입니다.
+
+## 빠른 시작
+
+1. Melorb를 설치하거나 압축 파일을 풀고, 시작 메뉴(또는 `melorb_host.exe`)에서 실행합니다. 처음 실행하면 언어를 묻습니다: 中文, English, 한국어.
+2. **설정**의 **소리 장치**에서 오디오 인터페이스를 고릅니다. 내 목소리를 듣는 지연이 짧은지 창이 신호등 색으로 알려 줍니다.
+3. AI 에이전트를 연결하려면 MCP 클라이언트에 `melorb_mcp.exe`(`melorb_host.exe`와 같은 폴더에 있습니다)를 등록합니다. 이 단계는 사용자가 직접 하며, Melorb는 클라이언트 설정을 바꾸지 않습니다.
+
+   ```json
+   { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+   ```
+
+   `--work`는 에이전트가 쓸 수 있는 폴더이며 여러 번 쓸 수 있습니다. 에이전트가 라이브 랙을 조정하거나 녹음하게 하려면 `melorb_host.exe --agent`로 창을 시작합니다.
+4. 선택: SFZ·SoundFont 악기용 음색 라이브러리는 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`을 직접 실행해 설치합니다(라이브러리 16개, 약 336.5 MiB, CC0·CC BY·MIT). Melorb 자체는 아무것도 내려받지 않습니다.
+
+## 현재 상태와 알려진 한계
+
+공개 베타입니다. 2026-11-28 기준입니다.
+
+- 아무도 결과물을 제대로 들어 보지 못했습니다. 프로세서, 악기, 템플릿, 마스터링, 녹음, 노이즈 제거 모두 그렇습니다.
+- 실제 MCP 클라이언트로 직접 돌려 보지 못했고, 스크립트와 가상 클라이언트만 연결해 봤습니다.
+- 실제 장비 테스트는 오디오 인터페이스 한 장(Antelope Zen Quadro, ASIO와 WASAPI)과 가상 케이블뿐입니다. 실제 마이크, 장시간 사용, 다른 카드, 소리 왕복 레이턴시는 재지 못했습니다.
+- 녹음이 놓이는 위치와 레이턴시 보정은 확인하지 못했습니다(테스트 때 입력이 디지털 무음이었습니다). 하드웨어 MIDI 키보드는 써 보지 못했고, 곡 안의 서드파티 VST3 악기는 돌려 본 적이 없습니다.
+- 멀티 장치 카드는 한 대의 컴퓨터에서 48 kHz로만 테스트했습니다. 카드 뽑기, 다른 샘플레이트, 추가 장치의 고장은 확인하지 못했습니다.
+- min0ise는 테스트 세트와 인터페이스 한 장에서 재 봤을 뿐 들어 보지는 못했습니다. 소스 여러 개, 64프레임 버퍼, 96 kHz는 테스트하지 못했습니다.
+- 알려진 한계: 곡에 플러그인이 있으면 재생 중 편집할 때 울리는 음과 리버브 꼬리가 끊깁니다. 재생은 약 0.1초 늦게 시작하고, 메트로놈에는 볼륨 조절이 없습니다.
+- 이번 버전에 없는 것: 텍스트로 곡 만들기(의도적), 피치 보정, 멀티트랙 정렬, 컨볼루션 리버브, MP3·Opus 내보내기, macOS. 기본 음색 팩에는 콘서트 그랜드 피아노, 로즈, 합창, 어쿠스틱 베이스, 스틸 기타가 없습니다.
+
+## 자주 묻는 질문
+
+- **무료인가요?** 네, 내려받아 쓰는 것은 무료이며 개인과 상업 용도 모두 가능합니다. 나중에 유료 부가 기능이 생길 수 있지만 지금은 가격이 없습니다.
+- **실행해도 안전한가요?** 파일에 코드 서명이 없어서 SmartScreen이 경고합니다. 이 저장소의 릴리스 페이지에서만 받고 위 방법으로 SHA-256을 확인하세요.
+- **어떤 AI 클라이언트가 연결되나요?** MCP를 지원하는 클라이언트라면 `melorb_mcp.exe`를 등록할 수 있습니다. 문서에는 Claude Code와 Antigravity가 적혀 있고, 실제 클라이언트로 직접 돌려 본 적은 아직 없습니다.
+- **오디오 인터페이스 하나의 출력을 여러 개 동시에 쓸 수 있나요?** WASAPI 모드에서는 가능합니다(위의 멀티 장치 카드). 낮은 지연이 필요하면 ASIO를 쓰세요.
+- **한 문장으로 곡 전체를 만들어 주나요?** 아니요, 의도적으로 뺐습니다. 에이전트는 보고 되돌릴 수 있는 도구로 한 단계씩 작업합니다.
+- **macOS 버전이 있나요?** 없습니다.
+
+더 많은 질문은 웹사이트에 있습니다: <https://link2theworld.github.io/melorb-app/ko/#faq>.
+
+## 피드백
+
+이 저장소에 이슈를 남겨 주세요: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Windows 버전, 오디오 인터페이스, WASAPI와 ASIO 중 무엇을 쓰는지, Melorb 폴더의 `VERSION.txt` 내용을 함께 적어 주세요.
+
+## 라이선스
+
+Melorb는 소스를 공개하지 않는 무료 소프트웨어이며 저작권은 YUSUHAO(Mint)에게 있습니다. 최종 사용자 라이선스(릴리스 파일과 이 저장소의 `LICENSE` 파일)에 따라 개인과 상업 용도로 무료로 쓸 수 있고, 수정·디컴파일·리버스 엔지니어링·재배포는 허용되지 않습니다. 서드파티 구성 요소는 각자의 라이선스를 따르며 `THIRD-PARTY-NOTICES.md`에 나와 있습니다. FluidSynth는 LGPL-2.1-or-later로 교체할 수 있는 `libfluidsynth-3.dll`로 제공되며, Melorb에 쓰인 소스는 릴리스에 `fluidsynth-source-melorb-1.0.0.zip`으로 첨부되어 있으며, `LICENSE` 4조에 따라 제작자에게 요청할 수도 있습니다.

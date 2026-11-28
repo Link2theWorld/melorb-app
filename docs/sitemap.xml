@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://link2theworld.github.io/melorb-app/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://link2theworld.github.io/melorb-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://link2theworld.github.io/melorb-app/en/"/>
+  </url>
+  <url>
+    <loc>https://link2theworld.github.io/melorb-app/en/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://link2theworld.github.io/melorb-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://link2theworld.github.io/melorb-app/en/"/>
+  </url>
+  <url>
+    <loc>https://link2theworld.github.io/melorb-app/ko/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://link2theworld.github.io/melorb-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://link2theworld.github.io/melorb-app/en/"/>
+  </url>
+</urlset>
