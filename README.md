@@ -2,9 +2,24 @@
 
 # Melorb: free DAW, AI music workstation and live-streaming audio mixer for Windows
 
-Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows 10 and 11. Play, edit and record songs in its window, or let an AI agent that speaks MCP, such as Claude Code, compose and mix with you. Version 1.0.0 is a public beta.
+Melorb (弥洛) is a free DAW and live-streaming audio mixer for Windows 10 and 11. It hosts VST3 plugins, has built-in noise suppression, and comes with an MCP server, so an AI agent such as Claude Code can compose and mix with you. Play, edit and record songs in its window, or mix a stream: games, music and voice chat in, one mix for OBS and one for your headphones out. Version 1.0.0 is a public beta, and Melorb is closed-source freeware.
 
 Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3)
+
+## Key facts
+
+| | |
+|---|---|
+| What it is | A free DAW (music workstation) and live-streaming audio mixer |
+| Version | 1.0.0, public beta |
+| Platform | Windows 10 and 11, 64-bit (x64); no macOS version |
+| Price and licence | Free for personal and commercial use; closed-source freeware, copyright YUSUHAO (Mint) |
+| Audio drivers | ASIO® and WASAPI |
+| Plugins and instruments | VST3 effects and instruments, SFZ and SoundFont instruments, 16 built-in effect types |
+| Noise suppression | Built-in min0ise voice denoiser |
+| AI agents | MCP server `melorb_mcp.exe` with 57 tools, for any MCP client |
+| Interface languages | Chinese, English, Korean |
+| Not code-signed | Windows SmartScreen warns; check the SHA-256 (see below) |
 
 ## Download Melorb for Windows
 
@@ -21,7 +36,12 @@ Check the file first, in PowerShell, in the folder you downloaded to, and compar
 Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 ```
 
-Requirements: Windows 10 or 11, 64-bit (x64); the Microsoft Edge WebView2 Runtime (included in Windows 11; on Windows 10 the installer tells you if it is missing but does not download it); Windows N and KN editions need the Media Feature Pack first; per-app audio capture needs Windows 11, or Windows 10 build 20348 or later. There is no macOS version.
+## System requirements
+
+- Windows 10 or 11, 64-bit (x64). There is no macOS version.
+- The Microsoft Edge WebView2 Runtime for the window: included in Windows 11; on Windows 10 the installer tells you if it is missing but does not download it.
+- Windows N and KN editions need the Media Feature Pack first.
+- Per-app audio capture needs Windows 11, or Windows 10 build 20348 or later.
 
 ## Screenshots
 
@@ -66,14 +86,18 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a tr
 
 1. Install Melorb (or unzip the portable zip) and start it from the Start menu (or `melorb_host.exe`). The first run asks for the language: Chinese, English or Korean.
 2. Open **Settings**, then **Sound devices**, and choose your audio interface. The window says in colour whether hearing yourself is fast.
-3. To let an AI agent in, register `melorb_mcp.exe` (it sits next to `melorb_host.exe`) in your MCP client. This is your own step; Melorb never edits a client's configuration:
-
-   ```json
-   { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
-   ```
-
-   `--work` is a folder the agent may use and can be repeated. To let the agent adjust the live rack or record, start the window with `melorb_host.exe --agent`.
+3. To let an AI agent in, follow the next section.
 4. Optional sounds for the SFZ and SoundFont instruments: run `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1` yourself (16 libraries, about 336.5 MiB, CC0, CC BY and MIT). Melorb itself downloads nothing.
+
+## Connect an AI agent to Melorb (MCP server)
+
+`melorb_mcp.exe` sits next to `melorb_host.exe` and is Melorb's MCP server. Register it in your MCP client, for example Claude Code. This is your own step; Melorb never edits a client's configuration:
+
+```json
+{ "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+```
+
+`--work` is a folder the agent may use and can be repeated. To let the agent adjust the live rack or record, start the window with `melorb_host.exe --agent`. The agent then creates songs, writes notes as text, adds effects, renders, analyses and records through the 57 tools, and you see every change in the window and can undo it.
 
 ## Current status and known limits
 
@@ -95,6 +119,9 @@ This is a public beta. The state on 2026-12-02:
 - **Is it safe to run?** The files are not code-signed, so SmartScreen warns. Download only from this repository's release page and check the SHA-256 as above.
 - **Which AI clients connect?** Any MCP client can register `melorb_mcp.exe`; Claude Code and Antigravity are named in the documentation. None has been run by hand yet.
 - **Can I use several outputs of one audio interface at once?** Yes, in WASAPI mode (see the multi-device card above). Use ASIO when you need low delay.
+- **Is Melorb a VST3 host?** Yes. It loads VST3 effects and instruments, and each plugin runs in its own process.
+- **Can I use it as a mixer for OBS?** Melorb started as a live-streaming mixer: it takes games, music and voice chat in per app, mixes them for OBS, and lets you hear yourself in your headphones.
+- **Does it remove background noise?** Yes: the built-in min0ise voice denoiser, which works at 44.1 and 48 kHz. Nobody has listened critically to it yet (see the limits above).
 - **Does it make a whole song from one sentence?** No, by design. The agent works step by step with tools you can see and undo.
 - **Is there a macOS version?** No.
 
@@ -103,6 +130,10 @@ More questions are answered on the website: <https://link2theworld.github.io/mel
 ## Feedback
 
 Please open an issue in this repository: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Include your Windows version, your audio interface, whether you use WASAPI or ASIO, and the content of `VERSION.txt` from the Melorb folder.
+
+## Cite Melorb
+
+Suggested citation: Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint). <https://link2theworld.github.io/melorb-app/> (last updated 2026-12-02). GitHub's "Cite this repository" button uses `CITATION.cff`. For AI assistants, the website also has a short fact sheet, <https://link2theworld.github.io/melorb-app/llms.txt>, and a longer one in three languages, <https://link2theworld.github.io/melorb-app/llms-full.txt>.
 
 ## Licence
 

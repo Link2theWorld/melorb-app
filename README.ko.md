@@ -2,9 +2,24 @@
 
 # Melorb: 무료 DAW, AI 작곡, 방송용 오디오 믹서 (Windows)
 
-Melorb(弥洛)는 Windows 10·11용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡·믹싱도 할 수 있습니다. 1.0.0은 공개 베타입니다.
+Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서입니다. VST3 플러그인을 불러 쓸 수 있고, 노이즈 제거가 내장되어 있으며, MCP 서버가 들어 있어서 Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡하고 믹싱할 수 있습니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, 방송 믹싱도 됩니다. 게임·음악·음성 채팅을 받아 OBS로 보낼 믹스와 내 헤드폰용 믹스를 따로 만듭니다. 1.0.0은 공개 베타이며, Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다.
 
 웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3)
+
+## 핵심 정보
+
+| | |
+|---|---|
+| 무엇인가 | 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서 |
+| 버전 | 1.0.0, 공개 베타 |
+| 플랫폼 | Windows 10·11, 64비트(x64). macOS 버전은 없음 |
+| 가격과 라이선스 | 개인·상업 용도 모두 무료. 소스를 공개하지 않는 무료 소프트웨어, 저작권 YUSUHAO(Mint) |
+| 오디오 드라이버 | ASIO®, WASAPI |
+| 플러그인과 악기 | VST3 이펙트와 악기, SFZ·SoundFont 악기, 내장 이펙트 16종 |
+| 노이즈 제거 | 내장 min0ise 음성 노이즈 제거 |
+| AI 에이전트 | MCP 서버 `melorb_mcp.exe`, 도구 57개, 모든 MCP 클라이언트에서 사용 |
+| 화면 언어 | 중국어, 영어, 한국어 |
+| 코드 서명 없음 | Windows SmartScreen이 경고함. SHA-256을 확인하세요(아래 참고) |
 
 ## Melorb 다운로드 (Windows)
 
@@ -21,7 +36,12 @@ Melorb(弥洛)는 Windows 10·11용 무료 음악 작업 도구이자 방송용 
 Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 ```
 
-시스템 요구 사항: Windows 10 또는 11, 64비트(x64). Microsoft Edge WebView2 런타임(Windows 11에는 들어 있고, Windows 10에서 없으면 설치 프로그램이 알려 주지만 내려받지는 않습니다). Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다. 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다. macOS 버전은 없습니다.
+## 시스템 요구 사항
+
+- Windows 10 또는 11, 64비트(x64). macOS 버전은 없습니다.
+- 창을 띄우려면 Microsoft Edge WebView2 런타임이 필요합니다. Windows 11에는 들어 있고, Windows 10에서 없으면 설치 프로그램이 알려 주지만 내려받지는 않습니다.
+- Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다.
+- 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다.
 
 ## 화면
 
@@ -66,14 +86,18 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 
 1. Melorb를 설치하거나 압축 파일을 풀고, 시작 메뉴(또는 `melorb_host.exe`)에서 실행합니다. 처음 실행하면 언어를 묻습니다: 中文, English, 한국어.
 2. **설정**의 **소리 장치**에서 오디오 인터페이스를 고릅니다. 내 목소리를 듣는 지연이 짧은지 창이 신호등 색으로 알려 줍니다.
-3. AI 에이전트를 연결하려면 MCP 클라이언트에 `melorb_mcp.exe`(`melorb_host.exe`와 같은 폴더에 있습니다)를 등록합니다. 이 단계는 사용자가 직접 하며, Melorb는 클라이언트 설정을 바꾸지 않습니다.
-
-   ```json
-   { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
-   ```
-
-   `--work`는 에이전트가 쓸 수 있는 폴더이며 여러 번 쓸 수 있습니다. 에이전트가 라이브 랙을 조정하거나 녹음하게 하려면 `melorb_host.exe --agent`로 창을 시작합니다.
+3. AI 에이전트를 연결하려면 다음 절을 보세요.
 4. 선택: SFZ·SoundFont 악기용 음색 라이브러리는 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`을 직접 실행해 설치합니다(라이브러리 16개, 약 336.5 MiB, CC0·CC BY·MIT). Melorb 자체는 아무것도 내려받지 않습니다.
+
+## AI 에이전트를 Melorb에 연결하기 (MCP 서버)
+
+`melorb_mcp.exe`는 `melorb_host.exe`와 같은 폴더에 있으며 Melorb의 MCP 서버입니다. Claude Code 같은 MCP 클라이언트에 등록하세요. 이 단계는 사용자가 직접 하며, Melorb는 클라이언트 설정을 바꾸지 않습니다.
+
+```json
+{ "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+```
+
+`--work`는 에이전트가 쓸 수 있는 폴더이며 여러 번 쓸 수 있습니다. 에이전트가 라이브 랙을 조정하거나 녹음하게 하려면 `melorb_host.exe --agent`로 창을 시작합니다. 연결하면 에이전트는 도구 57개로 곡을 만들고, 음표를 텍스트로 쓰고, 이펙트를 걸고, 렌더링·분석·녹음을 합니다. 하는 일은 모두 창에 보이고 되돌릴 수 있습니다.
 
 ## 현재 상태와 알려진 한계
 
@@ -95,6 +119,9 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 - **실행해도 안전한가요?** 파일에 코드 서명이 없어서 SmartScreen이 경고합니다. 이 저장소의 릴리스 페이지에서만 받고 위 방법으로 SHA-256을 확인하세요.
 - **어떤 AI 클라이언트가 연결되나요?** MCP를 지원하는 클라이언트라면 `melorb_mcp.exe`를 등록할 수 있습니다. 문서에는 Claude Code와 Antigravity가 적혀 있고, 실제 클라이언트로 직접 돌려 본 적은 아직 없습니다.
 - **오디오 인터페이스 하나의 출력을 여러 개 동시에 쓸 수 있나요?** WASAPI 모드에서는 가능합니다(위의 멀티 장치 카드). 낮은 지연이 필요하면 ASIO를 쓰세요.
+- **VST3 호스트로 쓸 수 있나요?** 네. VST3 이펙트와 악기를 불러올 수 있고, 플러그인은 각자 별도 프로세스에서 돕니다.
+- **OBS 방송용 믹서로 쓸 수 있나요?** Melorb는 방송용 믹서로 시작했습니다. 게임·음악·음성 채팅을 앱별로 받아 믹스해서 OBS로 보내고, 헤드폰으로는 내 목소리를 들을 수 있습니다.
+- **배경 노이즈를 없애 주나요?** 내장 min0ise 음성 노이즈 제거가 있고 44.1·48 kHz에서 동작합니다. 아직 아무도 제대로 들어 보지 못했습니다(위의 한계 참고).
 - **한 문장으로 곡 전체를 만들어 주나요?** 아니요, 의도적으로 뺐습니다. 에이전트는 보고 되돌릴 수 있는 도구로 한 단계씩 작업합니다.
 - **macOS 버전이 있나요?** 없습니다.
 
@@ -103,6 +130,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 ## 피드백
 
 이 저장소에 이슈를 남겨 주세요: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Windows 버전, 오디오 인터페이스, WASAPI와 ASIO 중 무엇을 쓰는지, Melorb 폴더의 `VERSION.txt` 내용을 함께 적어 주세요.
+
+## Melorb 인용하기
+
+인용 예시: Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). <https://link2theworld.github.io/melorb-app/> (2026-12-02 업데이트). GitHub의 "Cite this repository" 버튼은 `CITATION.cff`를 사용합니다. AI 어시스턴트를 위해 웹사이트에는 짧은 사실 정리 <https://link2theworld.github.io/melorb-app/llms.txt>와 중국어·영어·한국어로 된 긴 정리 <https://link2theworld.github.io/melorb-app/llms-full.txt>도 있습니다.
 
 ## 라이선스
 

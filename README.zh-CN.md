@@ -2,9 +2,24 @@
 
 # Melorb 弥洛：免费 DAW、AI 编曲和直播调音台软件（Windows）
 
-Melorb（弥洛）是 Windows 10 和 11 上免费的音乐工作站，也是直播混音用的调音台和降噪软件。可以在窗口里播放、编辑、录制歌曲，也能让支持 MCP 的 AI agent（如 Claude Code）一起编曲混音。1.0.0 是公开测试版。
+Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和直播调音台软件：能加载 VST3 插件，内置降噪，还带 MCP 服务器，所以支持 MCP 的 AI agent（如 Claude Code）可以和你一起编曲、混音。可以在窗口里播放、编辑、录制歌曲，也可以做直播混音：游戏、音乐、语音聊天接进来，一路混给 OBS，一路混给你的耳机。1.0.0 是公开测试版，Melorb 是闭源的免费软件。
 
 官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3)
+
+## 关键信息
+
+| | |
+|---|---|
+| 是什么 | 免费的 DAW（音乐工作站）和直播调音台软件 |
+| 版本 | 1.0.0，公开测试版 |
+| 平台 | Windows 10 和 11，64 位（x64）；没有 macOS 版 |
+| 价格和许可 | 个人和商业用途都免费；闭源免费软件，版权归 YUSUHAO（Mint） |
+| 声卡驱动 | ASIO® 和 WASAPI |
+| 插件和乐器 | VST3 效果和乐器，SFZ 和 SoundFont 乐器，16 种内置效果 |
+| 降噪 | 内置 min0ise 人声降噪 |
+| AI agent | MCP 服务器 `melorb_mcp.exe`，57 个工具，任何 MCP 客户端都能用 |
+| 界面语言 | 中文、英文、韩文 |
+| 没有代码签名 | Windows SmartScreen 会警告；请核对 SHA-256（见下文） |
 
 ## 下载 Melorb（Windows）
 
@@ -21,7 +36,12 @@ Melorb（弥洛）是 Windows 10 和 11 上免费的音乐工作站，也是直�
 Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 ```
 
-系统要求：Windows 10 或 11，64 位（x64）；窗口需要 Microsoft Edge WebView2 运行时（Windows 11 自带；Windows 10 上缺了，安装程序会提示，但不会替你下载）；Windows N 和 KN 版要先装“媒体功能包”；按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。没有 macOS 版。
+## 系统要求
+
+- Windows 10 或 11，64 位（x64）。没有 macOS 版。
+- 窗口需要 Microsoft Edge WebView2 运行时：Windows 11 自带；Windows 10 上缺了，安装程序会提示，但不会替你下载。
+- Windows N 和 KN 版要先装“媒体功能包”。
+- 按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。
 
 ## 截图
 
@@ -66,14 +86,18 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 
 1. 安装 Melorb（或解压免安装压缩包），从开始菜单（或 `melorb_host.exe`）启动。第一次运行会让你选界面语言：中文、English 或 한국어。
 2. 打开**设置**，再打开**声音设备**，选你的声卡。窗口会用红绿灯告诉你耳机里听自己快不快。
-3. 要让 AI agent 接入，在你的 MCP 客户端里登记 `melorb_mcp.exe`（它和 `melorb_host.exe` 在同一个文件夹）。这一步由你自己做，Melorb 不会改任何客户端的配置：
-
-   ```json
-   { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
-   ```
-
-   `--work` 是 agent 能用的文件夹，可以写多个。要让 agent 调直播机架或录音，用 `melorb_host.exe --agent` 启动窗口。
+3. 要让 AI agent 接入，看下一节。
 4. 可选：给 SFZ 和 SoundFont 乐器装声音库，自己运行 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`（16 个库，约 336.5 MiB，许可是 CC0、CC BY 和 MIT）。Melorb 本身不下载任何东西。
+
+## 把 AI agent 接到 Melorb（MCP 服务器）
+
+`melorb_mcp.exe` 和 `melorb_host.exe` 在同一个文件夹，是 Melorb 的 MCP 服务器。在你的 MCP 客户端（比如 Claude Code）里登记它。这一步由你自己做，Melorb 不会改任何客户端的配置：
+
+```json
+{ "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+```
+
+`--work` 是 agent 能用的文件夹，可以写多个。要让 agent 调直播机架或录音，用 `melorb_host.exe --agent` 启动窗口。接入后，agent 通过这 57 个工具建歌、用文本写音符、挂效果、渲染、分析、录音；做了什么窗口里都看得到，也能撤销。
 
 ## 现在的状态和已知限制
 
@@ -95,6 +119,9 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 - **能放心运行吗？** 文件没有代码签名，所以 SmartScreen 会警告。请只从本仓库的发布页下载，并按上面的方法核对 SHA-256。
 - **哪些 AI 客户端能接入？** 任何支持 MCP 的客户端都能登记 `melorb_mcp.exe`，文档里点名的是 Claude Code 和 Antigravity。还没有人在真实客户端里手动跑过。
 - **能同时用一个声卡接口的好几路输出吗？** 能，在 WASAPI 模式下（见上面的多设备声卡）。要低延迟请用 ASIO。
+- **Melorb 是 VST3 宿主吗？** 是。它能加载 VST3 效果和乐器，每个插件在自己的进程里运行。
+- **能当 OBS 直播的调音台用吗？** Melorb 最初就是直播混音软件：把游戏、音乐、语音按应用接进来，混好后送给 OBS，同时在耳机里听自己。
+- **能降噪、去掉背景噪音吗？** 能：内置 min0ise 人声降噪，支持 44.1 和 48 kHz。还没有人认真听过它的效果（见上面的限制）。
 - **能一句话生成整首歌吗？** 不能，这是设计选择。agent 用你看得见、能撤销的工具一步一步来。
 - **有 macOS 版吗？** 没有。
 
@@ -103,6 +130,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 ## 反馈
 
 请在本仓库提 issue：<https://github.com/Link2theWorld/melorb-app/issues/new/choose>。请写上你的 Windows 版本、声卡、用的是 WASAPI 还是 ASIO，以及 Melorb 文件夹里 `VERSION.txt` 的内容。
+
+## 引用 Melorb
+
+建议的引用写法：Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。<https://link2theworld.github.io/melorb-app/>（更新于 2026-12-02）。GitHub 的“Cite this repository”按钮用的是 `CITATION.cff`。给 AI 助手看的材料：官网有一份简短的事实清单 <https://link2theworld.github.io/melorb-app/llms.txt>，和一份中英韩三语的完整清单 <https://link2theworld.github.io/melorb-app/llms-full.txt>。
 
 ## 许可
 

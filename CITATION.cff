@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use or mention this software, please cite it as below."
+type: software
+title: "Melorb (弥洛)"
+abstract: >-
+  Melorb (弥洛) is a free music workstation (DAW) and live-streaming audio mixer
+  for Windows 10 and 11. It hosts VST3 plugins, supports ASIO and WASAPI audio
+  devices, has a built-in voice denoiser, and includes an MCP server
+  (melorb_mcp.exe) so AI agents such as Claude Code can create, edit, render
+  and record songs with the same tools a person uses. Melorb is closed-source
+  freeware: free for personal and commercial use under its end-user licence,
+  which does not allow modifying, decompiling or redistributing it.
+authors:
+  - name: "YUSUHAO (Mint)"
+    website: "https://github.com/Link2theWorld"
+# version and date-released are left empty on purpose: the owner fills them in at each release.
+repository-code: "https://github.com/Link2theWorld/melorb-app"
+url: "https://link2theworld.github.io/melorb-app/"
+# Proprietary end-user licence with no SPDX identifier: see the LICENSE file.
+license-url: "https://github.com/Link2theWorld/melorb-app/blob/main/LICENSE"
+keywords:
+  - DAW
+  - digital audio workstation
+  - live-streaming audio mixer
+  - Model Context Protocol
+  - MCP server
+  - AI music
+  - VST3
+  - noise suppression
+  - Windows
+  - freeware
+  - 免费编曲软件
+  - 直播调音台
+  - 무료 DAW
