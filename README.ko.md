@@ -4,13 +4,13 @@
 
 Melorb(弥洛)는 Windows 10·11용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡·믹싱도 할 수 있습니다. 1.0.0은 공개 베타입니다.
 
-웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2)
+웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3)
 
 ## Melorb 다운로드 (Windows)
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
 - [모든 릴리스](https://github.com/Link2theWorld/melorb-app/releases)
 
 **공개 베타이며 코드 서명이 없습니다.** 설치 파일이나 `melorb_host.exe`를 실행하면 Windows SmartScreen이 "Windows에서 PC를 보호했습니다" 같은 화면을 띄울 가능성이 높습니다. 릴리스 페이지에서 받은 파일이고 SHA-256 값이 일치한다면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 체크섬은 파일이 온전하고 릴리스 페이지의 파일과 같다는 것만 보여 줍니다. 누가 빌드했는지는 코드 서명이 있어야 알 수 있습니다.

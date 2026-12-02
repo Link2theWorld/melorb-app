@@ -2,6 +2,44 @@
 
 [English](#english) · [简体中文](#简体中文) · [한국어](#한국어)
 
+## 1.0.0 public beta 3 (2026-12-02)
+
+### English
+
+The third public beta of Melorb (tag `v1.0.0-beta.3`, a pre-release): a small fix release on top of beta 2. Same file names; nothing new and nothing removed.
+
+Fixed:
+- Pasting lyrics on a singer track: punctuation right after an explicit pronunciation (as in `行:xing2」` or `好:hao3.`) was taken as part of the pronunciation, and a `~` after one stuck to the next word.
+- Agent activity log: when one batch changed a source's send to both Stream and Monitor, the two were shown as one (the later replaced the earlier), and the detail line was cut after 8 fields.
+- Very long songs: the shown length and bar count stopped at the ruler's 20,000-bar drawing limit; bar selection and bar snapping no longer depend on that limit.
+- Singer engine protocol (the Python package in `tools\singer`): a request line of exactly 1 MiB ending in CRLF was refused.
+
+Everything else, including the known limits, is as in beta 2.
+
+### 简体中文
+
+Melorb 的第三个公开测试版（标签 `v1.0.0-beta.3`，预发布）：在 beta 2 上只修错误的小版本。文件名不变，没有新增，也没有移除。
+
+修复：
+- 在歌声轨上粘贴歌词：明确写出的读音后面紧跟的标点（比如 `行:xing2」` 或 `好:hao3.`）被当成了读音的一部分，读音后面的 `~` 会粘到下一个字上。
+- 代理活动记录：同一批改动把一个音源送往 Stream 和 Monitor 的发送量都改了时，两条显示成一条（后一条盖掉前一条），详情行在 8 个字段后被截断。
+- 很长的歌：显示的长度和小节数停在小节尺 20,000 小节的绘制上限；现在选小节和对齐小节不再受这个上限影响。
+- 歌声引擎的协议（`tools\singer` 里的 Python 包）：恰好 1 MiB 且以 CRLF 结尾的请求行被拒绝。
+
+其余一切，包括已知限制，都和 beta 2 一样。
+
+### 한국어
+
+Melorb의 세 번째 공개 베타입니다(태그 `v1.0.0-beta.3`, 사전 릴리스). 베타 2 위에 버그만 고친 작은 릴리스입니다. 파일 이름은 같고, 새로 생긴 것도 없어진 것도 없습니다.
+
+고친 것:
+- 노래 트랙에 가사 붙여넣기: 명시한 발음 바로 뒤의 문장 부호(예: `行:xing2」`, `好:hao3.`)가 발음의 일부로 처리되었고, 발음 뒤의 `~`가 다음 글자에 붙었습니다.
+- 에이전트 활동 기록: 한 묶음에서 소스의 Stream과 Monitor 센드를 모두 바꾸면 둘이 하나로 표시되었고(나중 것이 앞의 것을 덮어씀), 자세히 보기 줄이 8개 항목에서 잘렸습니다.
+- 아주 긴 곡: 표시되는 길이와 마디 수가 눈금자의 20,000마디 그리기 한도에서 멈췄습니다. 이제 마디 선택과 마디 맞춤은 이 한도와 상관없습니다.
+- 노래 엔진 프로토콜(`tools\singer`의 Python 패키지): 정확히 1 MiB이고 CRLF로 끝나는 요청 줄이 거부되었습니다.
+
+그 밖의 모든 것은 알려진 한계를 포함해 베타 2와 같습니다.
+
 ## 1.0.0 public beta 2 (2026-12-02)
 
 ### English

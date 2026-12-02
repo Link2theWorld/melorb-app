@@ -4,13 +4,13 @@
 
 Melorb（弥洛）是 Windows 10 和 11 上免费的音乐工作站，也是直播混音用的调音台和降噪软件。可以在窗口里播放、编辑、录制歌曲，也能让支持 MCP 的 AI agent（如 Claude Code）一起编曲混音。1.0.0 是公开测试版。
 
-官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2)
+官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3)
 
 ## 下载 Melorb（Windows）
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限；安装窗口有中文、英文和韩文。
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)：发布文件的 SHA-256。
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限；安装窗口有中文、英文和韩文。
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/SHA256SUMS.txt)：发布文件的 SHA-256。
 - [全部版本](https://github.com/Link2theWorld/melorb-app/releases)
 
 **公开测试版，没有代码签名。** 运行安装包或 `melorb_host.exe` 时，Windows SmartScreen 多半会弹出“Windows 已保护你的电脑”。如果文件是从发布页下载的、SHA-256 也对得上，就点**更多信息**，再点**仍要运行**。校验值只能说明文件完整、和发布页上的是同一个，说明不了是谁构建的，那要靠代码签名。
