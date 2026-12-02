@@ -4,13 +4,13 @@
 
 Melorb(弥洛)는 Windows 10·11용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡·믹싱도 할 수 있습니다. 1.0.0은 공개 베타입니다.
 
-웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1)
+웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2)
 
 ## Melorb 다운로드 (Windows)
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없습니다.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
 - [모든 릴리스](https://github.com/Link2theWorld/melorb-app/releases)
 
 **공개 베타이며 코드 서명이 없습니다.** 설치 파일이나 `melorb_host.exe`를 실행하면 Windows SmartScreen이 "Windows에서 PC를 보호했습니다" 같은 화면을 띄울 가능성이 높습니다. 릴리스 페이지에서 받은 파일이고 SHA-256 값이 일치한다면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 체크섬은 파일이 온전하고 릴리스 페이지의 파일과 같다는 것만 보여 줍니다. 누가 빌드했는지는 코드 서명이 있어야 알 수 있습니다.
@@ -37,20 +37,21 @@ Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 - 출력 버블 두 개: Stream은 시청자가 듣는 소리, Monitor는 내가 듣는 소리입니다. 소스 8개, 출력 4개이며 소스마다 출력별로 자기 이펙트 체인이 있습니다.
 - Windows 프로세스 루프백으로 게임·음악·음성 채팅을 앱별로 캡처합니다.
 - 출력마다 따로 더킹, VocalFlex(EQ·진공관 색채·컴프레서·디에싱을 2차원 컨트롤 하나로), 한 번에 목소리 정리, F9로 최근 180초 플래시백.
-- 노이즈 제거: 내장 min0ise 음성 노이즈 제거(자체 지연 없음, 0 ms 보고) 또는 SpeexDSP.
+- 노이즈 제거: 내장 min0ise 음성 노이즈 제거(자체 지연 없음, 0 ms 보고. 44.1·48 kHz에서 동작하며 다른 샘플레이트에서는 노이즈 제거가 꺼집니다).
 - 간편 모드: 세로형 창에 마이크·반주·효과음 세 줄.
 
 **작곡·편곡·녹음**
 - 곡을 실시간으로 재생하고, 타임라인에서 음표와 클립을 편집하고, 오디오 인터페이스 입력과 MIDI 키보드를 녹음합니다. 카운트인, 메트로놈, 펀치 범위, 루프 녹음, 콤핑을 지원합니다.
 - 음색 팩 없이 쓰는 시작용 템플릿 5개. 라이브러리를 설치하면 SFZ, SoundFont, VST3 악기도 쓸 수 있습니다.
 - 표준 MIDI, WAV, FLAC, MP3를 가져오고, WAV나 FLAC로 목표 라우드니스에 맞춰 내보냅니다.
+- 실험 단계의 노래 트랙: 음표마다 가사를 쓰면 따로 설치하는 엔진이 중국어(표준어)·광둥어·영어로 불러 줍니다. 엔진은 `tools\singer\install.ps1`을 직접 실행해 설치해야 하고(약 7 GB, NVIDIA 그래픽 카드와 64비트 Python 3.12 필요) 목소리는 들어 있지 않으니, 사용할 권리가 있는 목소리를 녹음해 직접 만들어야 합니다. 소리가 좋다고 평가된 적은 아직 없습니다.
 
 **믹싱과 이펙트**
 - 내장 이펙트 16종(게이트, 컴프레서, EQ, 디에서, 보컬 라이더, 리버브, 딜레이, 코러스, 라우드니스 맥시마이저, 진공관 새추레이션, 24밴드 ProEQ, 트루 피크 리미터, 멀티밴드 컴프레서, 스테레오 도구, 트랜지언트 셰이퍼, 리니어 페이즈 EQ)과 VST3 이펙트. 플러그인은 각자 별도 프로세스에서 돕니다.
 - 사이드체인, 버스와 센드, 오토메이션, 라우드니스 보고서가 붙는 오프라인 렌더링, 분석·마스터링 도구.
 
 **MCP로 AI 에이전트 연결**
-- `melorb_mcp.exe`가 MCP 도구 54개를 제공합니다. 에이전트는 곡을 만들고, 음표를 텍스트로 쓰고, 악기를 고르고, 이펙트를 걸고, 렌더링·분석·녹음을 합니다. 편집은 최대 46가지 작업을 묶음 단위로 전부 적용하거나 전혀 적용하지 않으며, 되돌릴 수 있습니다.
+- `melorb_mcp.exe`가 MCP 도구 57개를 제공합니다. 에이전트는 곡을 만들고, 음표를 텍스트로 쓰고, 악기를 고르고, 이펙트를 걸고, 렌더링·분석·녹음을 합니다. 편집은 최대 48가지 작업을 묶음 단위로 전부 적용하거나 전혀 적용하지 않으며, 되돌릴 수 있습니다.
 - 에이전트는 허락한 폴더만 만질 수 있고, 오디오 인터페이스를 바꾸거나 파일을 덮어쓸 수 없으며, 하는 일은 모두 창에 보입니다. Melorb에는 텍스트로 음악을 만드는 모델이 없고, 에이전트는 사람과 같은 도구를 씁니다.
 
 **오디오 장치, 멀티 장치 카드, ASIO®**
@@ -76,7 +77,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 
 ## 현재 상태와 알려진 한계
 
-공개 베타입니다. 2026-11-28 기준입니다.
+공개 베타입니다. 2026-12-02 기준입니다.
 
 - 아무도 결과물을 제대로 들어 보지 못했습니다. 프로세서, 악기, 템플릿, 마스터링, 녹음, 노이즈 제거 모두 그렇습니다.
 - 실제 MCP 클라이언트로 직접 돌려 보지 못했고, 스크립트와 가상 클라이언트만 연결해 봤습니다.
@@ -84,6 +85,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 - 녹음이 놓이는 위치와 레이턴시 보정은 확인하지 못했습니다(테스트 때 입력이 디지털 무음이었습니다). 하드웨어 MIDI 키보드는 써 보지 못했고, 곡 안의 서드파티 VST3 악기는 돌려 본 적이 없습니다.
 - 멀티 장치 카드는 한 대의 컴퓨터에서 48 kHz로만 테스트했습니다. 카드 뽑기, 다른 샘플레이트, 추가 장치의 고장은 확인하지 못했습니다.
 - min0ise는 테스트 세트와 인터페이스 한 장에서 재 봤을 뿐 들어 보지는 못했습니다. 소스 여러 개, 64프레임 버퍼, 96 kHz는 테스트하지 못했습니다.
+- 노래 트랙은 실험 단계입니다. 따로 설치하는 선택 엔진과, 사용할 권리가 있는 목소리를 직접 녹음한 파일이 필요하며 목소리는 들어 있지 않습니다. 소리가 좋다고 평가된 적은 없고, 지금까지 나온 유일한 평가는 좋지 않다는 것이었습니다. 지금까지 실제 목소리로 불러 본 것은 중국어(표준어)뿐이고, 영어는 잠깐만 해 보았으며 광둥어는 한 번도 해 보지 않았습니다. `melorb_mcp.exe`로 시작한 렌더링이나 노래 작업은 그 프로세스에 속하므로, 호출마다 새 프로세스를 띄우는 클라이언트는 진행 상황을 조회할 수 없습니다.
 - 알려진 한계: 곡에 플러그인이 있으면 재생 중 편집할 때 울리는 음과 리버브 꼬리가 끊깁니다. 재생은 약 0.1초 늦게 시작하고, 메트로놈에는 볼륨 조절이 없습니다.
 - 이번 버전에 없는 것: 텍스트로 곡 만들기(의도적), 피치 보정, 멀티트랙 정렬, 컨볼루션 리버브, MP3·Opus 내보내기, macOS. 기본 음색 팩에는 콘서트 그랜드 피아노, 로즈, 합창, 어쿠스틱 베이스, 스틸 기타가 없습니다.
 

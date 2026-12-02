@@ -4,13 +4,13 @@
 
 Melorb（弥洛）是 Windows 10 和 11 上免费的音乐工作站，也是直播混音用的调音台和降噪软件。可以在窗口里播放、编辑、录制歌曲，也能让支持 MCP 的 AI agent（如 Claude Code）一起编曲混音。1.0.0 是公开测试版。
 
-官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1)
+官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2)
 
 ## 下载 Melorb（Windows）
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限。
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)：发布文件的 SHA-256。
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限；安装窗口有中文、英文和韩文。
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)：发布文件的 SHA-256。
 - [全部版本](https://github.com/Link2theWorld/melorb-app/releases)
 
 **公开测试版，没有代码签名。** 运行安装包或 `melorb_host.exe` 时，Windows SmartScreen 多半会弹出“Windows 已保护你的电脑”。如果文件是从发布页下载的、SHA-256 也对得上，就点**更多信息**，再点**仍要运行**。校验值只能说明文件完整、和发布页上的是同一个，说明不了是谁构建的，那要靠代码签名。
@@ -37,20 +37,21 @@ Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 - 两个输出泡泡：Stream 是观众听到的，Monitor 是你自己听的。8 个音源、4 个输出，每个音源在每个输出里有自己的效果链。
 - 用 Windows 的进程回环，按应用捕获游戏、音乐和语音聊天。
 - 每个输出独立闪避，VocalFlex（一个二维控制球调均衡、话放染色、压缩和去齿音），一键优化人声，F9 存下最近 180 秒回溯。
-- 降噪：内置 min0ise 人声降噪（自身不加延迟，报告 0 ms），或 SpeexDSP。
+- 降噪：内置 min0ise 人声降噪（自身不加延迟，报告 0 ms；支持 44.1 和 48 kHz，其他采样率下不做降噪）。
 - 简单模式：竖屏窗口，麦克风、伴奏、音效三路。
 
 **做歌、编曲、录音**
 - 实时播放歌曲，在时间线上编辑音符和片段，把声卡输入和 MIDI 键盘录进去：有预备拍、节拍器、插入范围、循环录音和合成（comp）。
 - 五个起步模板，不装音色包也能用；装了声音库，还有 SFZ、SoundFont 和 VST3 乐器。
 - 导入标准 MIDI、WAV、FLAC、MP3；导出 WAV 或 FLAC，并按目标响度收尾。
+- 实验性的歌声轨：在每个音符上写歌词，由一个单独的引擎用普通话、粤语或英语唱出来。引擎要你自己运行 `tools\singer\install.ps1` 安装（约 7 GB，需要 NVIDIA 显卡和 64 位 Python 3.12），Melorb 不带任何音色：音色要用你有权使用的人声录音来做。还没有人评价它的声音好。
 
 **混音和效果**
 - 16 种内置效果（门限、压缩、均衡、去齿音、人声推子、混响、延迟、合唱、响度最大化、电子管饱和、24 段 ProEQ、真峰值限制器、多段压缩、立体声工具、瞬态塑形、线性相位均衡），外加 VST3 效果，每个插件在自己的进程里运行。
 - 侧链、总线与发送、自动化、带响度报告的离线渲染、分析和母带处理工具。
 
 **经 MCP 接入 AI agent**
-- `melorb_mcp.exe` 提供 54 个 MCP 工具。agent 建歌、用文本写音符、选乐器、挂效果、渲染、分析、录音；一批最多 46 种编辑操作整批生效或整批不生效，能撤销。
+- `melorb_mcp.exe` 提供 57 个 MCP 工具。agent 建歌、用文本写音符、选乐器、挂效果、渲染、分析、录音；一批最多 48 种编辑操作整批生效或整批不生效，能撤销。
 - agent 只能碰你放行的文件夹，不能改声卡，也不能覆盖文件，做了什么窗口里都看得到。Melorb 没有文生音乐模型：agent 用的是和人一样的工具。
 
 **声卡、多设备声卡和 ASIO®**
@@ -76,7 +77,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 
 ## 现在的状态和已知限制
 
-这是公开测试版。以下是 2026-11-28 的情况：
+这是公开测试版。以下是 2026-12-02 的情况：
 
 - 没有人认真听过任何输出：处理器、乐器、模板、母带处理、录音、降噪都没有。
 - 还没有在真实的 MCP 客户端里手动跑过，只有脚本和模拟客户端连过。
@@ -84,6 +85,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 - 录音的落点和延迟补偿没有验证（运行时声卡输入是数字静音）。没有试过硬件 MIDI 键盘；歌里真实的第三方 VST3 乐器从没跑过。
 - 多设备声卡只在一台机器、48 kHz 下测过。拔插声卡、别的采样率、附加设备出故障都没验证。
 - min0ise 在测试集和一张声卡上量过，没听过；多个音源、64 帧缓冲和 96 kHz 都没测。
+- 歌声轨是实验性质：需要另装的可选引擎和你自己有权使用的人声录音，不带任何音色。没有人评价它的声音好，目前唯一的评价是不好。到目前为止，真实音色只唱过普通话，英语只短暂试过，粤语从来没唱过。用 `melorb_mcp.exe` 开始的渲染或演唱任务属于那个进程，所以每次调用都新起一个进程的客户端查不到它的进度。
 - 已知限制：歌里有插件时，边播边改会切断正在响的音符和混响尾音；起播会晚约 0.1 秒；节拍器没有音量。
 - 这个版本没有：文生音乐（设计选择）、音高修正、多轨对齐、卷积混响、MP3 和 Opus 导出、macOS。默认声音库里没有音乐会三角钢琴、Rhodes、合唱、原声贝斯和钢弦吉他。
 

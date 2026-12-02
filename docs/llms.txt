@@ -7,10 +7,10 @@ Key facts (state of 2026-12-02). Each line can be quoted on its own.
 - Melorb is closed-source freeware: free to download and use, personal and commercial, copyright YUSUHAO. Modifying, decompiling, reverse engineering and redistributing it are not allowed. Some paid add-on features may come later; nothing is priced yet.
 - Melorb runs on Windows 10 and 11 (x64) and needs the Microsoft Edge WebView2 Runtime. There is no macOS version.
 - The Melorb installer and portable zip are not code-signed, so Windows SmartScreen warns. Download only from the Melorb release page and check the SHA-256 with Get-FileHash against SHA256SUMS.txt.
-- Melorb offers 54 MCP tools through melorb_mcp.exe, and applies each batch of song edits (46 kinds of operation) completely or not at all.
+- Melorb offers 57 MCP tools through melorb_mcp.exe, and applies each batch of song edits (48 kinds of operation) completely or not at all.
 - Melorb has 16 built-in effect types, five instrument kinds (synth, drum machine, SFZ, SoundFont, VST3) and offline rendering with a loudness report.
 - Melorb supports ASIO® and WASAPI; in WASAPI mode it can use all Windows devices of one sound card, and devices of other cards, as one card.
-- Melorb has no text-to-music model: AI agents use the same tools a person would.
+- Melorb has no text-to-music model: AI agents use the same tools a person would. Its experimental singer track needs a separately installed engine (about 7 GB, an NVIDIA graphics card), and no voices are included.
 - ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a trademark of Steinberg Media Technologies GmbH.
 - Melorb's window is in Chinese, English and Korean.
 
@@ -26,16 +26,17 @@ Key facts (state of 2026-12-02). Each line can be quoted on its own.
 
 ## Download
 
-- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1): release notes and files.
-- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
-- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
-- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt): to check both files.
+- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2): release notes and files.
+- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
+- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
+- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/SHA256SUMS.txt): to check both files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases): every published version.
 - [Download section](https://link2theworld.github.io/melorb-app/en/#download): how to get past the SmartScreen warning and verify the files.
 
 ## Known limits
 
 - With plugins in a song, editing while playing cuts sounding notes and reverb tails. Playback starts about 0.1 s late. The metronome has no volume control.
+- Singer track: experimental. It needs the optional engine (installed by the user with an install script; NVIDIA graphics card, 64-bit Python 3.12) and your own recording of a voice you may use; no voices are included. Nobody has judged its sound good; the only verdict so far was unfavourable. So far only Mandarin has been sung with a real voice, English only briefly, and Cantonese never.
 - The default sound set has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar; strings and brass are General MIDI sounds only.
 - Not in this release: text-to-music (by design), pitch correction and auto-tune, multitrack alignment, convolution reverb, MP3 and Opus export, a macOS version.
 

@@ -106,7 +106,7 @@
       "softwareVersion": "1.0.0",
       "softwareRequirements": "Windows 10 or 11 x64; Microsoft Edge WebView2 Runtime; per-app capture needs Windows 11 or Windows 10 build 20348 or later",
       "featureList": [
-        "AI agents arrange over MCP (melorb_mcp.exe): 54 tools, note text, five instrument kinds, 46 batch-atomic, undoable edit operations",
+        "AI agents arrange over MCP (melorb_mcp.exe): 57 tools, note text, five instrument kinds and an experimental singer track, 48 batch-atomic, undoable edit operations",
         "Song page with real-time playback, editing, recording of audio and MIDI into the timeline, VST3 instruments and effects, WAV and FLAC export",
         "16 built-in effect types, sidechain, buses and sends, automation, offline rendering, loudness and spectrum analysis",
         "Live-streaming mixer rack: Stream and Monitor outputs, per-app capture, per-output ducking, VocalFlex, noise suppression",
@@ -123,9 +123,9 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "downloadUrl": "https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe",
-      "installUrl": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1",
-      "releaseNotes": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1",
+      "downloadUrl": "https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe",
+      "installUrl": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2",
+      "releaseNotes": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2",
       "screenshot": [
         "https://link2theworld.github.io/melorb-app/assets/img/daw-en.webp",
         "https://link2theworld.github.io/melorb-app/assets/img/song-en.webp",
@@ -201,7 +201,7 @@
           "name": "How do I download and install Melorb?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open the Melorb release page v1.0.0-beta.1 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect."
+            "text": "Open the Melorb release page v1.0.0-beta.2 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect."
           }
         },
         {
@@ -266,6 +266,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, with the built-in min0ise denoiser, which reports no delay of its own. It works at 44.1 and 48 kHz; at other sample rates no noise reduction runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Melorb sing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Experimentally. A singer track sings the notes you write, with a lyric on each note, in Mandarin, Cantonese or English, through a separate engine that you install yourself with an install script (about 7 GB; it needs an NVIDIA graphics card and 64-bit Python 3.12). No voices are included: you make one from a recording of a voice you have the right to use. Nobody has judged the sound good yet. So far only Mandarin has been sung with a real voice, English only briefly, and Cantonese never. Melorb still has no text-to-music model."
           }
         },
         {
@@ -354,7 +362,7 @@
     <h1 id="h-top">Melorb: a free music workstation and live mixer for Windows</h1>
     <p class="definition">Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows. You can play, edit and record songs in its window, and AI agents that speak MCP, such as Claude Code, can connect through melorb_mcp.exe and compose, mix and record with the same tools a person uses. Version 1.0.0 is a public beta.</p>
     <p class="cta">
-      <a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe" rel="noopener">Download the installer for Windows</a>
+      <a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe" rel="noopener">Download the installer for Windows</a>
       <a class="btn" href="#download">All downloads and checksums</a>
       <a class="btn" href="#setup">Connect your AI agent</a>
     </p>
@@ -368,8 +376,8 @@
 <section class="facts" aria-label="Numbers at a glance">
   <div class="wrap">
     <ul>
-      <li data-tape="stripes"><b>54</b><span>MCP tools</span></li>
-      <li data-tape="dots"><b>46</b><span>song edit operations</span></li>
+      <li data-tape="stripes"><b>57</b><span>MCP tools</span></li>
+      <li data-tape="dots"><b>48</b><span>song edit operations</span></li>
       <li data-tape="checks"><b>16</b><span>built-in effect types</span></li>
       <li data-tape="zigzag"><b>5</b><span>instrument kinds</span></li>
       <li data-tape="solid"><b>16</b><span>tracks of AI multitrack recording</span></li>
@@ -386,7 +394,7 @@
         <source src="../assets/video/melorb-intro.mp4" type="video/mp4">
         <p>Your browser cannot play this video here. You can <a href="../assets/video/melorb-intro.mp4">download the MP4 file</a>.</p>
       </video>
-      <figcaption>Length 1 min 29 s · 1920×1080 · Mandarin narration, Chinese subtitles · made 2026-12-02<span class="note">The film was recorded on a development build newer than the current public beta, and that build has 57 tools; the 1.0.0 public beta you can download has 54.</span></figcaption>
+      <figcaption>Length 1 min 29 s · 1920×1080 · Mandarin narration, Chinese subtitles · made 2026-12-02<span class="note">The film was recorded on an installed build from just before this beta. It has 57 tools, the same as this beta; a few small interface fixes were made after filming.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -395,11 +403,11 @@
     <h2 id="h-download">Download Melorb 1.0.0 (public beta) for Windows</h2>
     <p class="lead">Melorb is free. Take the installer, or the portable zip if you prefer not to install anything.</p>
     <ul class="downloads">
-      <li class="paper" data-tape="stripes"><h3>Installer</h3><p>Installs for your own Windows user and needs no administrator rights. Uninstalling keeps your settings, songs and recordings.</p><p><a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe" rel="noopener">Melorb-1.0.0-win64-setup.exe</a></p></li>
-      <li class="paper" data-tape="dots"><h3>Portable zip</h3><p>Unzip it anywhere and run melorb_host.exe.</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip" rel="noopener">Melorb-1.0.0-win64-portable.zip</a></p></li>
-      <li class="paper" data-tape="checks"><h3>Checksums</h3><p>The SHA-256 of both files.</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a></p></li>
+      <li class="paper" data-tape="stripes"><h3>Installer</h3><p>Installs for your own Windows user and needs no administrator rights. The installer window is in Chinese, English or Korean. Installing over an older version removes the files that version left behind, and uninstalling keeps your settings, songs and recordings.</p><p><a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe" rel="noopener">Melorb-1.0.0-win64-setup.exe</a></p></li>
+      <li class="paper" data-tape="dots"><h3>Portable zip</h3><p>Unzip it anywhere and run melorb_host.exe.</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-portable.zip" rel="noopener">Melorb-1.0.0-win64-portable.zip</a></p></li>
+      <li class="paper" data-tape="checks"><h3>Checksums</h3><p>The SHA-256 of both files.</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a></p></li>
     </ul>
-    <p class="links-row"><a href="https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1" rel="noopener">Release page and notes</a> · <a href="https://github.com/Link2theWorld/melorb-app/releases" rel="noopener">All releases</a> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">Melorb releases on GitHub</a></p>
+    <p class="links-row"><a href="https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2" rel="noopener">Release page and notes</a> · <a href="https://github.com/Link2theWorld/melorb-app/releases" rel="noopener">All releases</a> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">Melorb releases on GitHub</a></p>
     <div class="paper warn" data-tape="solid">
       <h3 id="smartscreen">When Windows says &quot;Windows protected your PC&quot;</h3>
       <p>The installer is not code-signed, so Windows (SmartScreen) stops it first:</p>
@@ -461,10 +469,11 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
     <div class="split">
       <ul class="specs">
         <li><strong>Five instrument kinds.</strong> A built-in synth (synth), a drum machine (drumsynth), an SFZ sampler (sfizz), a SoundFont player (FluidSynth, reads SF2 and SF3) and VST3 instruments. The sampler and SoundFont instruments need a sound library installed first.</li>
+        <li><strong>An experimental singer track.</strong> Write a lyric on each note and a separate engine sings it in Mandarin, Cantonese or English. You install the engine yourself (about 7 GB, an NVIDIA graphics card and 64-bit Python 3.12), and no voices are included: you make one from a recording of a voice you have the right to use. Nobody has judged the sound good yet.</li>
         <li><strong>Notes are written as text.</strong> One note per line: beat, length, pitch, velocity. Middle C is C4, and # starts a comment.</li>
         <li><strong>A project is a folder.</strong> <code>&lt;name&gt;.melorb</code> holds project.json, audio, renders and history. The tempo map can change mid-song, and time signatures, key, and automation of volume, pan, effect parameters and send levels live in it.</li>
         <li><strong>It imports what you already have.</strong> Standard MIDI files (format 0 and 1), WAV, FLAC and MP3, and a multitrack recording can be placed in a song.</li>
-        <li><strong>46 edit operations, applied as a batch.</strong> Add and remove tracks, write notes, change instruments, add effects, set sends, write automation, group takes and comp them, set markers, quantise, swing and humanise notes, and more. A batch of edits either applies completely or not at all.</li>
+        <li><strong>48 edit operations, applied as a batch.</strong> Add and remove tracks, write notes, change instruments, add effects, set sends, write automation, group takes and comp them, set markers, quantise, swing and humanise notes, and more. A batch of edits either applies completely or not at all.</li>
       </ul>
       <figure class="code" id="code-notes"><figcaption>Note text, for example</figcaption><pre><code># beat  length  pitch  velocity
 1       1/2     A2     104
@@ -603,6 +612,7 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
     <div class="paper note-paper" data-tape="solid">
       <ul class="plain">
         <li><strong>Known limits.</strong> With plugins in a song, editing while playing cuts sounding notes and reverb tails. Playback starts about 0.1 s late. The metronome has no volume control.</li>
+        <li><strong>Singer track.</strong> Experimental. It needs the optional engine and your own recording of a voice you may use, and no voices are included. Nobody has judged its sound good; the only verdict so far was unfavourable. So far only Mandarin has been sung with a real voice, English only briefly, and Cantonese never.</li>
         <li><strong>Sound library.</strong> The default set has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar; strings and brass are General MIDI sounds only.</li>
         <li><strong>Not in this release.</strong> Text-to-music (by design), pitch correction and auto-tune, multitrack alignment, convolution reverb, MP3 and Opus export, and a macOS version.</li>
       </ul>
@@ -616,7 +626,7 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
       <div class="faq-item paper"><h3>What is Melorb?</h3><p>Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows. You can play, edit and record songs in its window, and AI agents that speak MCP, such as Claude Code, can connect through melorb_mcp.exe and compose, mix and record with you. Version 1.0.0 is a public beta.</p></div>
       <div class="faq-item paper"><h3>Is Melorb free, and what licence does it use?</h3><p>Melorb is free to download and free to use, for personal and commercial work. It is closed-source freeware: the copyright belongs to YUSUHAO, and its end-user licence does not allow modifying, decompiling, reverse engineering or redistributing it. The full text is the LICENSE file in the install folder and in the releases repository. Some paid add-on features may come later; nothing is priced yet. Third-party sound libraries keep their own licences, and the starter pack uses CC0, CC BY and MIT.</p></div>
       <div class="faq-item paper"><h3>Why does Windows show a SmartScreen warning?</h3><p>The Melorb 1.0.0 installer is not code-signed, so Windows shows a warning first. After downloading it from the Melorb release page, choose More info, then Run anyway.</p></div>
-      <div class="faq-item paper"><h3>How do I download and install Melorb?</h3><p>Open the Melorb release page v1.0.0-beta.1 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.</p></div>
+      <div class="faq-item paper"><h3>How do I download and install Melorb?</h3><p>Open the Melorb release page v1.0.0-beta.2 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.</p></div>
       <div class="faq-item paper"><h3>What does Melorb need to run, and is there a macOS version?</h3><p>Melorb needs Windows 10 or 11 (x64) and the Microsoft Edge WebView2 Runtime, which Windows 11 includes. Windows N and KN editions need the Media Feature Pack. Per-app audio capture needs Windows 11, or Windows 10 build 20348 or later. There is no macOS version.</p></div>
       <div class="faq-item paper"><h3>Which AI clients can connect to Melorb?</h3><p>Any MCP client can register melorb_mcp.exe. The documentation names Claude Code and Antigravity, and the band column in the Melorb window recognises Claude, Codex, Gemini and Grok by name.</p></div>
       <div class="faq-item paper"><h3>Does Melorb generate a whole song from one sentence?</h3><p>No. Melorb contains no text-to-music model, and that is deliberate: an AI agent uses the same tools a person would, writing notes, picking instruments, adding effects, rendering and measuring loudness. Every step stays in the project where you can see it and change it.</p></div>
@@ -625,6 +635,7 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
       <div class="faq-item paper"><h3>Can I use several outputs of one audio interface at once in Melorb?</h3><p>Yes, in WASAPI mode. Windows lists many interfaces as several two-channel devices, and Melorb uses all the devices of one card together as one card, so every output pair and input is available. You can add devices of other cards as well, up to 8. On the test machine an added output cost about 43 to 47 ms of extra delay and an added input about 33 ms; it is not the low-latency path, which is ASIO.</p></div>
       <div class="faq-item paper"><h3>Can I use my own VST3 plugins in Melorb?</h3><p>Yes. VST3 effects work on the live rack and in songs, and VST3 instruments work in songs. Each plugin runs in its own process, so a crash or hang does not take Melorb down. VST is a trademark of Steinberg Media Technologies GmbH.</p></div>
       <div class="faq-item paper"><h3>Does Melorb remove background noise from my microphone?</h3><p>Yes, with the built-in min0ise denoiser, which reports no delay of its own. It works at 44.1 and 48 kHz; at other sample rates no noise reduction runs.</p></div>
+      <div class="faq-item paper"><h3>Can Melorb sing?</h3><p>Experimentally. A singer track sings the notes you write, with a lyric on each note, in Mandarin, Cantonese or English, through a separate engine that you install yourself with an install script (about 7 GB; it needs an NVIDIA graphics card and 64-bit Python 3.12). No voices are included: you make one from a recording of a voice you have the right to use. Nobody has judged the sound good yet. So far only Mandarin has been sung with a real voice, English only briefly, and Cantonese never. Melorb still has no text-to-music model.</p></div>
       <div class="faq-item paper"><h3>What does not work yet in Melorb?</h3><p>There is no text-to-music, pitch correction, MP3 or Opus export, and no macOS version. The full list is in the Known limits section.</p></div>
       <div class="faq-item paper"><h3>Who makes Melorb?</h3><p>Melorb is developed by YUSUHAO, an individual developer also known as Mint, who holds the copyright. Their GitHub account is Link2theWorld.</p></div>
     </div>
@@ -640,11 +651,11 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
         <li>Melorb is closed-source freeware: free to download and use, copyright YUSUHAO, and modifying, decompiling or redistributing it is not allowed.</li>
         <li>Melorb runs on Windows 10 and 11 (x64) and needs the Microsoft Edge WebView2 Runtime; there is no macOS version.</li>
         <li>The Melorb installer and portable zip are not code-signed, so Windows SmartScreen warns; their SHA-256 values are in SHA256SUMS.txt on the release page.</li>
-        <li>Melorb offers 54 MCP tools through melorb_mcp.exe, so AI agents can create, edit, render, analyse and record songs.</li>
-        <li>Melorb applies each batch of song edits (46 kinds of operation) completely or not at all, and each batch is one undo step.</li>
+        <li>Melorb offers 57 MCP tools through melorb_mcp.exe, so AI agents can create, edit, render, analyse and record songs.</li>
+        <li>Melorb applies each batch of song edits (48 kinds of operation) completely or not at all, and each batch is one undo step.</li>
         <li>Melorb has 16 built-in effect types and five instrument kinds (synth, drum machine, SFZ, SoundFont, VST3), and renders offline with a loudness report.</li>
         <li>Melorb supports ASIO® and WASAPI; in WASAPI mode it can use all Windows devices of one sound card, and devices of other cards, as one card.</li>
-        <li>Melorb has no text-to-music model: AI agents use the same tools a person would.</li>
+        <li>Melorb has no text-to-music model: AI agents use the same tools a person would. Its experimental singer track needs a separately installed engine (about 7 GB, an NVIDIA graphics card), and no voices are included.</li>
         <li>Melorb's window is in Chinese, English and Korean.</li>
       </ul>
     </div>

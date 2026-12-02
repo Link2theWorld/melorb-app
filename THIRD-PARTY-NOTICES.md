@@ -5,7 +5,7 @@ Melorb itself is proprietary software (Copyright (c) 2026 YUSUHAO, all rights re
 This file is generated automatically by `tools/package/generate-notices.ps1` from `third_party/README.md` and the
 licence files under `third_party/`. Do not edit it by hand: regenerate it whenever a third-party dependency changes.
 
-**Package scope:** core Melorb components plus build-specific optional components: app-local Visual C++ Runtime, ASIO®, Lethe / ONNX Runtime (DLLs only; neural model weights excluded).
+**Package scope:** core Melorb components plus build-specific optional components: app-local Visual C++ Runtime, ASIO®.
 
 ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
@@ -24,8 +24,6 @@ No licence text was guessed or fabricated.
 
 | Component | Version / Commit | Licence | Notice / Licence Source | Usage |
 | --- | --- | --- | --- | --- |
-| [RNNoise](https://github.com/xiph/rnnoise) | 0.2 发行包；v0.2 对应 904a876dce1f9ab8860c0a5000ed151f9f6eef58 | BSD-3-Clause | `third_party/rnnoise/COPYING` | Real-time 48 kHz neural noise suppression (statically linked in melorb_core) |
-| [SpeexDSP](https://github.com/xiph/speexdsp) | SpeexDSP-1.2.1 / 1b28a0f61bc31162979e1f26f3981fc3637095c8 | BSD-3-Clause | `third_party/speexdsp/COPYING` | Low-latency noise suppression and FFT utilities (statically linked in melorb_core) |
 | [Signalsmith DSP](https://github.com/Signalsmith-Audio/dsp) | v1.7.3 / ca390d28c41ea5108a528e2e81faa4088f2f8ac8 | MIT | `third_party/signalsmith/signalsmith-dsp/LICENSE.txt` | Header-only RealFFT used by ProEQ spectrum analysis and offline audio analysis |
 | [Signalsmith Basics](https://github.com/Signalsmith-Audio/basics) | 1.2.1 / 369e906e03760ec219d07b06fa06dc4fd099f377 | MIT | `third_party/signalsmith/signalsmith-basics/LICENSE.txt` | Vendored in third_party/signalsmith (no longer compiled into release binaries since Space24 was replaced by Mintaria Elysium in 2026-11; listed for repository completeness) |
 | [libebur128](https://github.com/jiixyj/libebur128) | v1.2.6 / 67b33abe1558160ed76ada1322329b0e9e058b02（2026-11-24 取自 https://github.com/jiixyj/libebur128/archive/refs/tags/v1.2.6.tar.gz） | MIT | `third_party/libebur128/COPYING` | BS.1770 / EBU R128 loudness and true-peak measurement (statically linked in melorb_arrange_analysis) |
@@ -59,101 +57,8 @@ No licence text was guessed or fabricated.
 | [Google Fonts (Long Cang, Caveat 600, Noto Sans SC 400/500)](https://fonts.google.com/) | fetched 2026-11-16 (ui/fonts/flover/*.woff2) | OFL-1.1 | `ui/fonts/OFL-Caveat.txt`; `ui/fonts/OFL-LongCang.txt`; `ui/fonts/OFL-NotoSansSC.txt` | Bundled UI web fonts in ui/fonts/flover/ (.woff2 subsets); the licence texts ship beside them in ui/fonts/ |
 | Microsoft Visual C++ Redistributable Runtime (app-local) | 14.50.35719.0 | Microsoft Visual Studio Distributable Code / Software License Terms (proprietary; not in tree) | Not in tree (flagged above) | App-local CRT DLLs required by /MD binaries without administrator privileges: MSVCP140.dll, MSVCP140_1.dll, MSVCP140_2.dll, MSVCP140_ATOMIC_WAIT.dll, VCRUNTIME140.dll, VCRUNTIME140_1.dll |
 | Steinberg ASIO SDK | 2.3.4 (external SDK; see third_party/README.md) | Steinberg ASIO SDK Licensing Agreement (proprietary; the SDK is also offered under GPL-3.0, which Melorb does not use) | `Steinberg ASIO SDK LICENSE.txt (identical to common/LICENSE.txt; from build ASIO SDK directory, gitignored)` | Optional low-latency ASIO audio backend compiled into melorb_rtaudio / melorb_host.exe |
-| ONNX Runtime (optional Lethe runtime) | 1.31.1 (from MELORB_ONNXRUNTIME_DIR) | MIT (plus upstream ThirdPartyNotices.txt) | `ONNX Runtime LICENSE (from MELORB_ONNXRUNTIME_DIR)`; shipped `licenses/ONNXRuntime-ThirdPartyNotices.txt` | Optional neural inference runtime (onnxruntime.dll) dynamically loaded by Mintaria Lethe Standard / LowLatency modes |
-| RNNoise for Mintaria Lethe Light mode | xiph/rnnoise commit 70f1d256acd4b34a572f999a05c87bf00b67730d (little model) | BSD-3-Clause | `xiph/rnnoise 70f1d25 COPYING (from MELORB_LETHE_RNNOISE_DIR)` | Optional Light denoiser DLL (melorb_lethe_rnnoise.dll) loaded at runtime by Mintaria Lethe |
 
 ## Full Licence Texts
-
-### RNNoise
-
-- **Version / Commit:** 0.2 发行包；v0.2 对应 904a876dce1f9ab8860c0a5000ed151f9f6eef58
-- **Licence:** BSD-3-Clause
-- **Homepage:** <https://github.com/xiph/rnnoise>
-- **Usage:** Real-time 48 kHz neural noise suppression (statically linked in melorb_core)
-
-Source: `third_party/rnnoise/COPYING`
-
-```text
-Copyright (c) 2007-2017, 2024 Jean-Marc Valin
-Copyright (c) 2023 Amazon
-Copyright (c) 2017, Mozilla
-Copyright (c) 2005-2017, Xiph.Org Foundation
-Copyright (c) 2003-2004, Mark Borgerding
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-
-- Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-
-- Redistributions in binary form must reproduce the above copyright
-notice, this list of conditions and the following disclaimer in the
-documentation and/or other materials provided with the distribution.
-
-- Neither the name of the Xiph.Org Foundation nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION
-OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-```
-
-### SpeexDSP
-
-- **Version / Commit:** SpeexDSP-1.2.1 / 1b28a0f61bc31162979e1f26f3981fc3637095c8
-- **Licence:** BSD-3-Clause
-- **Homepage:** <https://github.com/xiph/speexdsp>
-- **Usage:** Low-latency noise suppression and FFT utilities (statically linked in melorb_core)
-
-Source: `third_party/speexdsp/COPYING`
-
-```text
-Copyright 2002-2008 	Xiph.org Foundation
-Copyright 2002-2008 	Jean-Marc Valin
-Copyright 2005-2007	Analog Devices Inc.
-Copyright 2005-2008	Commonwealth Scientific and Industrial Research
-                        Organisation (CSIRO)
-Copyright 1993, 2002, 2006 David Rowe
-Copyright 2003 		EpicGames
-Copyright 1992-1994	Jutta Degener, Carsten Bormann
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-
-- Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-
-- Redistributions in binary form must reproduce the above copyright
-notice, this list of conditions and the following disclaimer in the
-documentation and/or other materials provided with the distribution.
-
-- Neither the name of the Xiph.org Foundation nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION OR
-CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-```
 
 ### Signalsmith DSP
 
@@ -2552,83 +2457,5 @@ Best Practice recommendation:
 Please refer to the Steinberg ASIO usage guidelines for the use of ASIO, ASIO logo and ASIO 
 compatible logos.
 //----------------------------------------------------------------------------------
-```
-
-### ONNX Runtime (optional Lethe runtime)
-
-- **Version / Commit:** 1.31.1 (from MELORB_ONNXRUNTIME_DIR)
-- **Licence:** MIT (plus upstream ThirdPartyNotices.txt)
-- **Usage:** Optional neural inference runtime (onnxruntime.dll) dynamically loaded by Mintaria Lethe Standard / LowLatency modes
-- **Note:** Full ONNX Runtime third-party notices (344 KB) are shipped in `licenses/ONNXRuntime-ThirdPartyNotices.txt`.
-- **Additional shipped notice file:** `licenses/ONNXRuntime-ThirdPartyNotices.txt`
-
-Source: `ONNX Runtime LICENSE (from MELORB_ONNXRUNTIME_DIR)`
-
-```text
-MIT License
-
-Copyright (c) Microsoft Corporation
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-### RNNoise for Mintaria Lethe Light mode
-
-- **Version / Commit:** xiph/rnnoise commit 70f1d256acd4b34a572f999a05c87bf00b67730d (little model)
-- **Licence:** BSD-3-Clause
-- **Usage:** Optional Light denoiser DLL (melorb_lethe_rnnoise.dll) loaded at runtime by Mintaria Lethe
-- **Note:** DeepFilterNet3 neural model weights (df3/, df3_ll/) are NOT included in this package because their weight / training-data licensing is unresolved.
-
-Source: `xiph/rnnoise 70f1d25 COPYING (from MELORB_LETHE_RNNOISE_DIR)`
-
-```text
-Copyright (c) 2007-2017, 2024 Jean-Marc Valin
-Copyright (c) 2023 Amazon
-Copyright (c) 2017, Mozilla
-Copyright (c) 2005-2017, Xiph.Org Foundation
-Copyright (c) 2003-2004, Mark Borgerding
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-
-- Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-
-- Redistributions in binary form must reproduce the above copyright
-notice, this list of conditions and the following disclaimer in the
-documentation and/or other materials provided with the distribution.
-
-- Neither the name of the Xiph.Org Foundation nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION
-OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 

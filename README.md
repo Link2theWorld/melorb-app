@@ -4,13 +4,13 @@
 
 Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows 10 and 11. Play, edit and record songs in its window, or let an AI agent that speaks MCP, such as Claude Code, compose and mix with you. Version 1.0.0 is a public beta.
 
-Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.1)
+Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.2)
 
 ## Download Melorb for Windows
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.1/SHA256SUMS.txt): the SHA-256 of the release files.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed; its window is in Chinese, English or Korean.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.2/SHA256SUMS.txt): the SHA-256 of the release files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases)
 
 **Public beta, not code-signed.** Windows SmartScreen will probably show "Windows protected your PC" when you run the installer or `melorb_host.exe`. If you downloaded from the release page and the SHA-256 matches, choose **More info**, then **Run anyway**. A checksum shows the file is intact and is the one on the release page; it does not show who built it, which only a code signature would.
@@ -37,20 +37,21 @@ Both are from the interface in a browser preview with demo data: playback is sim
 - Two output orbs: Stream (what the audience hears) and Monitor (what you hear). 8 sources, 4 outputs, each source with its own effect chain per output.
 - Per-app capture of games, music and voice chat through Windows process loopback.
 - Ducking per output, VocalFlex (EQ, tube colour, compression and de-essing on one two-dimensional control), one-click voice clean-up, and a 180-second flashback on F9.
-- Noise suppression: the built-in min0ise voice denoiser (reports 0 ms delay of its own) or SpeexDSP.
+- Noise suppression: the built-in min0ise voice denoiser (reports 0 ms delay of its own; works at 44.1 and 48 kHz, and at other sample rates no noise reduction runs).
 - A simple mode in a portrait window, with a microphone, a backing music and an effects lane.
 
 **Song, arrange, record**
 - Play a song in real time, edit notes and clips on a timeline, and record sound-card input and a MIDI keyboard into it, with count-in, metronome, punch range, loop recording and comping.
 - Five starter templates that need no sound pack; SFZ, SoundFont and VST3 instruments if you add them.
 - Import standard MIDI, WAV, FLAC and MP3; export WAV or FLAC finished to a target loudness.
+- An experimental singer track: write a lyric on each note and a separate engine sings it in Mandarin, Cantonese or English. You install the engine yourself with `tools\singer\install.ps1` (about 7 GB, an NVIDIA graphics card and 64-bit Python 3.12), and no voices are included: you make one from a recording of a voice you have the right to use. Nobody has judged the sound good yet.
 
 **Mixing and effects**
 - 16 built-in effect types (gate, compressor, EQ, de-esser, vocal rider, reverb, delay, chorus, loudness maximiser, tube saturation, 24-band ProEQ, true-peak limiter, multiband compressor, stereo tool, transient shaper, linear-phase EQ) plus VST3 effects, each plugin in its own process.
 - Sidechain, buses and sends, automation, offline render with a loudness report, analysis and mastering tools.
 
 **AI agents over MCP**
-- `melorb_mcp.exe` offers 54 MCP tools. An agent creates songs, writes notes as text, picks instruments, adds effects, renders, analyses and records, in batches of up to 46 kinds of edit that apply completely or not at all, with undo.
+- `melorb_mcp.exe` offers 57 MCP tools. An agent creates songs, writes notes as text, picks instruments, adds effects, renders, analyses and records, in batches of up to 48 kinds of edit that apply completely or not at all, with undo.
 - The agent only reaches the folders you allow, cannot change your sound card or overwrite files, and everything it does shows in the window. Melorb has no text-to-music model: the agent uses the same tools a person would.
 
 **Audio devices, multi-device card and ASIO®**
@@ -76,7 +77,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a tr
 
 ## Current status and known limits
 
-This is a public beta. The state on 2026-11-28:
+This is a public beta. The state on 2026-12-02:
 
 - Nobody has listened critically to any output: processors, instruments, templates, mastering, recordings, noise suppression.
 - Not yet run by hand with a real MCP client; only scripts and simulated clients connected.
@@ -84,6 +85,7 @@ This is a public beta. The state on 2026-11-28:
 - Recording alignment and latency compensation are unverified (the card input was digital silence in the runs). No hardware MIDI keyboard was tried; real third-party VST3 instruments inside songs were never run.
 - The multi-device card was tested on one machine at 48 kHz. Unplugging cards, other sample rates and faulty added devices are not verified.
 - min0ise was measured on a test set and on one sound card, not listened to; many sources, 64-frame buffers and 96 kHz were not tested.
+- The singer track is experimental. It needs the optional engine and your own recording of a voice you may use, and no voices are included. Nobody has judged its sound good; the only verdict so far was unfavourable. So far only Mandarin has been sung with a real voice, English only briefly, and Cantonese never. A render or sing job started through `melorb_mcp.exe` belongs to that process, so a client that starts a new process for every call cannot poll it.
 - Known limits: with plugins in a song, editing while playing cuts sounding notes and reverb tails; playback starts about 0.1 s late; the metronome has no volume control.
 - Not in this release: text-to-music (by design), pitch correction, multitrack alignment, convolution reverb, MP3 and Opus export, macOS. The default sound pack has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar.
 
