@@ -2,6 +2,125 @@
 
 [English](#english) · [简体中文](#简体中文) · [한국어](#한국어)
 
+## 1.0.0 public beta 4 (2026-12-02)
+
+### English
+
+The fourth public beta of Melorb (tag `v1.0.0-beta.4`, a pre-release): a security and fix release on top of beta 3. Same file names; one visible change in the package: there is no `ui` folder any more.
+
+Security:
+- The programs are built with Windows exploit protections: Control Flow Guard in every executable, hardware shadow stacks (CET) in `melorb_mcp.exe`, and stricter compiler security checks. They no longer look in the current folder or on PATH for DLLs.
+- The window's page is now packed inside `melorb_host.exe` (minified and stored encrypted) instead of shipping as a readable `ui` folder, and it runs under a Content-Security-Policy: the page cannot navigate frames elsewhere, start downloads or get device permissions (only reading the clipboard for pasting lyrics is allowed). Nothing of the page is written to the browser cache on disk.
+- The released `melorb_host.exe` no longer accepts the development switches (`--dev`, `--ui` and the test-only ones) and ignores the WebView2 debugging environment variables.
+- Agent link (MCP): a path given by an agent is checked against the allowed folders before any file is touched, so network paths (`\\host\share\...`) and device paths are refused outright; a client that connects without authenticating is dropped after 5 seconds; the connection file that holds the session token is created readable by the current user only.
+- Plugins: values the main program reads from a plugin's worker process are read once and bounded, and the saved plugin list is checked again when it is loaded.
+- The optional sound-library script `tools\get-sounds.ps1` checks https on every redirect and re-checks an archive's SHA-256 immediately before unpacking it.
+
+Changed:
+- The headless host that `melorb_mcp.exe` starts refuses, as an agent work folder (`--work`, also `--songs-dir` and `--recordings-dir`), a drive root, the user profile folder itself, `%APPDATA%` or `%LOCALAPPDATA%` themselves, Program Files, and the Windows and Startup folders; it prints why and exits. Use a folder made for the work, for example one inside Documents. Agents must also name files by their long path (8.3 short names are refused).
+
+Fixed:
+- A take-lane swipe that is cancelled no longer changes the comp.
+- A MIDI note held by both the on-screen keyboard and the computer keyboard stays on until every key is released.
+- The Automation panel's labels follow a renamed track or send.
+- Clicking a mixer send's fader handle no longer changes its gain.
+- The piano-roll note tools stay inside the selected pitch range.
+- Undo of "optimize voice" from an old scene no longer changes a new scene.
+- A recording preview stops when the library switches folders.
+- An agent flag's hover timer keeps running while the pointer stays on the same source.
+- Go Live's "Add to Stream" adds the microphone to Stream only.
+- A new device notice replaces one that is still fading out.
+- Dragging a note sideways in the piano roll no longer changes its pitch.
+- The ProEQ shape shortcut no longer leaves a notch set to Brickwall.
+- A cancelled gesture on an Automation or MIDI CC lane no longer commits the edit.
+- ProEQ's frequency field accepts the note names it shows, including octave 10 (C10).
+- Note ends are quantized in the window the same way the engine does it.
+- The arrangement's render panel is repainted after the song view is rebuilt.
+- A closed popover in the song view no longer dismisses the one that replaced it.
+- In a zoomed-out MIDI clip preview a short note no longer hides a sustained one.
+- A cancelled drag on a song mixer control no longer changes the song.
+- The computer-keyboard MIDI input stays playable at its highest octave.
+
+Everything else, including the known limits, is as in beta 3. The files are still not code-signed.
+
+### 简体中文
+
+Melorb 的第四个公开测试版（标签 `v1.0.0-beta.4`，预发布）：在 beta 3 上做安全加固和修错误的版本。文件名不变；安装包里有一处看得见的变化：不再有 `ui` 文件夹。
+
+安全加固：
+- 程序按 Windows 的漏洞利用防护来构建：每个可执行文件都开启控制流防护（Control Flow Guard），`melorb_mcp.exe` 还开启硬件影子栈（CET），编译器的安全检查也更严格。程序不再到当前文件夹或 PATH 里找 DLL。
+- 窗口的页面现在打包在 `melorb_host.exe` 里（压缩后加密存放），不再以可直接读取的 `ui` 文件夹发布，并且在内容安全策略（Content-Security-Policy）下运行：页面不能把框架导航到别处，不能发起下载，也拿不到设备权限（只允许为粘贴歌词而读取剪贴板）。页面的任何内容都不会写进磁盘上的浏览器缓存。
+- 发布版的 `melorb_host.exe` 不再接受开发用的开关（`--dev`、`--ui` 和仅供测试的开关），也忽略 WebView2 的调试环境变量。
+- agent 接入（MCP）：agent 给出的路径在碰任何文件之前，先对照允许的文件夹检查，所以网络路径（`\\host\share\...`）和设备路径会被直接拒绝；连上后不做认证的客户端 5 秒后会被断开；存放会话令牌的连接文件只有当前用户能读。
+- 插件：主程序从插件工作进程读到的值只读一次并限定大小，保存的插件列表在加载时会再检查一遍。
+- 可选的声音库脚本 `tools\get-sounds.ps1`：每次重定向都检查是 https，解包前一刻再核对压缩包的 SHA-256。
+
+变化：
+- 由 `melorb_mcp.exe` 启动的无窗口宿主，不再接受把下面这些位置当作 agent 的工作文件夹（`--work`，也包括 `--songs-dir` 和 `--recordings-dir`）：磁盘根目录、用户个人文件夹本身、`%APPDATA%` 或 `%LOCALAPPDATA%` 本身、Program Files、Windows 文件夹和“启动”文件夹；它会打印原因并退出。请用专门为这项工作准备的文件夹，例如“文档”里的一个文件夹。agent 给文件命名时也必须用长路径（8.3 短文件名会被拒绝）。
+
+修复：
+- 取消的取音轨滑动不再改动合成轨。
+- 屏幕键盘和电脑键盘同时按住的 MIDI 音符，会一直响到所有按键都松开。
+- 自动化面板里的标签会跟着改过名的轨道或发送一起变。
+- 点一下调音台发送推子的把手，不再改变它的增益。
+- 钢琴卷帘的音符工具不会超出选定的音高范围。
+- 从旧场景撤销“优化人声”，不再改动新场景。
+- 资料库切换文件夹时，录音试听会停下。
+- 停在同一个音源上时，agent 标记的悬停计时会继续走。
+- 开播页的“加入 Stream”只把麦克风加到 Stream。
+- 新的设备提示会替换还在淡出的旧提示。
+- 在钢琴卷帘里把音符横向拖动，不再改变它的音高。
+- ProEQ 的形状快捷键不再把陷波留在 Brickwall。
+- 在自动化或 MIDI CC 轨上取消的手势，不再提交修改。
+- ProEQ 的频率输入框接受它显示出来的音名，包括第 10 个八度（C10）。
+- 窗口里音符结尾的量化方式和引擎一致。
+- 重建歌曲视图之后，编曲的渲染面板会重新绘制。
+- 歌曲视图里关掉的弹出层，不再把顶替它的那一个弹出层关掉。
+- 缩小显示的 MIDI 片段预览里，短音符不再盖住持续的长音。
+- 在歌曲调音台的控件上取消的拖动，不再改动歌曲。
+- 电脑键盘的 MIDI 输入在最高的八度仍然可以弹。
+
+其余一切，包括已知限制，都和 beta 3 一样。文件仍然没有代码签名。
+
+### 한국어
+
+Melorb의 네 번째 공개 베타입니다(태그 `v1.0.0-beta.4`, 사전 릴리스). 베타 3 위에 보안을 강화하고 버그를 고친 릴리스입니다. 파일 이름은 같고, 패키지에서 눈에 보이는 변화는 하나입니다. 이제 `ui` 폴더가 없습니다.
+
+보안 강화:
+- 프로그램을 Windows 익스플로잇 방어 기능을 켜고 빌드했습니다. 모든 실행 파일에 Control Flow Guard를 적용하고, `melorb_mcp.exe`에는 하드웨어 섀도 스택(CET)을 적용했으며, 컴파일러 보안 검사도 더 엄격해졌습니다. DLL을 현재 폴더나 PATH에서 찾지 않습니다.
+- 창의 화면이 이제 `melorb_host.exe` 안에 들어 있고(최소화한 뒤 암호화해 저장), 읽을 수 있는 `ui` 폴더로 배포되지 않습니다. 화면은 콘텐츠 보안 정책(Content-Security-Policy) 아래에서 실행되어, 프레임을 다른 곳으로 이동시키거나 다운로드를 시작하거나 장치 권한을 얻을 수 없습니다(가사를 붙여넣기 위한 클립보드 읽기만 허용). 화면의 내용은 디스크의 브라우저 캐시에 남지 않습니다.
+- 배포판 `melorb_host.exe`는 개발용 스위치(`--dev`, `--ui`, 테스트 전용 스위치)를 더 이상 받지 않고 WebView2 디버깅 환경 변수도 무시합니다.
+- 에이전트 연결(MCP): 에이전트가 준 경로는 파일에 손대기 전에 허용된 폴더와 대조하므로 네트워크 경로(`\\host\share\...`)와 장치 경로는 곧바로 거부됩니다. 인증하지 않고 연결한 클라이언트는 5초 뒤에 끊깁니다. 세션 토큰이 든 연결 파일은 현재 사용자만 읽을 수 있게 만들어집니다.
+- 플러그인: 메인 프로그램이 플러그인 작업 프로세스에서 읽는 값은 한 번만 읽고 크기를 제한하며, 저장된 플러그인 목록은 불러올 때 다시 확인합니다.
+- 선택 사항인 사운드 라이브러리 스크립트 `tools\get-sounds.ps1`: 리디렉션마다 https인지 확인하고, 압축을 풀기 직전에 파일의 SHA-256을 다시 확인합니다.
+
+달라진 것:
+- `melorb_mcp.exe`가 시작하는 창 없는 호스트는 다음 위치를 에이전트 작업 폴더(`--work`, `--songs-dir`, `--recordings-dir` 포함)로 받지 않습니다. 드라이브 루트, 사용자 프로필 폴더 자체, `%APPDATA%`와 `%LOCALAPPDATA%` 자체, Program Files, Windows 폴더와 시작 프로그램 폴더입니다. 이유를 출력하고 종료합니다. 작업용으로 만든 폴더(예: 문서 안의 폴더)를 쓰세요. 에이전트는 파일도 긴 경로로 지정해야 합니다(8.3 짧은 이름은 거부됩니다).
+
+고친 것:
+- 취소한 테이크 레인 스와이프가 더 이상 컴프를 바꾸지 않습니다.
+- 화면 건반과 컴퓨터 키보드로 동시에 누른 MIDI 음은 모든 키를 뗄 때까지 켜져 있습니다.
+- 오토메이션 패널의 라벨이 이름을 바꾼 트랙이나 센드를 따라갑니다.
+- 믹서 센드의 페이더 손잡이를 클릭해도 게인이 바뀌지 않습니다.
+- 피아노 롤의 음표 도구가 선택한 음높이 범위를 벗어나지 않습니다.
+- 오래된 씬에서 "목소리 최적화"를 실행 취소해도 새 씬이 바뀌지 않습니다.
+- 라이브러리가 폴더를 바꾸면 녹음 미리듣기가 멈춥니다.
+- 포인터가 같은 소스 위에 있는 동안 에이전트 깃발의 호버 타이머가 계속 흘러갑니다.
+- Go Live의 "Add to Stream"은 마이크를 Stream에만 추가합니다.
+- 새 장치 알림이 아직 사라지는 중인 알림을 대체합니다.
+- 피아노 롤에서 음표를 옆으로 끌어도 음높이가 바뀌지 않습니다.
+- ProEQ 모양 단축키가 더 이상 노치를 Brickwall로 남겨 두지 않습니다.
+- 오토메이션이나 MIDI CC 레인에서 취소한 제스처가 더 이상 편집을 확정하지 않습니다.
+- ProEQ의 주파수 입력란이 표시되는 음 이름을 받아들이며, 옥타브 10(C10)도 됩니다.
+- 창에서 음표 끝의 퀀타이즈가 엔진과 같은 방식으로 이루어집니다.
+- 곡 보기를 다시 만든 뒤 편곡의 렌더 패널을 다시 그립니다.
+- 곡 보기에서 닫은 팝오버가 그 자리를 대신한 팝오버를 닫지 않습니다.
+- 축소한 MIDI 클립 미리보기에서 짧은 음이 길게 이어지는 음을 가리지 않습니다.
+- 곡 믹서 컨트롤에서 취소한 드래그가 더 이상 곡을 바꾸지 않습니다.
+- 컴퓨터 키보드 MIDI 입력이 가장 높은 옥타브에서도 연주됩니다.
+
+그 밖의 모든 것은 알려진 한계를 포함해 베타 3과 같습니다. 파일에는 아직 코드 서명이 없습니다.
+
 ## 1.0.0 public beta 3 (2026-12-02)
 
 ### English

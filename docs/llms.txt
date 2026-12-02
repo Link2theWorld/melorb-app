@@ -26,10 +26,10 @@ Key facts (state of 2026-12-02). Each line can be quoted on its own.
 
 ## Download
 
-- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3): release notes and files.
-- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
-- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
-- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/SHA256SUMS.txt): to check both files.
+- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4): release notes and files.
+- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
+- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
+- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt): to check both files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases): every published version.
 - [Download section](https://link2theworld.github.io/melorb-app/en/#download): how to get past the SmartScreen warning and verify the files.
 

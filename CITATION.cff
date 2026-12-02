@@ -13,7 +13,8 @@ abstract: >-
 authors:
   - name: "YUSUHAO (Mint)"
     website: "https://github.com/Link2theWorld"
-# version and date-released are left empty on purpose: the owner fills them in at each release.
+version: "1.0.0-beta.4"
+date-released: 2026-12-02
 repository-code: "https://github.com/Link2theWorld/melorb-app"
 url: "https://link2theworld.github.io/melorb-app/"
 # Proprietary end-user licence with no SPDX identifier: see the LICENSE file.

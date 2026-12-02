@@ -4,7 +4,7 @@
 
 Melorb (弥洛) is a free DAW and live-streaming audio mixer for Windows 10 and 11. It hosts VST3 plugins, has built-in noise suppression, and comes with an MCP server, so an AI agent such as Claude Code can compose and mix with you. Play, edit and record songs in its window, or mix a stream: games, music and voice chat in, one mix for OBS and one for your headphones out. Version 1.0.0 is a public beta, and Melorb is closed-source freeware.
 
-Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3)
+Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4)
 
 ## Key facts
 
@@ -23,9 +23,9 @@ Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](http
 
 ## Download Melorb for Windows
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed; its window is in Chinese, English or Korean.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/SHA256SUMS.txt): the SHA-256 of the release files.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed; its window is in Chinese, English or Korean.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt): the SHA-256 of the release files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases)
 
 **Public beta, not code-signed.** Windows SmartScreen will probably show "Windows protected your PC" when you run the installer or `melorb_host.exe`. If you downloaded from the release page and the SHA-256 matches, choose **More info**, then **Run anyway**. A checksum shows the file is intact and is the one on the release page; it does not show who built it, which only a code signature would.

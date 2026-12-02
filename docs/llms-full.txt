@@ -1,7 +1,7 @@
 # Melorb: full fact sheet for language models
 
 Melorb (弥洛) 1.0.0 public beta, last updated 2026-12-02. The same facts as the web pages, in English, then Chinese (中文), then Korean (한국어).
-Home pages: https://link2theworld.github.io/melorb-app/en/ (English), https://link2theworld.github.io/melorb-app/ (中文), https://link2theworld.github.io/melorb-app/ko/ (한국어). Download: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3
+Home pages: https://link2theworld.github.io/melorb-app/en/ (English), https://link2theworld.github.io/melorb-app/ (中文), https://link2theworld.github.io/melorb-app/ko/ (한국어). Download: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4
 This file is generated from the page copy by site/tools/build.mjs.
 
 # English
@@ -12,10 +12,10 @@ Version 1.0.0 public beta · Last updated 2026-12-02
 
 ## Download Melorb 1.0.0 (public beta) for Windows
 
-- Installer: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-setup.exe
-- Portable zip: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-portable.zip
-- Checksums: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/SHA256SUMS.txt
-- Release page and notes: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3
+- Installer: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe
+- Portable zip: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip
+- Checksums: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt
+- Release page and notes: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4
 - All releases: https://github.com/Link2theWorld/melorb-app/releases
 
 The installer is not code-signed, so Windows (SmartScreen) stops it first:
@@ -180,7 +180,7 @@ The Melorb 1.0.0 installer is not code-signed, so Windows shows a warning first.
 
 ### How do I download and install Melorb?
 
-Open the Melorb release page v1.0.0-beta.3 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.
+Open the Melorb release page v1.0.0-beta.4 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.
 
 ### What does Melorb need to run, and is there a macOS version?
 
@@ -234,10 +234,10 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 
 ## 下载 Melorb 1.0.0（公开测试版）
 
-- 安装包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-setup.exe
-- 免安装压缩包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-portable.zip
-- 校验文件: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/SHA256SUMS.txt
-- 发布页和更新说明: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3
+- 安装包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe
+- 免安装压缩包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip
+- 校验文件: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt
+- 发布页和更新说明: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4
 - 全部版本: https://github.com/Link2theWorld/melorb-app/releases
 
 安装包没有代码签名，Windows（SmartScreen）会先拦一下：
@@ -402,7 +402,7 @@ Melorb 1.0.0 的安装包没有代码签名，Windows 会先拦一下。从 Melo
 
 ### 怎么下载和安装 Melorb？
 
-打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.3，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。
+打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.4，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。
 
 ### Melorb 需要什么系统？有 macOS 版吗？
 
@@ -456,10 +456,10 @@ Melorb 由个人开发者 YUSUHAO（也叫 Mint）开发，版权归 YUSUHAO 所
 
 ## Melorb 1.0.0(공개 베타) 다운로드
 
-- 설치 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-setup.exe
-- 설치 없이 쓰는 압축 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/Melorb-1.0.0-win64-portable.zip
-- 체크섬 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.3/SHA256SUMS.txt
-- 릴리스 페이지와 변경 내용: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.3
+- 설치 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe
+- 설치 없이 쓰는 압축 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip
+- 체크섬 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt
+- 릴리스 페이지와 변경 내용: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4
 - 모든 릴리스: https://github.com/Link2theWorld/melorb-app/releases
 
 설치 파일에 코드 서명이 없어서 Windows(SmartScreen)가 먼저 막습니다.
@@ -624,7 +624,7 @@ Melorb 1.0.0 설치 파일에는 코드 서명이 없어서 Windows가 먼저 �
 
 ### Melorb는 어떻게 내려받아 설치하나요?
 
-GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.3에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요.
+GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.4에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요.
 
 ### Melorb에는 어떤 환경이 필요한가요? macOS 버전도 있나요?
 
