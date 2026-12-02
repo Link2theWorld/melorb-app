@@ -17,7 +17,7 @@ Security:
 - The optional sound-library script `tools\get-sounds.ps1` checks https on every redirect and re-checks an archive's SHA-256 immediately before unpacking it.
 
 Changed:
-- The headless host that `melorb_mcp.exe` starts refuses, as an agent work folder (`--work`, also `--songs-dir` and `--recordings-dir`), a drive root, the user profile folder itself, `%APPDATA%` or `%LOCALAPPDATA%` themselves, Program Files, and the Windows and Startup folders; it prints why and exits. Use a folder made for the work, for example one inside Documents. Agents must also name files by their long path (8.3 short names are refused).
+- The headless host that `melorb_mcp.exe` starts refuses, as an agent work folder (`--work`, also `--songs-dir` and `--recordings-dir`), a drive root, the user profile folder itself, `%APPDATA%` or `%LOCALAPPDATA%` themselves, Program Files, and the Windows and Startup folders; it prints why and exits. Use a folder made for the work, for example one inside Documents.
 
 Fixed:
 - A take-lane swipe that is cancelled no longer changes the comp.
@@ -56,7 +56,7 @@ Melorb 的第四个公开测试版（标签 `v1.0.0-beta.4`，预发布）：在
 - 可选的声音库脚本 `tools\get-sounds.ps1`：每次重定向都检查是 https，解包前一刻再核对压缩包的 SHA-256。
 
 变化：
-- 由 `melorb_mcp.exe` 启动的无窗口宿主，不再接受把下面这些位置当作 agent 的工作文件夹（`--work`，也包括 `--songs-dir` 和 `--recordings-dir`）：磁盘根目录、用户个人文件夹本身、`%APPDATA%` 或 `%LOCALAPPDATA%` 本身、Program Files、Windows 文件夹和“启动”文件夹；它会打印原因并退出。请用专门为这项工作准备的文件夹，例如“文档”里的一个文件夹。agent 给文件命名时也必须用长路径（8.3 短文件名会被拒绝）。
+- 由 `melorb_mcp.exe` 启动的无窗口宿主，不再接受把下面这些位置当作 agent 的工作文件夹（`--work`，也包括 `--songs-dir` 和 `--recordings-dir`）：磁盘根目录、用户个人文件夹本身、`%APPDATA%` 或 `%LOCALAPPDATA%` 本身、Program Files、Windows 文件夹和“启动”文件夹；它会打印原因并退出。请用专门为这项工作准备的文件夹，例如“文档”里的一个文件夹。
 
 修复：
 - 取消的取音轨滑动不再改动合成轨。
@@ -95,7 +95,7 @@ Melorb의 네 번째 공개 베타입니다(태그 `v1.0.0-beta.4`, 사전 릴�
 - 선택 사항인 사운드 라이브러리 스크립트 `tools\get-sounds.ps1`: 리디렉션마다 https인지 확인하고, 압축을 풀기 직전에 파일의 SHA-256을 다시 확인합니다.
 
 달라진 것:
-- `melorb_mcp.exe`가 시작하는 창 없는 호스트는 다음 위치를 에이전트 작업 폴더(`--work`, `--songs-dir`, `--recordings-dir` 포함)로 받지 않습니다. 드라이브 루트, 사용자 프로필 폴더 자체, `%APPDATA%`와 `%LOCALAPPDATA%` 자체, Program Files, Windows 폴더와 시작 프로그램 폴더입니다. 이유를 출력하고 종료합니다. 작업용으로 만든 폴더(예: 문서 안의 폴더)를 쓰세요. 에이전트는 파일도 긴 경로로 지정해야 합니다(8.3 짧은 이름은 거부됩니다).
+- `melorb_mcp.exe`가 시작하는 창 없는 호스트는 다음 위치를 에이전트 작업 폴더(`--work`, `--songs-dir`, `--recordings-dir` 포함)로 받지 않습니다. 드라이브 루트, 사용자 프로필 폴더 자체, `%APPDATA%`와 `%LOCALAPPDATA%` 자체, Program Files, Windows 폴더와 시작 프로그램 폴더입니다. 이유를 출력하고 종료합니다. 작업용으로 만든 폴더(예: 문서 안의 폴더)를 쓰세요.
 
 고친 것:
 - 취소한 테이크 레인 스와이프가 더 이상 컴프를 바꾸지 않습니다.
