@@ -2,7 +2,7 @@
 
 > Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows, version 1.0.0 public beta. You can play, edit and record songs in its window, and AI agents that speak MCP, such as Claude Code, connect through melorb_mcp.exe and compose, mix and record with the same tools a person uses. Melorb is closed-source freeware by YUSUHAO (Mint).
 
-Key facts (state of 2026-11-28). Each line can be quoted on its own.
+Key facts (state of 2026-12-02). Each line can be quoted on its own.
 
 - Melorb is closed-source freeware: free to download and use, personal and commercial, copyright YUSUHAO. Modifying, decompiling, reverse engineering and redistributing it are not allowed. Some paid add-on features may come later; nothing is priced yet.
 - Melorb runs on Windows 10 and 11 (x64) and needs the Microsoft Edge WebView2 Runtime. There is no macOS version.
@@ -21,6 +21,7 @@ Key facts (state of 2026-11-28). Each line can be quoted on its own.
 - [Melorb home page, Korean (ko)](https://link2theworld.github.io/melorb-app/ko/): the overview in Korean.
 - [Full fact sheet for LLMs](https://link2theworld.github.io/melorb-app/llms-full.txt): the same facts, English then Chinese then Korean, with the FAQ.
 - [English FAQ](https://link2theworld.github.io/melorb-app/en/#faq): questions people ask about price, licence, safety, ASIO and WASAPI, VST3 and AI clients.
+- [Intro film](https://link2theworld.github.io/melorb-app/en/#video): 1 minute 29 seconds, real recordings of the installed app, Pachelbel Canon (public domain) arranged and mixed by an AI agent inside Melorb, instrumental; Mandarin narration with Chinese subtitles.
 - [Connect an AI agent](https://link2theworld.github.io/melorb-app/en/#setup): register melorb_mcp.exe in an MCP client.
 
 ## Download
@@ -32,13 +33,11 @@ Key facts (state of 2026-11-28). Each line can be quoted on its own.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases): every published version.
 - [Download section](https://link2theworld.github.io/melorb-app/en/#download): how to get past the SmartScreen warning and verify the files.
 
-## Limits and what is not verified
+## Known limits
 
-- Nobody has yet listened critically to any output of Melorb (processors, instruments, templates, mastering, recordings, noise suppression).
-- Melorb has not been run by hand with a real MCP client; only scripts and simulated clients connected.
-- Real-hardware tests used one sound card (Antelope Zen Quadro, ASIO and WASAPI) and virtual cables. A physical microphone, long sessions, other cards and the acoustic round-trip delay were not tested. Hardware MIDI keyboards and third-party VST3 instruments inside songs were not tried.
-- Recording alignment and latency compensation are unverified. The multi-device card was tested on one machine at 48 kHz.
-- Not in this release: text-to-music (by design), pitch correction, MP3 and Opus export, macOS.
+- With plugins in a song, editing while playing cuts sounding notes and reverb tails. Playback starts about 0.1 s late. The metronome has no volume control.
+- The default sound set has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar; strings and brass are General MIDI sounds only.
+- Not in this release: text-to-music (by design), pitch correction and auto-tune, multitrack alignment, convolution reverb, MP3 and Opus export, a macOS version.
 
 ## Optional
 
