@@ -2,6 +2,107 @@
 
 [English](#english) · [简体中文](#简体中文) · [한국어](#한국어)
 
+## 1.0.0 public beta 6 (2026-12-03)
+
+### English
+
+The sixth public beta of Melorb (tag `v1.0.0-beta.6`, a pre-release): optional accounts with sponsoring and cloud sync, a change to Vibe, and ten small interface fixes. Same file names.
+
+New: accounts, sponsoring and cloud sync (all optional):
+- An account is optional: you can use our cloud server to sync your settings, or never sign in. Sign up with a code sent to your e-mail; sign in with a code or, if you set one, a password. There is no third-party sign-in.
+- Without signing in, everything that existed before beta 6 keeps working, except Vibe (see "Changed"), and Melorb itself makes no network requests (the optional sound libraries download only when you choose to install them).
+- Sponsor us: ¥99 for one year, paid once by scanning a WeChat Pay code shown in Melorb. It does not renew by itself.
+- Sponsors can sync their mixer scenes and a few preferences across their computers, keep up to 30 earlier versions of each scene (for 30 days), recover deleted scenes within 30 days, and share a mixer scene with a share code that binds to the first account that claims it.
+- Nothing audible is uploaded: no recordings, flashback audio, song projects, sounds or voice files. Only scene settings and a few preferences sync.
+- When a year ends, nothing on your computer changes; the copy in the cloud becomes read-only.
+
+Changed:
+- Vibe (type a sentence such as "warmer mic" and the mixer changes) was free and worked offline up to beta 5. From beta 6 it needs a signed-in sponsor account and a network connection, because the sentence is matched on Melorb's server. The server does not store the sentence.
+
+Fixed:
+- The AI mailbox says "Copied" only after the text was really written to the clipboard; if it cannot be written, a selected read-only box is shown to copy from.
+- The checked state of segmented choice controls, as read by screen readers, now follows the highlighted option.
+- Leaving the shortcuts section cancels a shortcut that was being recorded.
+- With the on-screen piano open, the "no live track" notice now appears and disappears as the live track changes, without rebuilding the keys.
+- The button of a recording that is being previewed is named "Stop" for screen readers.
+- When you return to the song page, a singer job started elsewhere is found again. A render started by an agent can no longer be cancelled with the singer track's "Stop singing".
+- Cancelling a drag of a marker, a section boundary or an interleave boundary takes back the preview and commits no edit.
+- Renaming a marker or a section no longer reacts to Enter and Escape while the input method is still composing text.
+- A song list that arrives after you have left the DAW no longer pops up the song menu.
+- A notice that has a button with keyboard focus no longer disappears by itself.
+
+Corrected text:
+- The default sound-library install is 15 libraries (about 336.5 MiB), not 16 as earlier README versions said.
+- Added devices add about 33 to 55 ms of delay on the test machine (earlier text said up to 62 ms for virtual devices).
+
+Known limits of the account features: the terms of service and the privacy notice for accounts are drafts, not final. Everything else, including the other known limits, is as in beta 5.
+
+### 简体中文
+
+Melorb 的第六个公开测试版（标签 `v1.0.0-beta.6`，预发布）：新增可选的账号、赞助和云同步，Vibe 有变化，另修了十处界面上的小问题。文件名不变。
+
+新增：账号、赞助和云同步（都是可选的）：
+- 账号是可选的：可以用我们的云服务器同步您的设置。用邮箱收一个验证码就能注册；登录用验证码，也可以另设一个密码登录。没有第三方登录。
+- 不登录时，beta 6 以前就有的功能照常用（Vibe 除外，见“变化”），Melorb 自己也不发任何网络请求（可选的声音库只在你点了安装时才下载）。
+- 赞助我们：¥99 管一年，在 Melorb 里用微信支付扫码，一次付清，不会自动续费。
+- 赞助者可以在自己的电脑之间同步调音台场景和少数偏好；每个场景最多留 30 个早先的版本（保存 30 天）；删掉的场景 30 天内能找回；还能用分享码把一个调音台场景发给别人，码绑定第一个收下它的账号。
+- 不上传任何声音：录音、回溯音频、歌曲工程、音色和人声文件都不上传，同步的只有场景设置和少数偏好。
+- 一年到期以后，这台电脑上的一切都不变，云上的那份变成只读。
+
+变化：
+- Vibe（说一句“麦克风温暖一点”，调音台就跟着变）到 beta 5 为止是免费的，也不用联网。从 beta 6 起，它需要登录赞助者账号并联网，因为你说的那一句话要在 Melorb 的服务器上匹配。服务器不保存这句话。
+
+修复：
+- AI 信箱的复制按钮，只有文字真的写进剪贴板才显示“已复制”；写不进去时，会给出一个已选中的只读框供你复制。
+- 分段选择控件的选中状态（读屏软件读到的）现在跟着高亮的那一项走。
+- 离开“快捷键”分区时，会取消正在录入的快捷键。
+- 屏幕钢琴开着时，实时轨一变，“没有实时轨”的提醒就跟着显示或隐藏，不再重建琴键。
+- 正在试听的录音，它的按钮对读屏软件叫“停止”。
+- 回到歌曲页时，会重新找到在别处起的歌声任务。agent 起的渲染任务不能再被歌声轨的“停止唱”取消。
+- 取消标记、段落边界或穿插边界的拖动时，会撤回预览，不提交编辑。
+- 给标记或段落改名时，输入法还在组合文字，就不再响应 Enter 和 Escape。
+- 离开 DAW 之后才到的歌曲列表，不再弹出歌曲菜单。
+- 带按钮的提示条，按钮有键盘焦点时不再自己消失。
+
+更正的文字：
+- 默认安装的声音库是 15 个（约 336.5 MiB），不是早先 README 里写的 16 个。
+- 附加设备在测试机上多约 33 到 55 ms 的延迟（早先的文字说虚拟设备最多到 62 ms）。
+
+账号功能的已知限制：账号的服务条款和隐私说明还是草稿，不是定稿。其余内容，包括其他已知限制，和 beta 5 相同。
+
+### 한국어
+
+Melorb의 여섯 번째 공개 베타입니다(태그 `v1.0.0-beta.6`, 사전 릴리스). 선택 사항인 계정, 후원, 클라우드 동기화가 추가되었고, Vibe가 바뀌었으며, 화면의 작은 문제 열 가지를 고쳤습니다. 파일 이름은 같습니다.
+
+새로운 것: 계정, 후원, 클라우드 동기화(모두 선택 사항):
+- 계정은 선택 사항입니다. 저희 클라우드 서버로 설정을 동기화할 수 있고, 로그인하지 않아도 됩니다. 이메일로 받은 인증 코드로 가입하고, 로그인은 코드로 하거나 설정해 둔 비밀번호로 합니다. 다른 서비스 계정으로 로그인하는 방식은 없습니다.
+- 로그인하지 않으면 beta 6 이전부터 있던 기능은 그대로 쓸 수 있고(Vibe는 예외, "바뀐 것" 참고) Melorb 자체는 네트워크 요청도 보내지 않습니다(선택 사항인 사운드 라이브러리는 설치를 선택했을 때만 내려받습니다).
+- 후원하기: 1년에 ¥99이고, Melorb에 표시되는 QR 코드를 WeChat Pay로 스캔해 한 번 결제합니다. 자동으로 갱신되지 않습니다.
+- 후원자는 여러 컴퓨터 사이에서 믹서 장면과 몇 가지 환경설정을 동기화하고, 장면마다 이전 버전을 최대 30개까지(30일 동안) 보관하며, 지운 장면을 30일 안에 복구할 수 있습니다. 가장 먼저 받은 계정에 묶이는 공유 코드로 믹서 장면을 공유할 수도 있습니다.
+- 소리는 올리지 않습니다. 녹음, 최근 180초 저장 오디오, 곡 프로젝트, 음색, 음성 파일은 올리지 않고, 동기화되는 것은 장면 설정과 몇 가지 환경설정뿐입니다.
+- 후원 기간이 1년 지나도 컴퓨터에 있는 것은 아무것도 바뀌지 않고, 클라우드에 있는 사본은 읽기 전용이 됩니다.
+
+바뀐 것:
+- Vibe("마이크를 따뜻하게"처럼 한 문장을 말하면 믹서가 바뀌는 기능)는 beta 5까지 무료였고 오프라인에서도 쓸 수 있었습니다. beta 6부터는 로그인한 후원자 계정과 네트워크 연결이 필요합니다. 말한 문장을 Melorb 서버에서 맞춰 보기 때문이며, 서버는 그 문장을 저장하지 않습니다.
+
+고친 것:
+- AI 요청함의 복사 버튼은 텍스트가 클립보드에 실제로 써졌을 때만 "복사했어요"를 표시하고, 쓸 수 없으면 선택된 읽기 전용 상자를 보여 줘서 거기서 복사할 수 있습니다.
+- 구간 선택 컨트롤의 선택 상태(화면 낭독기가 읽는 값)가 강조 표시된 항목을 따릅니다.
+- 단축키 구역을 벗어나면 입력 중이던 단축키가 취소됩니다.
+- 화면 피아노가 열려 있을 때, 실시간 트랙이 바뀌면 "실시간 트랙 없음" 안내가 건반을 다시 만들지 않고 나타났다 사라집니다.
+- 미리 듣고 있는 녹음의 버튼은 화면 낭독기에서 "정지"로 읽힙니다.
+- 곡 페이지로 돌아오면 다른 곳에서 시작한 노래 작업을 다시 찾습니다. 에이전트가 시작한 렌더링은 노래 트랙의 "노래 멈추기"로 더 이상 취소되지 않습니다.
+- 마커, 구간 경계, 교차 경계를 드래그하다 취소하면 미리 보기를 되돌리고 편집을 적용하지 않습니다.
+- 마커나 구간 이름을 바꿀 때 입력기가 아직 글자를 조합하는 중이면 Enter와 Esc에 반응하지 않습니다.
+- DAW를 떠난 뒤에 도착한 곡 목록이 곡 메뉴를 띄우지 않습니다.
+- 키보드 포커스가 있는 버튼이 들어 있는 알림은 저절로 사라지지 않습니다.
+
+바로잡은 글:
+- 기본으로 설치되는 사운드 라이브러리는 이전 README에 쓰인 16개가 아니라 15개(약 336.5 MiB)입니다.
+- 추가한 장치는 테스트 컴퓨터에서 약 33~55 ms의 지연을 더합니다(이전 글에는 가상 장치가 최대 62 ms라고 되어 있었습니다).
+
+계정 기능의 알려진 한계: 계정의 이용약관과 개인정보 안내는 초안이며 확정본이 아닙니다. 그 밖의 모든 것은 다른 알려진 한계를 포함해 beta 5와 같습니다.
+
 ## 1.0.0 public beta 5 (2026-12-03)
 
 ### English

@@ -4,7 +4,7 @@
 
 Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和直播调音台软件：能加载 VST3 插件，内置降噪，还带 MCP 服务器，所以支持 MCP 的 AI agent（如 Claude Code）可以和你一起编曲、混音。可以在窗口里播放、编辑、录制歌曲，也可以做直播混音：游戏、音乐、语音聊天接进来，一路混给 OBS，一路混给你的耳机。1.0.0 是公开测试版，Melorb 是闭源的免费软件。
 
-官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5)
+官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6)
 
 ## 关键信息
 
@@ -14,6 +14,7 @@ Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和
 | 版本 | 1.0.0，公开测试版 |
 | 平台 | Windows 10 和 11，64 位（x64）；没有 macOS 版 |
 | 价格和许可 | 个人和商业用途都免费；闭源免费软件，版权归 YUSUHAO（Mint） |
+| 账号 | 可选。赞助也是可选的：¥99 管一年，一次付清，不自动续费；换云同步、分享和 Vibe |
 | 声卡驱动 | ASIO® 和 WASAPI |
 | 插件和乐器 | VST3 效果和乐器，SFZ 和 SoundFont 乐器，16 种内置效果 |
 | 降噪 | 内置 min0ise 人声降噪 |
@@ -23,9 +24,9 @@ Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和
 
 ## 下载 Melorb（Windows）
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限；安装窗口有中文、英文和韩文。
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt)：发布文件的 SHA-256。
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限；安装窗口有中文、英文和韩文。
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt)：发布文件的 SHA-256。
 - [全部版本](https://github.com/Link2theWorld/melorb-app/releases)
 
 **公开测试版，自签名。** 文件用一张自签名证书签名（主题 `CN=Mint`，指纹 `E8860C3A3CD5D358318CFBC74806672D886CEC37`）。Windows 不信任它，所以 SmartScreen 仍会警告，发布者显示为未知。运行安装包或 `melorb_host.exe` 时，Windows SmartScreen 多半会弹出“Windows 已保护你的电脑”。如果文件是从发布页下载的、SHA-256 也对得上，就点**更多信息**，再点**仍要运行**。校验值只能说明文件完整、和发布页上的是同一个，说明不了是谁构建的。签名能说明文件是用上面指纹对应的密钥签的、签完后没有被改过；它不会让这把密钥变得可信。
@@ -82,9 +83,15 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
 - `melorb_mcp.exe` 提供 57 个 MCP 工具。agent 建歌、用文本写音符、选乐器、挂效果、渲染、分析、录音；一批最多 48 种编辑操作整批生效或整批不生效，能撤销。
 - agent 只能碰你放行的文件夹，不能改声卡，也不能覆盖文件，做了什么窗口里都看得到。Melorb 没有文生音乐模型：agent 用的是和人一样的工具。
 
+**账号、赞助和云同步（可选）**
+- 账号是可选的：可以用我们的云服务器同步您的设置。不登录时，beta 6 以前就有的功能照常用（Vibe 除外，见下），Melorb 自己也不发任何网络请求（可选的声音库只在你点了安装时才下载）。用邮箱收一个验证码就能注册，密码可以再设；没有第三方登录。
+- 赞助我们：¥99 管一年，在 Melorb 里用微信支付扫码，一次付清，不会自动续费。赞助者可以在自己的电脑之间同步调音台场景和少数偏好；每个场景最多留 30 个早先的版本，保存 30 天；删掉的场景 30 天内能找回；用分享码把一个调音台场景发给别人，码绑定第一个收下它的账号；还能用 Vibe 调音：说一句“麦克风温暖一点”，Melorb 替你调。
+- 不上传任何声音：录音、回溯音频、歌曲工程、音色和人声文件都不上传。一年到期以后，这台电脑上的一切都不变，云上的那份变成只读。
+- **beta 6 里 Vibe 变了。**它原来免费，也不用联网。从 beta 6 起，它需要登录赞助者账号并联网，因为你说的那一句话要在 Melorb 的服务器上匹配，服务器不保存这句话。
+
 **声卡、多设备声卡和 ASIO®**
 - 在设备页选 ASIO® 或 WASAPI。ASIO 延迟最低；WASAPI 可以和别的软件共用声卡。
-- WASAPI 模式下，Melorb 把同一张卡的所有 Windows 设备合成一张卡用，还能再加别的卡的设备（最多 8 个）。在测试机上，附加输出多约 43 到 47 ms，附加输入多约 33 ms，虚拟设备多约 45 到 62 ms：这不是低延迟的路。
+- WASAPI 模式下，Melorb 把同一张卡的所有 Windows 设备合成一张卡用，还能再加别的卡的设备（最多 8 个）。在测试机上，附加输出多约 43 到 47 ms，附加输入多约 33 ms，虚拟设备多约 45 到 55 ms：这不是低延迟的路。
 
 ![ASIO Compatible 标志](assets/asio-compatible.png)
 
@@ -95,7 +102,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 1. 安装 Melorb（或解压免安装压缩包），从开始菜单（或 `melorb_host.exe`）启动。第一次运行会让你选界面语言：中文、English 或 한국어。
 2. 打开**设置**，再打开**声音设备**，选你的声卡。窗口会用红绿灯告诉你耳机里听自己快不快。
 3. 要让 AI agent 接入，看下一节。
-4. 可选：给 SFZ 和 SoundFont 乐器装声音库，自己运行 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`（16 个库，约 336.5 MiB，许可是 CC0、CC BY 和 MIT）。Melorb 本身不下载任何东西。
+4. 可选：给 SFZ 和 SoundFont 乐器装声音库，自己运行 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`（15 个库，约 336.5 MiB，许可是 CC0、CC BY 和 MIT）。Melorb 本身不下载任何东西。
 
 ## 把 AI agent 接到 Melorb（MCP 服务器）
 
@@ -109,8 +116,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 
 ## 现在的状态和已知限制
 
-这是公开测试版。以下是 2026-12-02 的情况：
+这是公开测试版。以下是 2026-12-03 的情况：
 
+- Vibe 变了：从 beta 6 起它需要登录赞助者账号并联网（到 beta 5 为止它免费，也不用联网）。
+- 账号的服务条款和隐私说明还是草稿，不是定稿。
 - 没有人认真听过任何输出：处理器、乐器、模板、母带处理、录音、降噪都没有。
 - 还没有在真实的 MCP 客户端里手动跑过，只有脚本和模拟客户端连过。
 - 真实声卡的测试只用了一张声卡（Antelope Zen Quadro，ASIO 和 WASAPI）和虚拟声卡线。物理话筒、长时间运行、别的声卡、声学往返延迟都没有测。
@@ -123,7 +132,9 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 
 ## 常见问题
 
-- **免费吗？** 免费下载、免费使用，个人和商业用途都可以。以后可能有付费的增值功能，现在没有定价。
+- **免费吗？** 免费下载、免费使用，个人和商业用途都可以。另有自愿的赞助：¥99 管一年，一次付清，不自动续费，换云同步、分享和 Vibe 调音（见上面）。
+- **要有账号吗？** 不用。不登录时，beta 6 以前就有的功能照常用，Melorb 自己也不发任何网络请求，Vibe 除外。账号用邮箱验证码注册，也可以再设一个密码。
+- **为什么 Vibe 现在要登录？** Vibe 到 beta 5 为止是免费的，也不用联网。从 beta 6 起，它需要登录赞助者账号并联网，因为你说的那一句话要在 Melorb 的服务器上匹配。服务器不保存这句话。
 - **能放心运行吗？** 文件是自签名的（指纹 `E8860C3A3CD5D358318CFBC74806672D886CEC37`），Windows 不信任它，所以 SmartScreen 会警告。请只从本仓库的发布页下载，并按上面的方法核对 SHA-256。
 - **哪些 AI 客户端能接入？** 任何支持 MCP 的客户端都能登记 `melorb_mcp.exe`，文档里点名的是 Claude Code 和 Antigravity。还没有人在真实客户端里手动跑过。
 - **能同时用一个声卡接口的好几路输出吗？** 能，在 WASAPI 模式下（见上面的多设备声卡）。要低延迟请用 ASIO。
@@ -141,7 +152,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 
 ## 引用 Melorb
 
-建议的引用写法：Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。<https://link2theworld.github.io/melorb-app/>（更新于 2026-12-02）。GitHub 的“Cite this repository”按钮用的是 `CITATION.cff`。给 AI 助手看的材料：官网有一份简短的事实清单 <https://link2theworld.github.io/melorb-app/llms.txt>，和一份中英韩三语的完整清单 <https://link2theworld.github.io/melorb-app/llms-full.txt>。
+建议的引用写法：Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。<https://link2theworld.github.io/melorb-app/>（更新于 2026-12-03）。GitHub 的“Cite this repository”按钮用的是 `CITATION.cff`。给 AI 助手看的材料：官网有一份简短的事实清单 <https://link2theworld.github.io/melorb-app/llms.txt>，和一份中英韩三语的完整清单 <https://link2theworld.github.io/melorb-app/llms-full.txt>。
 
 ## 许可
 

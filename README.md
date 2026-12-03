@@ -4,7 +4,7 @@
 
 Melorb (弥洛) is a free DAW and live-streaming audio mixer for Windows 10 and 11. It hosts VST3 plugins, has built-in noise suppression, and comes with an MCP server, so an AI agent such as Claude Code can compose and mix with you. Play, edit and record songs in its window, or mix a stream: games, music and voice chat in, one mix for OBS and one for your headphones out. Version 1.0.0 is a public beta, and Melorb is closed-source freeware.
 
-Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5)
+Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6)
 
 ## Key facts
 
@@ -14,6 +14,7 @@ Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](http
 | Version | 1.0.0, public beta |
 | Platform | Windows 10 and 11, 64-bit (x64); no macOS version |
 | Price and licence | Free for personal and commercial use; closed-source freeware, copyright YUSUHAO (Mint) |
+| Accounts | Optional. Sponsoring is optional too: ¥99 for one year, paid once, no automatic renewal; it adds cloud sync, sharing and Vibe |
 | Audio drivers | ASIO® and WASAPI |
 | Plugins and instruments | VST3 effects and instruments, SFZ and SoundFont instruments, 16 built-in effect types |
 | Noise suppression | Built-in min0ise voice denoiser |
@@ -23,9 +24,9 @@ Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](http
 
 ## Download Melorb for Windows
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed; its window is in Chinese, English or Korean.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt): the SHA-256 of the release files.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed; its window is in Chinese, English or Korean.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt): the SHA-256 of the release files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases)
 
 **Public beta, self-signed.** The files are signed with a self-signed certificate (subject `CN=Mint`, thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`). Windows does not trust it, so SmartScreen still warns and shows the publisher as unknown. Windows SmartScreen will probably show "Windows protected your PC" when you run the installer or `melorb_host.exe`. If you downloaded from the release page and the SHA-256 matches, choose **More info**, then **Run anyway**. A checksum shows the file is intact and is the one on the release page; it does not show who built it. The signature does show that the file was signed with the key whose thumbprint is above, and that it was not changed afterwards; it does not make the key trusted.
@@ -82,9 +83,15 @@ Both are from the interface in a browser preview with demo data: playback is sim
 - `melorb_mcp.exe` offers 57 MCP tools. An agent creates songs, writes notes as text, picks instruments, adds effects, renders, analyses and records, in batches of up to 48 kinds of edit that apply completely or not at all, with undo.
 - The agent only reaches the folders you allow, cannot change your sound card or overwrite files, and everything it does shows in the window. Melorb has no text-to-music model: the agent uses the same tools a person would.
 
+**Accounts, sponsoring and cloud sync (optional)**
+- An account is optional: you can use our cloud server to sync your settings, or never sign in. Without signing in everything that existed before beta 6 keeps working, except Vibe (below), and Melorb itself makes no network requests (the optional sound libraries download only when you choose to install them). Sign up with a code sent to your e-mail; a password is optional; there is no third-party sign-in.
+- Sponsor us: ¥99 for one year, paid once by scanning a WeChat Pay code shown in Melorb, with no automatic renewal. Sponsors sync mixer scenes and a few preferences across their computers, keep up to 30 earlier versions of each scene for 30 days, recover deleted scenes within 30 days, share a mixer scene with a share code that binds to the first account that claims it, and use Vibe tuning: say a sentence such as "warmer mic" and Melorb adjusts the sound.
+- Nothing audible is uploaded: no recordings, flashback audio, song projects, sounds or voice files. When a year ends nothing on your computer changes; the cloud copy becomes read-only.
+- **Vibe changed in beta 6.** It was free and worked offline. From beta 6 it needs a signed-in sponsor account and a network connection, because the sentence is matched on Melorb's server, which does not store it.
+
 **Audio devices, multi-device card and ASIO®**
 - Choose ASIO® or WASAPI on the device page. ASIO has the lowest delay; WASAPI shares the card with other programs.
-- In WASAPI mode Melorb uses all Windows devices of one sound card together, and lets you add devices of other cards (up to 8), as one card. On the test machine an added output added about 43 to 47 ms, an added input about 33 ms and virtual devices about 45 to 62 ms: it is not the low-latency path.
+- In WASAPI mode Melorb uses all Windows devices of one sound card together, and lets you add devices of other cards (up to 8), as one card. On the test machine an added output added about 43 to 47 ms, an added input about 33 ms and virtual devices about 45 to 55 ms: it is not the low-latency path.
 
 ![ASIO Compatible logo](assets/asio-compatible.png)
 
@@ -95,7 +102,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a tr
 1. Install Melorb (or unzip the portable zip) and start it from the Start menu (or `melorb_host.exe`). The first run asks for the language: Chinese, English or Korean.
 2. Open **Settings**, then **Sound devices**, and choose your audio interface. The window says in colour whether hearing yourself is fast.
 3. To let an AI agent in, follow the next section.
-4. Optional sounds for the SFZ and SoundFont instruments: run `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1` yourself (16 libraries, about 336.5 MiB, CC0, CC BY and MIT). Melorb itself downloads nothing.
+4. Optional sounds for the SFZ and SoundFont instruments: run `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1` yourself (15 libraries, about 336.5 MiB, CC0, CC BY and MIT). Melorb itself downloads nothing.
 
 ## Connect an AI agent to Melorb (MCP server)
 
@@ -109,8 +116,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a tr
 
 ## Current status and known limits
 
-This is a public beta. The state on 2026-12-02:
+This is a public beta. The state on 2026-12-03:
 
+- Vibe changed: from beta 6 it needs a signed-in sponsor account and a network connection (it was free and offline up to beta 5).
+- The terms of service and the privacy notice for accounts are drafts, not final.
 - Nobody has listened critically to any output: processors, instruments, templates, mastering, recordings, noise suppression.
 - Not yet run by hand with a real MCP client; only scripts and simulated clients connected.
 - Real-hardware tests used one sound card (Antelope Zen Quadro, ASIO and WASAPI) and virtual cables. A physical microphone, long sessions, other cards and the acoustic round-trip delay were not tested.
@@ -123,7 +132,9 @@ This is a public beta. The state on 2026-12-02:
 
 ## FAQ
 
-- **Is it free?** Yes, to download and use, for personal and commercial work. Some paid add-on features may come later; nothing is priced.
+- **Is it free?** Yes, to download and use, for personal and commercial work. Sponsoring is optional: ¥99 for one year, paid once with no automatic renewal, buys cloud sync, sharing and Vibe tuning (see above).
+- **Do I need an account?** No. Without signing in everything that existed before beta 6 keeps working and Melorb itself makes no network requests, except Vibe. An account is made with an e-mail code, and you can set a password.
+- **Why does Vibe need me to sign in?** Up to beta 5 Vibe was free and worked offline. From beta 6 it needs a signed-in sponsor account and a network connection, because the sentence you say is matched on Melorb's server. The server does not store the sentence.
 - **Is it safe to run?** The files are self-signed (thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`), which Windows does not trust, so SmartScreen warns. Download only from this repository's release page and check the SHA-256 as above.
 - **Which AI clients connect?** Any MCP client can register `melorb_mcp.exe`; Claude Code and Antigravity are named in the documentation. None has been run by hand yet.
 - **Can I use several outputs of one audio interface at once?** Yes, in WASAPI mode (see the multi-device card above). Use ASIO when you need low delay.
@@ -141,7 +152,7 @@ Please open an issue in this repository: <https://github.com/Link2theWorld/melor
 
 ## Cite Melorb
 
-Suggested citation: Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint). <https://link2theworld.github.io/melorb-app/> (last updated 2026-12-02). GitHub's "Cite this repository" button uses `CITATION.cff`. For AI assistants, the website also has a short fact sheet, <https://link2theworld.github.io/melorb-app/llms.txt>, and a longer one in three languages, <https://link2theworld.github.io/melorb-app/llms-full.txt>.
+Suggested citation: Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint). <https://link2theworld.github.io/melorb-app/> (last updated 2026-12-03). GitHub's "Cite this repository" button uses `CITATION.cff`. For AI assistants, the website also has a short fact sheet, <https://link2theworld.github.io/melorb-app/llms.txt>, and a longer one in three languages, <https://link2theworld.github.io/melorb-app/llms-full.txt>.
 
 ## Licence
 

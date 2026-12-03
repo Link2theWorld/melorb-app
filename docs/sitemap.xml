@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://link2theworld.github.io/melorb-app/</loc>
     <lastmod>2026-12-03</lastmod>
@@ -7,6 +10,45 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://link2theworld.github.io/melorb-app/en/"/>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/daw-zh.webp</image:loc>
+      <image:title>编曲页的 DAW 外观，演示歌《夜行列车》。</image:title>
+      <image:caption>Melorb 的编曲页，DAW 外观：顶部是播放、停止、循环的走带条和录音、MIDI 控件，时间线上有鼓、贝斯、和弦垫、主音和采样循环五条轨，右侧是 AI 改动的记录，底部是设备链</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/song-zh.webp</image:loc>
+      <image:title>编曲页的 Mint 外观。</image:title>
+      <image:caption>Melorb 的编曲页，Mint 外观：鼓、贝斯、和弦垫、主音和采样循环五条轨，总输出的混音泡泡和发送线，右侧是两个渲染出的版本；标签写着“只读：AI 来改，你在这里看”</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/band-zh.webp</image:loc>
+      <image:title>乐队栏列出连着的 AI，每次调整都有提示。</image:title>
+      <image:caption>Melorb 混音页的左上角：侧边的乐队栏有“我”、Claude 和 Codex 三张贴纸，顶部的便利贴写着“Claude 调整了 麦克风 1 的压缩”</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/mix-zh.webp</image:loc>
+      <image:title>混音页：两个输出泡泡。</image:title>
+      <image:caption>Melorb 的混音页：左边蓝色的 Stream 泡泡里有语音、麦克风 1、游戏和音乐，右边粉色的 Monitor 泡泡里有游戏和语音，底部可以添加声音</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/simple-zh.webp</image:loc>
+      <image:title>简单模式。</image:title>
+      <image:caption>Melorb 的简单模式：竖屏，有麦克风、伴奏和音效三张卡片，麦克风卡片里有混响、人声降噪美化和耳返开关</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/og-zh.png</image:loc>
+      <image:title>Melorb 弥洛：免费 DAW、AI 编曲与直播机架调音台</image:title>
+      <image:caption>Melorb 1.0.0 公开测试版：Windows 上免费的音乐工作站，图中是 DAW 外观的编曲页</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://link2theworld.github.io/melorb-app/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>这首《卡农》，没人碰过鼠标：Melorb 介绍片</video:title>
+      <video:description>Melorb 的 1 分 29 秒介绍片：画面是已安装程序的真实录屏，配乐是帕海贝尔《卡农》（公有领域），由 AI agent 在 Melorb 里通过工具编曲、混音，纯器乐；旁白为普通话，配中文字幕。</video:description>
+      <video:content_loc>https://link2theworld.github.io/melorb-app/assets/video/melorb-intro.mp4</video:content_loc>
+      <video:duration>89</video:duration>
+      <video:publication_date>2026-12-02T00:00:00+08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://link2theworld.github.io/melorb-app/en/</loc>
@@ -15,6 +57,45 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://link2theworld.github.io/melorb-app/en/"/>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/daw-en.webp</image:loc>
+      <image:title>The song page in its DAW look, with the demo song &quot;Night train&quot;.</image:title>
+      <image:caption>Melorb song page in its DAW look: a transport bar with play, stop and loop, recording and MIDI controls, five tracks (drums, bass, pad, lead and a sample loop) on a timeline, a log of the AI&apos;s changes on the right and a device chain at the bottom</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/song-en.webp</image:loc>
+      <image:title>The Mint look of the song page.</image:title>
+      <image:caption>Melorb song page in its Mint look: five tracks (drums, bass, pad, lead and a sample loop), the master bubble with its sends, and two rendered versions on the right; a label reads &quot;Read only: the AI edits, you watch&quot;</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/band-en.webp</image:loc>
+      <image:title>The band column lists connected AIs, and every adjustment gets a note.</image:title>
+      <image:caption>Top left of the Melorb mix page: the band column with stickers for You, Claude and Codex, and a note at the top reading &quot;Claude adjusted the compression on Mic 1&quot;</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/mix-en.webp</image:loc>
+      <image:title>The mix page with its two output orbs.</image:title>
+      <image:caption>Melorb mix page: a blue Stream orb with voice, Mic 1, game and music on the left, a pink Monitor orb with game and voice on the right, and an add-sound bar at the bottom</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/simple-en.webp</image:loc>
+      <image:title>Simple mode.</image:title>
+      <image:caption>Melorb simple mode: a portrait window with three cards for microphone, backing music and effects; the microphone card has reverb, voice clean-up and monitoring switches</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/og-en.png</image:loc>
+      <image:title>Melorb: Free Windows DAW, MCP AI Arranger &amp; Live Mixer</image:title>
+      <image:caption>Melorb 1.0.0 public beta: a free music workstation for Windows, with the song page in its DAW look</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://link2theworld.github.io/melorb-app/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>Melorb intro film: nobody touched the mouse for this Canon</video:title>
+      <video:description>A 1 minute 29 second intro film for Melorb: real recordings of the installed app, and Pachelbel’s Canon (public domain) arranged and mixed by an AI agent inside Melorb through its tools, instrumental. Narration in Mandarin Chinese with Chinese subtitles.</video:description>
+      <video:content_loc>https://link2theworld.github.io/melorb-app/assets/video/melorb-intro.mp4</video:content_loc>
+      <video:duration>89</video:duration>
+      <video:publication_date>2026-12-02T00:00:00+08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://link2theworld.github.io/melorb-app/ko/</loc>
@@ -23,5 +104,44 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://link2theworld.github.io/melorb-app/en/"/>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/daw-ko.webp</image:loc>
+      <image:title>작곡 화면의 DAW 모양, 데모 곡 &quot;밤열차&quot;.</image:title>
+      <image:caption>DAW 모양으로 본 Melorb 작곡 화면: 위쪽에 재생·정지·반복 컨트롤과 녹음·MIDI 컨트롤, 타임라인에 드럼·베이스·패드·리드·샘플 루프 다섯 트랙, 오른쪽에 AI가 바꾼 내용의 기록, 아래쪽에 장치 체인이 보입니다</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/song-ko.webp</image:loc>
+      <image:title>작곡 화면의 Mint 모양.</image:title>
+      <image:caption>Mint 모양으로 본 Melorb 작곡 화면: 드럼·베이스·패드·리드·샘플 루프 다섯 트랙, 센드가 이어진 마스터 버블, 오른쪽에 렌더링한 두 버전이 보이고, 라벨에는 &quot;읽기 전용: AI가 수정하고 여기서 확인해요&quot;라고 적혀 있습니다</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/band-ko.webp</image:loc>
+      <image:title>밴드 열에 연결된 AI가 나열되고, 조정할 때마다 알림이 뜹니다.</image:title>
+      <image:caption>Melorb 믹싱 화면의 왼쪽 위: 옆쪽 밴드 열에 &quot;나&quot;, Claude, Codex 스티커가 있고 맨 위 메모에 &quot;Claude가 마이크 1의 컴프레서를 바꿨어요&quot;라고 적혀 있습니다</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/mix-ko.webp</image:loc>
+      <image:title>출력 버블 두 개가 있는 믹싱 화면.</image:title>
+      <image:caption>Melorb 믹싱 화면: 왼쪽 파란 Stream 버블에 음성 채팅·마이크 1·게임·음악이 있고, 오른쪽 분홍 Monitor 버블에 게임과 음성 채팅이 있으며, 아래에 소리 추가 막대가 있습니다</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/simple-ko.webp</image:loc>
+      <image:title>간편 모드.</image:title>
+      <image:caption>Melorb 간편 모드: 세로형 창에 마이크·반주·효과음 카드가 세 장 있고, 마이크 카드에는 리버브, 목소리 노이즈 제거·보정, 모니터링 스위치가 있습니다</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://link2theworld.github.io/melorb-app/assets/img/og-ko.png</image:loc>
+      <image:title>Melorb: Windows 무료 DAW·AI 작곡·방송용 믹서</image:title>
+      <image:caption>Melorb 1.0.0 공개 베타: Windows용 무료 음악 작업 도구. 사진은 DAW 모양으로 본 작곡 화면입니다</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://link2theworld.github.io/melorb-app/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>Melorb 소개 영상: 이 카논은 아무도 마우스를 만지지 않았다</video:title>
+      <video:description>Melorb의 1분 29초 소개 영상입니다. 설치한 앱을 실제로 녹화한 화면과, AI 에이전트가 Melorb 안에서 도구로 편곡하고 믹스한 파헬벨의 카논(공개 도메인) 연주곡으로 구성됩니다. 내레이션과 자막은 중국어입니다.</video:description>
+      <video:content_loc>https://link2theworld.github.io/melorb-app/assets/video/melorb-intro.mp4</video:content_loc>
+      <video:duration>89</video:duration>
+      <video:publication_date>2026-12-02T00:00:00+08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

@@ -1,8 +1,9 @@
 {
+  "id": "./",
   "name": "Melorb",
   "short_name": "Melorb",
   "description": "Free music workstation and live-streaming audio mixer for Windows (弥洛)",
-  "lang": "en",
+  "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
@@ -12,17 +13,20 @@
     {
       "src": "assets/img/favicon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "assets/img/favicon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "assets/img/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

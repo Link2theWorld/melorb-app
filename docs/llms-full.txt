@@ -1,7 +1,7 @@
 # Melorb: full fact sheet for language models
 
 Melorb (弥洛) 1.0.0 public beta, last updated 2026-12-03. The same facts as the web pages, in English, then Chinese (中文), then Korean (한국어).
-Home pages: https://link2theworld.github.io/melorb-app/en/ (English), https://link2theworld.github.io/melorb-app/ (中文), https://link2theworld.github.io/melorb-app/ko/ (한국어). Download: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5
+Home pages: https://link2theworld.github.io/melorb-app/en/ (English), https://link2theworld.github.io/melorb-app/ (中文), https://link2theworld.github.io/melorb-app/ko/ (한국어). Download: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
 This file is generated from the page copy by site/tools/build.mjs.
 
 # English
@@ -12,10 +12,10 @@ Version 1.0.0 public beta · Last updated 2026-12-03
 
 ## Download Melorb 1.0.0 (public beta) for Windows
 
-- Installer: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe
-- Portable zip: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip
-- Checksums: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt
-- Release page and notes: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5
+- Installer: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe
+- Portable zip: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip
+- Checksums: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt
+- Release page and notes: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
 - All releases: https://github.com/Link2theWorld/melorb-app/releases
 
 The installer is self-signed, a signature Windows does not trust, so Windows (SmartScreen) stops it first and shows the publisher as unknown:
@@ -35,6 +35,7 @@ In PowerShell, print the hash of the file and compare it with the matching line 
 
 ## Key facts about Melorb, and how to cite it
 
+- Melorb accounts are optional: without signing in, Melorb itself makes no network requests. Sponsoring is voluntary, ¥99 for one year with no automatic renewal; Vibe tuning needs a signed-in sponsor account and a network connection.
 - Melorb is a free music workstation and live-streaming audio mixer for Windows, version 1.0.0 public beta.
 - Melorb is closed-source freeware: free to download and use, copyright YUSUHAO, and modifying, decompiling or redistributing it is not allowed.
 - Melorb runs on Windows 10 and 11 (x64) and needs the Microsoft Edge WebView2 Runtime; there is no macOS version.
@@ -46,7 +47,7 @@ In PowerShell, print the hash of the file and compare it with the matching line 
 - Melorb has no text-to-music model: AI agents use the same tools a person would. Its experimental singer track needs a separately installed engine (about 7 GB, an NVIDIA graphics card), and no voices are included.
 - Melorb's window is in Chinese, English and Korean.
 
-Suggested citation Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint). https://link2theworld.github.io/melorb-app/ (last updated 2026-12-02).
+Suggested citation Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint). https://link2theworld.github.io/melorb-app/ (last updated 2026-12-03).
 
 ## How an AI agent makes a song with Melorb
 
@@ -57,7 +58,7 @@ You say what you want, the agent works with Melorb's tools while you watch, and 
 - The agent gets to work: The agent creates the song with melorb_song_new, writes notes, picks instruments and adds effects in batches with melorb_song_edit, renders with melorb_song_render and measures loudness and spectrum with melorb_song_analyze. If it is not happy, it goes back and changes things.
 - You watch, and can go back: Every batch of edits succeeds completely or not at all. Older versions are kept in the project's history folder, and melorb_song_undo steps back one. The song page shows what the agent changed and the versions it rendered.
 
-## Play, edit and record songs in the window
+## DAW timeline: play, edit and record songs in the window
 
 You do not need an AI agent to make music in Melorb: the song page in its DAW look is a timeline you can play, edit and record into.
 
@@ -100,7 +101,7 @@ On the live rack an agent can record up to 16 tracks at once, each taken dry or 
 - Audio editing. melorb_audio_edit trims, fades, splices, changes gain, normalises loudness, removes silence, resamples, time-stretches and pitch-shifts, converts channels, mixes and splits. It never overwrites the original and needs no project. Agents used to assemble ffmpeg command lines for these jobs; Melorb now does them itself.
 - From a take into the song. melorb_song_import places the dry tracks of a multitrack take in a song as audio tracks, aligned in time. The agent can also record into a song itself when the window is running with --agent.
 
-## Live-streaming audio mixer: where Melorb started
+## Live-streaming audio mixer: per-app capture, ducking and noise suppression
 
 Melorb started as a live-streaming mixer: it takes games, music and voice chat in per app, mixes them for OBS, and lets you hear yourself in your headphones.
 
@@ -117,7 +118,7 @@ Melorb talks to your sound card through ASIO or WASAPI and shows the delay. ASIO
 
 - ASIO and WASAPI. A switch on the device page; the lit one is the driver that is really running. ASIO has the lowest delay, but a card usually serves one program. WASAPI lets other programs share the card. With ASIO chosen, a card that has an ASIO driver opens through it at 128 frames, and if another program holds the driver Melorb starts on WASAPI and switches over when the driver is free.
 - Several outputs of one audio interface. In WASAPI mode, Windows lists an interface as many two-channel devices. Melorb uses all the Windows devices of one card together as one card, with every output pair and input available, and lets you add devices of other cards, including virtual audio cables, up to 8.
-- Added devices add delay. About 33 to 62 ms on the test machine, shown on every port in the window. Use ASIO for low latency.
+- Added devices add delay. About 33 to 55 ms on the test machine, shown on every port in the window. Use ASIO for low latency.
 
 ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
@@ -145,21 +146,33 @@ The agent only gets what you allow, and you can see what it does.
 - The right-click menu of the notification-area icon stops the AI multitrack recording or closes the AI entry point.
 - The Mint look of the song page is read-only: the AI edits, you watch.
 
-## Connect your AI agent
+## Connect your AI agent over MCP
 
 Install Melorb, then register melorb_mcp.exe in your MCP client and the agent can start work.
 
 - Install Melorb: Take the installer or the portable zip from the download section. It is free, and ready to use once installed.
 - Register melorb_mcp.exe: It sits in the same folder as melorb_host.exe. Below is how Claude Code and similar clients are configured; replace the paths with your own. --work can be repeated.
-- Optional: install sounds: Run the install script yourself. The default install is 16 libraries, about 336.5 MiB, under CC0, CC BY and MIT licences. The built-in synth and drum machine need no sound library.
+- Optional: install sounds: Run the install script yourself. The default install is 15 libraries, about 336.5 MiB, under CC0, CC BY and MIT licences. The built-in synth and drum machine need no sound library.
 - Optional: use the live rack: To let an agent adjust the live rack, record multitrack takes or play and record songs, start the Melorb window with --agent. Without it the agent cannot reach the rack in the window.
 
     { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+
+## Accounts and sponsoring: optional, with cloud sync
+
+An account is optional: you can use our cloud server to sync your settings, or never sign in. Without an account Melorb works as before, except Vibe.
+
+- Do I need an account? No. Without signing in, everything that existed before beta.6 keeps working, except Vibe (see below), and Melorb itself makes no network requests (the optional sound libraries download only when you choose to install them). To use cloud sync you sign up with a code sent to your e-mail, and you can also set a password. There is no third-party sign-in.
+- What do I get for sponsoring, and what does it cost? Sponsoring costs ¥99 for one year, paid once by scanning a WeChat Pay code shown in Melorb. It does not renew by itself. Sponsors get cloud sync of mixer scenes and a few preferences across their computers; up to 30 earlier versions of each scene, kept for 30 days; deleted scenes recoverable for 30 days; sharing a mixer scene with a share code that binds to the first account that claims it; and Vibe tuning: say a sentence such as "warmer mic" and Melorb adjusts the sound. Melorb itself stays free.
+- Why does Vibe now need sign-in? Up to beta.5 Vibe was free and worked offline. From beta.6 it needs a signed-in sponsor account and a network connection, because the sentence you say is matched on Melorb's server. The server does not store the sentence.
+- Is my audio uploaded? No. Recordings, flashback audio, song projects, sounds and voice files are never uploaded. Only scene settings and a few preferences sync.
+- What happens when the year ends? Nothing on your computer changes. The copy in the cloud becomes read-only.
 
 ## Known limits of the 1.0.0 public beta
 
 This version has these limits.
 
+- Vibe changed. Vibe was free and offline up to beta.5. From beta.6 it needs a signed-in sponsor account and a network connection, because the sentence you say is matched on Melorb's server.
+- Terms and privacy. The terms of service and the privacy notice for accounts are drafts, not final.
 - Known limits. With plugins in a song, editing while playing cuts sounding notes and reverb tails. Playback starts about 0.1 s late. The metronome has no volume control.
 - Singer track. Experimental. It needs the optional engine and your own recording of a voice you may use, and no voices are included. Nobody has judged its sound good; the only verdict so far was unfavourable. So far only Mandarin has been sung with a real voice, English only briefly, and Cantonese never.
 - Sound library. The default set has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar; strings and brass are General MIDI sounds only.
@@ -173,7 +186,7 @@ Melorb (弥洛) is a free music workstation and live-streaming audio mixer for W
 
 ### Is Melorb free, and what licence does it use?
 
-Melorb is free to download and free to use, for personal and commercial work. It is closed-source freeware: the copyright belongs to YUSUHAO, and its end-user licence does not allow modifying, decompiling, reverse engineering or redistributing it. The full text is the LICENSE file in the install folder and in the releases repository. Some paid add-on features may come later; nothing is priced yet. Third-party sound libraries keep their own licences, and the starter pack uses CC0, CC BY and MIT.
+Melorb is free to download and free to use, for personal and commercial work. It is closed-source freeware: the copyright belongs to YUSUHAO, and its end-user licence does not allow modifying, decompiling, reverse engineering or redistributing it. The full text is the LICENSE file in the install folder and in the releases repository. Sponsoring is optional: ¥99 for one year buys cloud sync, sharing and Vibe tuning, described in the Accounts section. Third-party sound libraries keep their own licences, and the starter pack uses CC0, CC BY and MIT.
 
 ### Why does Windows show a SmartScreen warning?
 
@@ -181,7 +194,7 @@ The Melorb 1.0.0 installer is self-signed (thumbprint E8860C3A3CD5D358318CFBC748
 
 ### How do I download and install Melorb?
 
-Open the Melorb release page v1.0.0-beta.5 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.
+Open the Melorb release page v1.0.0-beta.6 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.
 
 ### What does Melorb need to run, and is there a macOS version?
 
@@ -223,6 +236,10 @@ Experimentally. A singer track sings the notes you write, with a lyric on each n
 
 There is no text-to-music, pitch correction, MP3 or Opus export, and no macOS version. The full list is in the Known limits section.
 
+### Does Melorb need an account?
+
+No. Without signing in, everything that existed before beta.6 keeps working and Melorb itself makes no network requests (the optional sound libraries download only when you choose to install them). Vibe is the exception: from beta.6 it needs a signed-in sponsor account and a network connection, because the sentence you say is matched on Melorb's server, which does not store it. An account is made with an e-mail code, and you can set a password.
+
 ### Who makes Melorb?
 
 Melorb is developed by YUSUHAO, an individual developer also known as Mint, who holds the copyright. Their GitHub account is Link2theWorld.
@@ -235,10 +252,10 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 
 ## 下载 Melorb 1.0.0（公开测试版）
 
-- 安装包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe
-- 免安装压缩包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip
-- 校验文件: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt
-- 发布页和更新说明: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5
+- 安装包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe
+- 免安装压缩包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip
+- 校验文件: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt
+- 发布页和更新说明: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
 - 全部版本: https://github.com/Link2theWorld/melorb-app/releases
 
 安装包用的是自签名，Windows 不信任这种签名，所以 Windows（SmartScreen）会先拦一下，发布者显示为未知：
@@ -258,6 +275,7 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 
 ## Melorb 的关键事实和引用方式
 
+- Melorb 的账号是可选的：不登录时它不发网络请求。赞助是自愿的，¥99 管一年，不自动续费；Vibe 调音需要登录赞助者账号并联网。
 - Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件，版本 1.0.0 公开测试版。
 - Melorb 是闭源的免费软件：免费下载和使用，版权归 YUSUHAO，不允许修改、反编译或再分发。
 - Melorb 运行在 Windows 10 和 11（x64）上，需要 Microsoft Edge WebView2 运行时；没有 macOS 版。
@@ -269,7 +287,7 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 - Melorb 没有文生音乐模型：AI agent 用的是和人一样的工具。它的实验性歌声轨需要另装引擎（约 7 GB，需要 NVIDIA 显卡），不带任何音色。
 - Melorb 的窗口有中文、英文和韩文。
 
-建议的引用写法 Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。https://link2theworld.github.io/melorb-app/（更新于 2026-12-02）。
+建议的引用写法 Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。https://link2theworld.github.io/melorb-app/（更新于 2026-12-03）。
 
 ## 怎么和 AI 一起做一首歌
 
@@ -280,7 +298,7 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 - agent 动手: agent 用 melorb_song_new 建歌，用 melorb_song_edit 一批批写音符、选乐器、加效果，用 melorb_song_render 渲染，再用 melorb_song_analyze 量响度和频谱。不满意就回去改。
 - 你来看，也能退回: 每一批改动整批生效或整批不生效，旧版本存进工程的 history 文件夹，melorb_song_undo 退回一步。编曲页显示 agent 做过的改动和渲染出的版本。
 
-## 在窗口里播放、编辑和录制歌曲
+## DAW 编曲页：在窗口里播放、编辑和录制歌曲
 
 做音乐不一定要有 AI agent：编曲页的 DAW 外观就是一条能播放、能编辑、能录音的时间线。
 
@@ -323,7 +341,7 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 - 音频剪辑。melorb_audio_edit 做裁剪、淡入淡出、拼接、增益、响度归一、去静音、重采样、变速变调、声道转换、混音和切段。不覆盖原文件，也不需要工程。这些事 agent 以前多半靠拼 ffmpeg 命令，现在由 Melorb 自己做。
 - 录完直接进歌。melorb_song_import 能把一次分轨录音里的各条干声放成音频轨，按时间对齐。窗口用 --agent 启动时，agent 也能自己把声音录进歌里。
 
-## 直播调音台：Melorb 最初的用法
+## 直播调音台与软件机架：双输出泡泡和零延迟降噪
 
 Melorb 最初是直播混音软件：把游戏、音乐、语音按应用接进来，混好后送给 OBS，同时在耳机里听自己。
 
@@ -340,7 +358,7 @@ Melorb 通过 ASIO 或 WASAPI 使用你的声卡，并显示延迟。ASIO 是低
 
 - ASIO 和 WASAPI。设备页有一个切换按钮，亮着的是真正在跑的那个。ASIO 延迟最低，但一张声卡通常只能给一个软件用；WASAPI 可以和别的软件一起用这张卡。选了 ASIO 时，有 ASIO 驱动的声卡会经驱动以 128 帧打开；驱动被别的程序占着，Melorb 先用 WASAPI，等驱动空出来再换过去。
 - 一个声卡接口同时用好几路输出。在 WASAPI 模式下，Windows 会把一个声卡接口列成好几个两声道设备。Melorb 把同一张卡的所有 Windows 设备合成一张卡用，每一对输出和每个输入都能用，还能再加别的卡的设备（包括虚拟声卡线），最多 8 个。
-- 附加设备有额外延迟。测试机上约 33 到 62 ms，窗口在每个口上标出。要低延迟请用 ASIO。
+- 附加设备有额外延迟。测试机上约 33 到 55 ms，窗口在每个口上标出。要低延迟请用 ASIO。
 
 ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 Steinberg Media Technologies GmbH 的注册商标。）
 
@@ -368,21 +386,33 @@ agent 只拿到你放行的东西，做了什么你都看得到。
 - 通知区域图标的右键菜单可以停止 AI 分轨录音，或关闭 AI 入口。
 - 编曲页的 Mint 外观只读：AI 来改，你在这里看。
 
-## 接入你的 AI agent
+## 通过 MCP 接入你的 AI agent
 
 装好 Melorb，在 MCP 客户端里登记 melorb_mcp.exe，就可以让 agent 开工。
 
 - 安装 Melorb: 在下载一节拿安装包或免安装压缩包。免费，装好就能用。
 - 登记 melorb_mcp.exe: 它和 melorb_host.exe 在同一个文件夹。下面是 Claude Code 等客户端的配置写法，路径换成你自己的。--work 可以写多个。
-- 可选：装声音库: 自己运行脚本安装。默认装 16 个库，下载约 336.5 MiB，许可是 CC0、CC BY 和 MIT。内置合成器和鼓机不需要声音库。
+- 可选：装声音库: 自己运行脚本安装。默认装 15 个库，下载约 336.5 MiB，许可是 CC0、CC BY 和 MIT。内置合成器和鼓机不需要声音库。
 - 可选：用直播机架: 要让 agent 调直播机架、录分轨，或者播放、录制歌曲，用 --agent 启动 Melorb 窗口。不带这个参数，agent 碰不到窗口里的机架。
 
     { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+
+## 账号与赞助：可选，登录后能云同步
+
+账号是可选的：可以用我们的云服务器同步您的设置。不登录，Melorb 照常用。
+
+- 要有账号吗？ 不用。不登录时，beta.6 以前就有的功能照常用（Vibe 除外，见下），Melorb 自己也不发任何网络请求（可选的声音库只在你点了安装时才下载）。想用云同步，用邮箱收一个验证码就能注册，也可以再设一个密码；没有第三方登录。
+- 赞助能得到什么，多少钱？ 赞助 ¥99，管一年：在 Melorb 里用微信支付扫码，一次付清，不会自动续费。赞助者可以在自己的电脑之间同步调音台场景和少数偏好；每个场景最多留 30 个早先的版本，保存 30 天；删掉的场景 30 天内能找回；用分享码把一个调音台场景发给别人，码绑定第一个收下它的账号；还能用 Vibe 调音：说一句“麦克风温暖一点”，Melorb 替你调。Melorb 本身仍然免费。
+- 为什么 Vibe 现在要登录？ Vibe 到 beta.5 为止是免费的，也不用联网。从 beta.6 起，它需要登录赞助者账号并联网，因为你说的那一句话要在 Melorb 的服务器上匹配。服务器不保存这句话。
+- 我的声音会被上传吗？ 不会。录音、回溯音频、歌曲工程、音色和人声文件都不上传，同步的只有场景设置和少数偏好。
+- 一年到期以后呢？ 这台电脑上的一切都不变。云上的那份变成只读。
 
 ## 1.0.0 公开测试版的已知限制
 
 这个版本还有这些限制。
 
+- Vibe 改了。Vibe 到 beta.5 为止免费，也不用联网。从 beta.6 起它需要登录赞助者账号并联网，因为你说的那一句话要在 Melorb 的服务器上匹配。
+- 条款和隐私说明。账号的服务条款和隐私说明还是草稿，不是定稿。
 - 已知的限制。歌里有插件时，边播边改会切断正在响的音符和混响尾音。起播会晚约 0.1 秒。节拍器没有音量。
 - 歌声轨。实验性质。需要另装的可选引擎和你自己有权使用的人声录音，不带任何音色。没有人评价它的声音好，目前唯一的评价是不好。到目前为止，真实音色只唱过普通话，英语只短暂试过，粤语从来没唱过。
 - 声音库。默认套装里没有音乐会三角钢琴、Rhodes、合唱、原声贝斯和钢弦吉他；弦乐和铜管只有 General MIDI 音色。
@@ -396,7 +426,7 @@ Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音�
 
 ### Melorb 免费吗？用什么协议？
 
-Melorb 免费下载、免费使用，个人和商业用途都可以。它是闭源的免费软件，版权归 YUSUHAO 所有，按它自己的最终用户许可发布：不允许修改、反编译或逆向，也不允许再分发。许可全文是安装文件夹和发布仓库里的 LICENSE 文件。以后可能推出部分付费的增值功能，现在还没有定价。第三方声音库有各自的许可，入门包用到的是 CC0、CC BY 和 MIT。
+Melorb 免费下载、免费使用，个人和商业用途都可以。它是闭源的免费软件，版权归 YUSUHAO 所有，按它自己的最终用户许可发布：不允许修改、反编译或逆向，也不允许再分发。许可全文是安装文件夹和发布仓库里的 LICENSE 文件。另有自愿的赞助：¥99 管一年，换云同步、分享和 Vibe 调音，细节见“账号与赞助”一节。第三方声音库有各自的许可，入门包用到的是 CC0、CC BY 和 MIT。
 
 ### 为什么 Windows 弹出 SmartScreen 警告？
 
@@ -404,7 +434,7 @@ Melorb 1.0.0 的安装包是自签名（指纹 E8860C3A3CD5D358318CFBC74806672D8
 
 ### 怎么下载和安装 Melorb？
 
-打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.5，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。
+打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.6，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。
 
 ### Melorb 需要什么系统？有 macOS 版吗？
 
@@ -446,6 +476,10 @@ ASIO 延迟最低，但一张声卡通常同一时间只能给一个软件用；
 
 没有文生音乐、音高修正、MP3 和 Opus 导出，也没有 macOS 版。完整清单见“已知限制”一节。
 
+### Melorb 需要账号吗？
+
+不需要。不登录时，beta.6 以前就有的功能照常用，Melorb 自己也不发任何网络请求（可选的声音库只在你点了安装时才下载）。Vibe 是例外：从 beta.6 起它需要登录赞助者账号并联网，因为你说的那一句话要在 Melorb 的服务器上匹配，服务器不保存这句话。账号用邮箱验证码注册，可以另设密码。
+
 ### Melorb 是谁做的？
 
 Melorb 由个人开发者 YUSUHAO（也叫 Mint）开发，版权归 YUSUHAO 所有，GitHub 账号是 Link2theWorld。
@@ -458,10 +492,10 @@ Melorb 由个人开发者 YUSUHAO（也叫 Mint）开发，版权归 YUSUHAO 所
 
 ## Melorb 1.0.0(공개 베타) 다운로드
 
-- 설치 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe
-- 설치 없이 쓰는 압축 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip
-- 체크섬 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt
-- 릴리스 페이지와 변경 내용: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5
+- 설치 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe
+- 설치 없이 쓰는 압축 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip
+- 체크섬 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt
+- 릴리스 페이지와 변경 내용: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
 - 모든 릴리스: https://github.com/Link2theWorld/melorb-app/releases
 
 설치 파일은 Windows가 신뢰하지 않는 자체 서명이어서 Windows(SmartScreen)가 먼저 막고 게시자를 알 수 없음으로 표시합니다.
@@ -481,6 +515,7 @@ PowerShell에서 파일의 해시 값을 출력하고, SHA256SUMS.txt에서 같�
 
 ## Melorb 핵심 사실과 인용 방법
 
+- Melorb 계정은 선택 사항이며, 로그인하지 않으면 Melorb 자체는 네트워크 요청을 보내지 않습니다. 후원은 자발적이고 1년에 ¥99이며 자동으로 갱신되지 않습니다. Vibe 튜닝은 로그인한 후원자 계정과 네트워크 연결이 필요합니다.
 - Melorb는 Windows용 무료 음악 작업 도구이자 방송용 오디오 믹서이며, 버전은 1.0.0 공개 베타입니다.
 - Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다. 무료로 내려받아 쓸 수 있고, 저작권은 YUSUHAO에게 있으며, 수정·디컴파일·재배포는 허용되지 않습니다.
 - Melorb는 Windows 10과 11(x64)에서 동작하고 Microsoft Edge WebView2 런타임이 필요하며, macOS 버전은 없습니다.
@@ -492,7 +527,7 @@ PowerShell에서 파일의 해시 값을 출력하고, SHA256SUMS.txt에서 같�
 - Melorb에는 텍스트로 음악을 만드는 모델이 없고, AI 에이전트는 사람과 같은 도구를 씁니다. 실험 단계의 노래 트랙에는 따로 설치하는 엔진(약 7 GB, NVIDIA 그래픽 카드)이 필요하고 목소리는 들어 있지 않습니다.
 - Melorb의 창은 중국어, 영어, 한국어를 지원합니다.
 
-인용 예시 Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). https://link2theworld.github.io/melorb-app/ (2026-12-02 업데이트).
+인용 예시 Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). https://link2theworld.github.io/melorb-app/ (2026-12-03 업데이트).
 
 ## AI 에이전트와 곡을 만드는 방법
 
@@ -503,7 +538,7 @@ PowerShell에서 파일의 해시 값을 출력하고, SHA256SUMS.txt에서 같�
 - 에이전트가 작업: 에이전트가 melorb_song_new로 곡을 만들고, melorb_song_edit로 음표·악기·이펙트를 묶음 단위로 고치고, melorb_song_render로 렌더링한 뒤, melorb_song_analyze로 라우드니스와 스펙트럼을 잽니다. 마음에 들지 않으면 돌아가서 다시 고칩니다.
 - 지켜보고, 되돌리기: 한 묶음의 편집은 전부 적용되거나 전혀 적용되지 않습니다. 이전 버전은 프로젝트의 history 폴더에 남고, melorb_song_undo로 한 단계씩 되돌립니다. 작곡 화면에 에이전트가 바꾼 내용과 렌더링한 버전이 보입니다.
 
-## 창에서 곡 재생·편집·녹음하기
+## DAW 타임라인: 창에서 곡 재생·편집·녹음하기
 
 Melorb로 음악을 만드는 데 AI 에이전트가 꼭 필요하지는 않습니다. 작곡 화면의 DAW 모양은 재생하고 편집하고 녹음할 수 있는 타임라인입니다.
 
@@ -546,7 +581,7 @@ Melorb로 음악을 만드는 데 AI 에이전트가 꼭 필요하지는 않습�
 - 오디오 편집.melorb_audio_edit는 자르기, 페이드, 이어 붙이기, 게인, 라우드니스 정규화, 무음 제거, 리샘플링, 타임 스트레치와 피치 시프트, 채널 변환, 믹스, 분할을 합니다. 원본을 덮어쓰지 않고 프로젝트도 필요 없습니다. 에이전트가 예전에는 ffmpeg 명령을 이어 붙여 하던 일을 이제 Melorb가 직접 합니다.
 - 녹음에서 곡으로.melorb_song_import는 멀티트랙 녹음의 dry 트랙들을 시간에 맞춰 오디오 트랙으로 곡에 넣습니다. 창을 --agent로 시작하면 에이전트가 곡에 직접 녹음할 수도 있습니다.
 
-## 방송용 오디오 믹서: Melorb의 시작
+## 방송용 오디오 믹서: 앱별 캡처·더킹·노이즈 제거
 
 Melorb는 방송용 믹서로 시작했습니다. 게임·음악·음성 채팅을 앱별로 받아 믹스해서 OBS로 보내고, 헤드폰으로는 내 목소리를 들을 수 있습니다.
 
@@ -563,7 +598,7 @@ Melorb는 ASIO 또는 WASAPI로 오디오 인터페이스를 쓰고, 레이턴�
 
 - ASIO와 WASAPI.장치 화면의 전환 버튼에서 불이 켜진 쪽이 실제로 돌고 있는 방식입니다. ASIO는 지연이 가장 짧지만 인터페이스 하나는 보통 프로그램 하나만 쓸 수 있고, WASAPI는 다른 프로그램과 같이 쓸 수 있습니다. ASIO를 고르면 ASIO 드라이버가 있는 인터페이스는 드라이버를 거쳐 128프레임으로 열리고, 다른 프로그램이 드라이버를 쓰고 있으면 먼저 WASAPI로 시작했다가 드라이버가 비면 넘어갑니다.
 - 오디오 인터페이스 하나의 출력을 여러 개 동시에.WASAPI 모드에서 Windows는 인터페이스 하나를 2채널 장치 여러 개로 나열합니다. Melorb는 같은 카드의 Windows 장치를 모두 카드 한 장처럼 묶어서 모든 출력 쌍과 입력을 쓸 수 있게 하고, 다른 카드의 장치(가상 오디오 케이블 포함)도 최대 8개까지 더할 수 있습니다.
-- 추가 장치는 지연이 더해집니다.테스트 컴퓨터에서 약 33~62 ms이며, 창이 포트마다 표시합니다. 낮은 레이턴시가 필요하면 ASIO를 쓰세요.
+- 추가 장치는 지연이 더해집니다.테스트 컴퓨터에서 약 33~55 ms이며, 창이 포트마다 표시합니다. 낮은 레이턴시가 필요하면 ASIO를 쓰세요.
 
 ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 Steinberg Media Technologies GmbH의 등록 상표입니다.)
 
@@ -591,21 +626,33 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 - 알림 영역 아이콘의 오른쪽 클릭 메뉴에서 AI 멀티트랙 녹음을 멈추거나 AI 연결 통로를 닫을 수 있습니다.
 - 작곡 화면의 Mint 모양은 읽기 전용입니다. AI가 고치고 사용자는 여기서 확인합니다.
 
-## AI 에이전트 연결하기
+## MCP로 AI 에이전트 연결하기
 
 Melorb를 설치하고 MCP 클라이언트에 melorb_mcp.exe를 등록하면 에이전트가 바로 일을 시작할 수 있습니다.
 
 - Melorb 설치: 다운로드 항목에서 설치 파일이나 압축 파일을 받으세요. 무료이고 설치하면 바로 쓸 수 있습니다.
 - melorb_mcp.exe 등록: melorb_host.exe와 같은 폴더에 있습니다. 아래는 Claude Code 같은 클라이언트의 설정 예시이며 경로는 자기 환경에 맞게 바꾸세요. --work는 여러 번 쓸 수 있습니다.
-- 선택: 음색 라이브러리 설치: 스크립트를 직접 실행해 설치합니다. 기본 설치는 라이브러리 16개, 약 336.5 MiB이고 라이선스는 CC0, CC BY, MIT입니다. 내장 신스와 드럼 머신에는 음색 라이브러리가 필요 없습니다.
+- 선택: 음색 라이브러리 설치: 스크립트를 직접 실행해 설치합니다. 기본 설치는 라이브러리 15개, 약 336.5 MiB이고 라이선스는 CC0, CC BY, MIT입니다. 내장 신스와 드럼 머신에는 음색 라이브러리가 필요 없습니다.
 - 선택: 라이브 랙 사용: 에이전트가 라이브 랙을 조정하거나 멀티트랙을 녹음하거나 곡을 재생·녹음하게 하려면 Melorb 창을 --agent로 시작합니다. 이 옵션이 없으면 에이전트는 창 안의 랙에 접근할 수 없습니다.
 
     { "mcpServers": { "melorb": { "command": "C:\\path\\to\\melorb_mcp.exe", "args": ["--work", "D:\\audio"] } } }
+
+## 계정과 후원: 선택 사항이며 클라우드 동기화를 쓸 수 있습니다
+
+계정은 선택 사항입니다. 저희 클라우드 서버로 설정을 동기화할 수 있고, 로그인하지 않아도 Melorb는 Vibe를 빼고 그대로 쓸 수 있습니다.
+
+- 계정이 꼭 필요한가요? 아니요. 로그인하지 않으면 beta.6 이전부터 있던 기능은 그대로 쓸 수 있고(Vibe는 예외, 아래 참고) Melorb 자체는 네트워크 요청도 보내지 않습니다(선택 사항인 사운드 라이브러리는 설치를 선택했을 때만 내려받습니다). 클라우드 동기화를 쓰려면 이메일로 받은 인증 코드로 가입하며, 비밀번호를 따로 설정할 수도 있습니다. 다른 서비스 계정으로 로그인하는 방식은 없습니다.
+- 후원하면 무엇을 쓸 수 있고 비용은 얼마인가요? 후원은 1년에 ¥99이고, Melorb에 표시되는 QR 코드를 WeChat Pay로 스캔해 한 번 결제합니다. 자동으로 갱신되지 않습니다. 후원자는 여러 컴퓨터 사이에서 믹서 장면과 몇 가지 환경설정을 동기화하고, 장면마다 이전 버전을 최대 30개까지 30일 동안 보관하며, 지운 장면을 30일 안에 복구할 수 있습니다. 가장 먼저 받은 계정에 묶이는 공유 코드로 믹서 장면을 공유할 수 있고, Vibe 튜닝도 쓸 수 있습니다. “마이크를 따뜻하게”처럼 한 문장을 말하면 Melorb가 소리를 조절합니다. Melorb 자체는 계속 무료입니다.
+- Vibe는 왜 이제 로그인이 필요한가요? Vibe는 beta.5까지 무료였고 오프라인에서도 쓸 수 있었습니다. beta.6부터는 로그인한 후원자 계정과 네트워크 연결이 필요합니다. 말한 문장을 Melorb 서버에서 맞춰 보기 때문이며, 서버는 그 문장을 저장하지 않습니다.
+- 내 오디오가 업로드되나요? 아니요. 녹음, 최근 180초 저장 오디오, 곡 프로젝트, 음색, 음성 파일은 올리지 않습니다. 동기화되는 것은 장면 설정과 몇 가지 환경설정뿐입니다.
+- 후원 기간이 1년 지나면 어떻게 되나요? 컴퓨터에 있는 것은 아무것도 바뀌지 않습니다. 클라우드에 있는 사본은 읽기 전용이 됩니다.
 
 ## 1.0.0 공개 베타의 알려진 한계
 
 이 버전에는 이런 한계가 있습니다.
 
+- Vibe가 바뀌었습니다.Vibe는 beta.5까지 무료였고 오프라인에서도 쓸 수 있었습니다. beta.6부터는 로그인한 후원자 계정과 네트워크 연결이 필요합니다. 말한 문장을 Melorb 서버에서 맞춰 보기 때문입니다.
+- 약관과 개인정보 안내.계정의 이용약관과 개인정보 안내는 초안이며 확정본이 아닙니다.
 - 알려진 한계.곡에 플러그인이 있으면 재생 중 편집할 때 울리고 있는 음과 리버브 꼬리가 끊깁니다. 재생은 약 0.1초 늦게 시작합니다. 메트로놈에는 볼륨 조절이 없습니다.
 - 노래 트랙.실험 단계입니다. 따로 설치하는 선택 엔진과, 사용할 권리가 있는 목소리를 직접 녹음한 파일이 필요하며 목소리는 들어 있지 않습니다. 소리가 좋다고 평가된 적은 없고, 지금까지 나온 유일한 평가는 좋지 않다는 것이었습니다. 지금까지 실제 목소리로 불러 본 것은 중국어(표준어)뿐이고, 영어는 잠깐만 해 보았으며 광둥어는 한 번도 해 보지 않았습니다.
 - 음색 팩.기본 구성에는 콘서트 그랜드 피아노, 로즈, 합창, 어쿠스틱 베이스, 스틸 기타가 없습니다. 현악기와 금관악기는 General MIDI 음색뿐입니다.
@@ -619,7 +666,7 @@ Melorb(弥洛)는 Windows용 무료 음악 작업 도구이자 방송용 오디�
 
 ### Melorb는 무료인가요? 라이선스는 무엇인가요?
 
-Melorb는 무료로 내려받아 무료로 쓸 수 있고, 개인과 상업 용도 모두 가능합니다. 소스를 공개하지 않는 무료 소프트웨어이며 저작권은 YUSUHAO에게 있습니다. 자체 최종 사용자 라이선스에 따라 수정, 디컴파일, 리버스 엔지니어링, 재배포가 허용되지 않습니다. 전문은 설치 폴더와 릴리스 저장소의 LICENSE 파일에 있습니다. 나중에 유료 부가 기능이 생길 수 있지만 지금은 가격이 없습니다. 서드파티 음색 라이브러리는 각자의 라이선스를 따르며, 시작용 팩은 CC0, CC BY, MIT입니다.
+Melorb는 무료로 내려받아 무료로 쓸 수 있고, 개인과 상업 용도 모두 가능합니다. 소스를 공개하지 않는 무료 소프트웨어이며 저작권은 YUSUHAO에게 있습니다. 자체 최종 사용자 라이선스에 따라 수정, 디컴파일, 리버스 엔지니어링, 재배포가 허용되지 않습니다. 전문은 설치 폴더와 릴리스 저장소의 LICENSE 파일에 있습니다. 후원은 선택 사항이며, 1년에 ¥99로 클라우드 동기화, 공유, Vibe 튜닝을 쓸 수 있습니다. 자세한 내용은 계정과 후원 항목에 있습니다. 서드파티 음색 라이브러리는 각자의 라이선스를 따르며, 시작용 팩은 CC0, CC BY, MIT입니다.
 
 ### 왜 Windows가 SmartScreen 경고를 띄우나요?
 
@@ -627,7 +674,7 @@ Melorb 1.0.0 설치 파일은 자체 서명(지문 E8860C3A3CD5D358318CFBC748066
 
 ### Melorb는 어떻게 내려받아 설치하나요?
 
-GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.5에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요.
+GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.6에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요.
 
 ### Melorb에는 어떤 환경이 필요한가요? macOS 버전도 있나요?
 
@@ -668,6 +715,10 @@ WASAPI 모드에서는 가능합니다. Windows는 인터페이스 하나를 2�
 ### Melorb에서 아직 안 되는 것은 무엇인가요?
 
 텍스트로 곡 만들기, 피치 보정, MP3·Opus 내보내기, macOS 버전은 없습니다. 전체 목록은 "알려진 한계"를 보세요.
+
+### Melorb에 계정이 필요한가요?
+
+아니요. 로그인하지 않으면 beta.6 이전부터 있던 기능은 그대로 쓸 수 있고 Melorb 자체는 네트워크 요청도 보내지 않습니다(선택 사항인 사운드 라이브러리는 설치를 선택했을 때만 내려받습니다). Vibe는 예외입니다. beta.6부터 Vibe는 로그인한 후원자 계정과 네트워크 연결이 필요합니다. 말한 문장을 Melorb 서버에서 맞춰 보기 때문이며, 서버는 그 문장을 저장하지 않습니다. 계정은 이메일 인증 코드로 만들고 비밀번호를 따로 설정할 수 있습니다.
 
 ### Melorb는 누가 만들었나요?
 

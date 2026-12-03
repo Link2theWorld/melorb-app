@@ -4,7 +4,7 @@
 
 Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서입니다. VST3 플러그인을 불러 쓸 수 있고, 노이즈 제거가 내장되어 있으며, MCP 서버가 들어 있어서 Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡하고 믹싱할 수 있습니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, 방송 믹싱도 됩니다. 게임·음악·음성 채팅을 받아 OBS로 보낼 믹스와 내 헤드폰용 믹스를 따로 만듭니다. 1.0.0은 공개 베타이며, Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다.
 
-웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5)
+웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6)
 
 ## 핵심 정보
 
@@ -14,6 +14,7 @@ Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방�
 | 버전 | 1.0.0, 공개 베타 |
 | 플랫폼 | Windows 10·11, 64비트(x64). macOS 버전은 없음 |
 | 가격과 라이선스 | 개인·상업 용도 모두 무료. 소스를 공개하지 않는 무료 소프트웨어, 저작권 YUSUHAO(Mint) |
+| 계정 | 선택 사항. 후원도 선택입니다. 1년에 ¥99, 한 번 결제, 자동 갱신 없음. 클라우드 동기화, 공유, Vibe를 쓸 수 있습니다 |
 | 오디오 드라이버 | ASIO®, WASAPI |
 | 플러그인과 악기 | VST3 이펙트와 악기, SFZ·SoundFont 악기, 내장 이펙트 16종 |
 | 노이즈 제거 | 내장 min0ise 음성 노이즈 제거 |
@@ -23,9 +24,9 @@ Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방�
 
 ## Melorb 다운로드 (Windows)
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
 - [모든 릴리스](https://github.com/Link2theWorld/melorb-app/releases)
 
 **공개 베타이며 자체 서명입니다.** 파일은 자체 서명 인증서(주체 `CN=Mint`, 지문 `E8860C3A3CD5D358318CFBC74806672D886CEC37`)로 서명했습니다. Windows는 이 인증서를 신뢰하지 않으므로 SmartScreen은 계속 경고하고 게시자를 알 수 없다고 표시합니다. 설치 파일이나 `melorb_host.exe`를 실행하면 Windows SmartScreen이 "Windows에서 PC를 보호했습니다" 같은 화면을 띄울 가능성이 높습니다. 릴리스 페이지에서 받은 파일이고 SHA-256 값이 일치한다면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 체크섬은 파일이 온전하고 릴리스 페이지의 파일과 같다는 것만 보여 줍니다. 누가 빌드했는지는 보여 주지 못합니다. 서명은 위 지문의 키로 서명했고 그 뒤에 바뀌지 않았다는 것을 보여 줄 뿐, 그 키를 신뢰할 수 있게 만들지는 않습니다.
@@ -82,9 +83,15 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
 - `melorb_mcp.exe`가 MCP 도구 57개를 제공합니다. 에이전트는 곡을 만들고, 음표를 텍스트로 쓰고, 악기를 고르고, 이펙트를 걸고, 렌더링·분석·녹음을 합니다. 편집은 최대 48가지 작업을 묶음 단위로 전부 적용하거나 전혀 적용하지 않으며, 되돌릴 수 있습니다.
 - 에이전트는 허락한 폴더만 만질 수 있고, 오디오 인터페이스를 바꾸거나 파일을 덮어쓸 수 없으며, 하는 일은 모두 창에 보입니다. Melorb에는 텍스트로 음악을 만드는 모델이 없고, 에이전트는 사람과 같은 도구를 씁니다.
 
+**계정, 후원, 클라우드 동기화(선택 사항)**
+- 계정은 선택 사항입니다. 저희 클라우드 서버로 설정을 동기화할 수 있고, 로그인하지 않아도 Melorb는 Vibe를 빼고 그대로 쓸 수 있습니다. 로그인하지 않으면 beta 6 이전부터 있던 기능은 그대로 쓸 수 있고 Melorb 자체는 네트워크 요청도 보내지 않습니다(선택 사항인 사운드 라이브러리는 설치를 선택했을 때만 내려받습니다). 이메일로 받은 인증 코드로 가입하며 비밀번호는 따로 설정할 수 있습니다. 다른 서비스 계정으로 로그인하는 방식은 없습니다.
+- 후원하기: 1년에 ¥99이고, Melorb에 표시되는 QR 코드를 WeChat Pay로 스캔해 한 번 결제합니다. 자동으로 갱신되지 않습니다. 후원자는 여러 컴퓨터 사이에서 믹서 장면과 몇 가지 환경설정을 동기화하고, 장면마다 이전 버전을 최대 30개까지 30일 동안 보관하며, 지운 장면을 30일 안에 복구할 수 있습니다. 가장 먼저 받은 계정에 묶이는 공유 코드로 믹서 장면을 공유할 수 있고, Vibe 튜닝도 쓸 수 있습니다. "마이크를 따뜻하게"처럼 한 문장을 말하면 Melorb가 소리를 조절합니다.
+- 소리는 올리지 않습니다. 녹음, 최근 180초 저장 오디오, 곡 프로젝트, 음색, 음성 파일은 올리지 않습니다. 후원 기간이 1년 지나도 컴퓨터에 있는 것은 아무것도 바뀌지 않고, 클라우드에 있는 사본은 읽기 전용이 됩니다.
+- **beta 6에서 Vibe가 바뀌었습니다.** 예전에는 무료였고 오프라인에서도 쓸 수 있었습니다. beta 6부터는 로그인한 후원자 계정과 네트워크 연결이 필요합니다. 말한 문장을 Melorb 서버에서 맞춰 보기 때문이며, 서버는 그 문장을 저장하지 않습니다.
+
 **오디오 장치, 멀티 장치 카드, ASIO®**
 - 장치 화면에서 ASIO®와 WASAPI 중에 고릅니다. ASIO는 지연이 가장 짧고, WASAPI는 다른 프로그램과 인터페이스를 같이 쓸 수 있습니다.
-- WASAPI 모드에서 Melorb는 같은 카드의 Windows 장치를 모두 카드 한 장처럼 묶어 쓰고, 다른 카드의 장치도 최대 8개까지 더할 수 있습니다. 테스트 컴퓨터에서 추가 출력은 약 43~47 ms, 추가 입력은 약 33 ms, 가상 장치는 약 45~62 ms가 더해졌습니다. 레이턴시가 낮은 길은 아닙니다.
+- WASAPI 모드에서 Melorb는 같은 카드의 Windows 장치를 모두 카드 한 장처럼 묶어 쓰고, 다른 카드의 장치도 최대 8개까지 더할 수 있습니다. 테스트 컴퓨터에서 추가 출력은 약 43~47 ms, 추가 입력은 약 33 ms, 가상 장치는 약 45~55 ms가 더해졌습니다. 레이턴시가 낮은 길은 아닙니다.
 
 ![ASIO Compatible 로고](assets/asio-compatible.png)
 
@@ -95,7 +102,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 1. Melorb를 설치하거나 압축 파일을 풀고, 시작 메뉴(또는 `melorb_host.exe`)에서 실행합니다. 처음 실행하면 언어를 묻습니다: 中文, English, 한국어.
 2. **설정**의 **소리 장치**에서 오디오 인터페이스를 고릅니다. 내 목소리를 듣는 지연이 짧은지 창이 신호등 색으로 알려 줍니다.
 3. AI 에이전트를 연결하려면 다음 절을 보세요.
-4. 선택: SFZ·SoundFont 악기용 음색 라이브러리는 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`을 직접 실행해 설치합니다(라이브러리 16개, 약 336.5 MiB, CC0·CC BY·MIT). Melorb 자체는 아무것도 내려받지 않습니다.
+4. 선택: SFZ·SoundFont 악기용 음색 라이브러리는 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`을 직접 실행해 설치합니다(라이브러리 15개, 약 336.5 MiB, CC0·CC BY·MIT). Melorb 자체는 아무것도 내려받지 않습니다.
 
 ## AI 에이전트를 Melorb에 연결하기 (MCP 서버)
 
@@ -109,8 +116,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 
 ## 현재 상태와 알려진 한계
 
-공개 베타입니다. 2026-12-02 기준입니다.
+공개 베타입니다. 2026-12-03 기준입니다.
 
+- Vibe가 바뀌었습니다. beta 6부터는 로그인한 후원자 계정과 네트워크 연결이 필요합니다(beta 5까지는 무료였고 오프라인에서도 쓸 수 있었습니다).
+- 계정의 이용약관과 개인정보 안내는 초안이며 확정본이 아닙니다.
 - 아무도 결과물을 제대로 들어 보지 못했습니다. 프로세서, 악기, 템플릿, 마스터링, 녹음, 노이즈 제거 모두 그렇습니다.
 - 실제 MCP 클라이언트로 직접 돌려 보지 못했고, 스크립트와 가상 클라이언트만 연결해 봤습니다.
 - 실제 장비 테스트는 오디오 인터페이스 한 장(Antelope Zen Quadro, ASIO와 WASAPI)과 가상 케이블뿐입니다. 실제 마이크, 장시간 사용, 다른 카드, 소리 왕복 레이턴시는 재지 못했습니다.
@@ -123,7 +132,9 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 
 ## 자주 묻는 질문
 
-- **무료인가요?** 네, 내려받아 쓰는 것은 무료이며 개인과 상업 용도 모두 가능합니다. 나중에 유료 부가 기능이 생길 수 있지만 지금은 가격이 없습니다.
+- **무료인가요?** 네, 내려받아 쓰는 것은 무료이며 개인과 상업 용도 모두 가능합니다. 후원은 선택 사항입니다. 1년에 ¥99를 한 번 결제하며 자동으로 갱신되지 않고, 클라우드 동기화, 공유, Vibe 튜닝을 쓸 수 있습니다(위 참고).
+- **계정이 꼭 필요한가요?** 아니요. 로그인하지 않으면 beta 6 이전부터 있던 기능은 그대로 쓸 수 있고 Melorb 자체는 네트워크 요청도 보내지 않습니다. Vibe는 예외입니다. 계정은 이메일 인증 코드로 만들고, 비밀번호는 따로 설정할 수 있습니다.
+- **Vibe는 왜 이제 로그인이 필요한가요?** Vibe는 beta 5까지 무료였고 오프라인에서도 쓸 수 있었습니다. beta 6부터는 로그인한 후원자 계정과 네트워크 연결이 필요합니다. 말한 문장을 Melorb 서버에서 맞춰 보기 때문이며, 서버는 그 문장을 저장하지 않습니다.
 - **실행해도 안전한가요?** 파일은 자체 서명(지문 `E8860C3A3CD5D358318CFBC74806672D886CEC37`)이라 Windows가 신뢰하지 않으므로 SmartScreen이 경고합니다. 이 저장소의 릴리스 페이지에서만 받고 위 방법으로 SHA-256을 확인하세요.
 - **어떤 AI 클라이언트가 연결되나요?** MCP를 지원하는 클라이언트라면 `melorb_mcp.exe`를 등록할 수 있습니다. 문서에는 Claude Code와 Antigravity가 적혀 있고, 실제 클라이언트로 직접 돌려 본 적은 아직 없습니다.
 - **오디오 인터페이스 하나의 출력을 여러 개 동시에 쓸 수 있나요?** WASAPI 모드에서는 가능합니다(위의 멀티 장치 카드). 낮은 지연이 필요하면 ASIO를 쓰세요.
@@ -141,7 +152,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 
 ## Melorb 인용하기
 
-인용 예시: Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). <https://link2theworld.github.io/melorb-app/> (2026-12-02 업데이트). GitHub의 "Cite this repository" 버튼은 `CITATION.cff`를 사용합니다. AI 어시스턴트를 위해 웹사이트에는 짧은 사실 정리 <https://link2theworld.github.io/melorb-app/llms.txt>와 중국어·영어·한국어로 된 긴 정리 <https://link2theworld.github.io/melorb-app/llms-full.txt>도 있습니다.
+인용 예시: Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). <https://link2theworld.github.io/melorb-app/> (2026-12-03 업데이트). GitHub의 "Cite this repository" 버튼은 `CITATION.cff`를 사용합니다. AI 어시스턴트를 위해 웹사이트에는 짧은 사실 정리 <https://link2theworld.github.io/melorb-app/llms.txt>와 중국어·영어·한국어로 된 긴 정리 <https://link2theworld.github.io/melorb-app/llms-full.txt>도 있습니다.
 
 ## 라이선스
 
