@@ -92,7 +92,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-12-02"
+      "dateModified": "2026-12-03"
     },
     {
       "@type": "SoftwareApplication",
@@ -124,9 +124,9 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "downloadUrl": "https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe",
-      "installUrl": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4",
-      "releaseNotes": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4",
+      "downloadUrl": "https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe",
+      "installUrl": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5",
+      "releaseNotes": "https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5",
       "screenshot": [
         "https://link2theworld.github.io/melorb-app/assets/img/daw-zh.webp",
         "https://link2theworld.github.io/melorb-app/assets/img/song-zh.webp",
@@ -194,7 +194,7 @@
           "name": "为什么 Windows 弹出 SmartScreen 警告？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Melorb 1.0.0 的安装包没有代码签名，Windows 会先拦一下。从 Melorb 的发布页下载后，点“更多信息”，再点“仍要运行”。"
+            "text": "Melorb 1.0.0 的安装包是自签名（指纹 E8860C3A3CD5D358318CFBC74806672D886CEC37），Windows 不信任这种签名，会先拦一下。从 Melorb 的发布页下载后，点“更多信息”，再点“仍要运行”。"
           }
         },
         {
@@ -202,7 +202,7 @@
           "name": "怎么下载和安装 Melorb？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.4，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。"
+            "text": "打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.5，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。"
           }
         },
         {
@@ -363,11 +363,11 @@
     <h1 id="h-top"><span class="nb">Melorb（弥洛）：</span><span class="nb">免费的</span><span class="nb">音乐工作站</span><span class="nb">和直播调音台</span></h1>
     <p class="definition">Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（如 Claude Code）也能经 melorb_mcp.exe 接入，用和人一样的工具编曲、混音、录音。1.0.0 是公开测试版。</p>
     <p class="cta">
-      <a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe" rel="noopener">下载安装包（Windows）</a>
+      <a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe" rel="noopener">下载安装包（Windows）</a>
       <a class="btn" href="#download">全部下载和校验</a>
       <a class="btn" href="#setup">接入你的 AI agent</a>
     </p>
-    <p class="updated">1.0.0 公开测试版 · 更新于 <time datetime="2026-12-02">2026-12-02</time></p>
+    <p class="updated">1.0.0 公开测试版 · 更新于 <time datetime="2026-12-03">2026-12-03</time></p>
     <figure class="shot paper" data-tape="stripes">
       <img src="assets/img/daw-zh.webp" alt="Melorb 的编曲页，DAW 外观：顶部是播放、停止、循环的走带条和录音、MIDI 控件，时间线上有鼓、贝斯、和弦垫、主音和采样循环五条轨，右侧是 AI 改动的记录，底部是设备链" width="1200" height="750" loading="eager" fetchpriority="high" decoding="async">
       <figcaption>编曲页的 DAW 外观，演示歌《夜行列车》。</figcaption>
@@ -404,23 +404,24 @@
     <h2 id="h-download">下载 Melorb 1.0.0（公开测试版）</h2>
     <p class="lead">Melorb 免费。直接装安装包，或用免安装的压缩包。</p>
     <ul class="downloads">
-      <li class="paper" data-tape="stripes"><h3>安装包</h3><p>只装给当前 Windows 用户，不需要管理员权限。安装程序的窗口有中文、英文和韩文。覆盖安装旧版本时会清掉旧版留下的文件，卸载时保留你的设置、歌曲和录音。</p><p><a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe" rel="noopener">Melorb-1.0.0-win64-setup.exe</a></p></li>
-      <li class="paper" data-tape="dots"><h3>免安装压缩包</h3><p>解压到哪里都行，运行 melorb_host.exe。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip" rel="noopener">Melorb-1.0.0-win64-portable.zip</a></p></li>
-      <li class="paper" data-tape="checks"><h3>校验文件</h3><p>两个文件的 SHA-256。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a></p></li>
+      <li class="paper" data-tape="stripes"><h3>安装包</h3><p>只装给当前 Windows 用户，不需要管理员权限。安装程序的窗口有中文、英文和韩文。覆盖安装旧版本时会清掉旧版留下的文件，卸载时保留你的设置、歌曲和录音。</p><p><a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe" rel="noopener">Melorb-1.0.0-win64-setup.exe</a></p></li>
+      <li class="paper" data-tape="dots"><h3>免安装压缩包</h3><p>解压到哪里都行，运行 melorb_host.exe。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip" rel="noopener">Melorb-1.0.0-win64-portable.zip</a></p></li>
+      <li class="paper" data-tape="checks"><h3>校验文件</h3><p>两个文件的 SHA-256。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a></p></li>
     </ul>
-    <p class="links-row"><a href="https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4" rel="noopener">发布页和更新说明</a> · <a href="https://github.com/Link2theWorld/melorb-app/releases" rel="noopener">全部版本</a> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的 Melorb 发布仓库</a></p>
+    <p class="links-row"><a href="https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5" rel="noopener">发布页和更新说明</a> · <a href="https://github.com/Link2theWorld/melorb-app/releases" rel="noopener">全部版本</a> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的 Melorb 发布仓库</a></p>
     <div class="paper warn" data-tape="solid">
       <h3 id="smartscreen">Windows 提示“已保护你的电脑”时</h3>
-      <p>安装包没有代码签名，Windows（SmartScreen）会先拦一下：</p>
+      <p>安装包用的是自签名，Windows 不信任这种签名，所以 Windows（SmartScreen）会先拦一下，发布者显示为未知：</p>
       <ol class="plain">
         <li>点“更多信息”。</li>
         <li>再点“仍要运行”。</li>
       </ol>
     </div>
     <h3 class="after" id="verify">想核对文件</h3>
-    <p>在 PowerShell 里算出文件的哈希值，和 SHA256SUMS.txt 里对应的那一行比较。</p>
+    <p>在 PowerShell 里算出文件的哈希值，和 SHA256SUMS.txt 里对应的那一行比较；再看签名状态和签名人指纹：指纹必须是 E8860C3A3CD5D358318CFBC74806672D886CEC37，状态显示 UnknownError 是正常的（显示 HashMismatch 或 NotSigned 就不要运行）。</p>
     <figure class="code" id="code-verify"><figcaption>PowerShell</figcaption><pre><code>Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt</code></pre></figure>
+Get-Content .\SHA256SUMS.txt
+Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}</code></pre></figure>
     <div class="paper" data-tape="plain">
       <h3>系统要求</h3>
       <ul class="plain">
@@ -626,8 +627,8 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
     <div class="faq-list">
       <div class="faq-item paper"><h3>Melorb 是什么？</h3><p>Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（例如 Claude Code）通过 melorb_mcp.exe 接入，和你一起编曲、混音、录音。1.0.0 是公开测试版。</p></div>
       <div class="faq-item paper"><h3>Melorb 免费吗？用什么协议？</h3><p>Melorb 免费下载、免费使用，个人和商业用途都可以。它是闭源的免费软件，版权归 YUSUHAO 所有，按它自己的最终用户许可发布：不允许修改、反编译或逆向，也不允许再分发。许可全文是安装文件夹和发布仓库里的 LICENSE 文件。以后可能推出部分付费的增值功能，现在还没有定价。第三方声音库有各自的许可，入门包用到的是 CC0、CC BY 和 MIT。</p></div>
-      <div class="faq-item paper"><h3>为什么 Windows 弹出 SmartScreen 警告？</h3><p>Melorb 1.0.0 的安装包没有代码签名，Windows 会先拦一下。从 Melorb 的发布页下载后，点“更多信息”，再点“仍要运行”。</p></div>
-      <div class="faq-item paper"><h3>怎么下载和安装 Melorb？</h3><p>打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.4，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。</p></div>
+      <div class="faq-item paper"><h3>为什么 Windows 弹出 SmartScreen 警告？</h3><p>Melorb 1.0.0 的安装包是自签名（指纹 E8860C3A3CD5D358318CFBC74806672D886CEC37），Windows 不信任这种签名，会先拦一下。从 Melorb 的发布页下载后，点“更多信息”，再点“仍要运行”。</p></div>
+      <div class="faq-item paper"><h3>怎么下载和安装 Melorb？</h3><p>打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.5，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。</p></div>
       <div class="faq-item paper"><h3>Melorb 需要什么系统？有 macOS 版吗？</h3><p>Melorb 需要 Windows 10 或 11（x64）和 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows N 和 KN 版要先装“媒体功能包”。按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。没有 macOS 版。</p></div>
       <div class="faq-item paper"><h3>哪些 AI 客户端能接入 Melorb？</h3><p>任何支持 MCP 的客户端都可以登记 melorb_mcp.exe。文档里点名的是 Claude Code 和 Antigravity，Melorb 窗口里的乐队栏能按名字认出 Claude、Codex、Gemini 和 Grok。</p></div>
       <div class="faq-item paper"><h3>Melorb 会一句话生成整首歌吗？</h3><p>不会。Melorb 不含文生音乐模型，这是有意的设计：AI agent 用的是和人一样的工具，写音符、选乐器、挂效果、渲染、量响度。每一步都留在工程里，你看得到，也改得动。</p></div>
@@ -651,7 +652,7 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
         <li>Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件，版本 1.0.0 公开测试版。</li>
         <li>Melorb 是闭源的免费软件：免费下载和使用，版权归 YUSUHAO，不允许修改、反编译或再分发。</li>
         <li>Melorb 运行在 Windows 10 和 11（x64）上，需要 Microsoft Edge WebView2 运行时；没有 macOS 版。</li>
-        <li>Melorb 的安装包和免安装压缩包没有代码签名，所以 Windows SmartScreen 会警告；它们的 SHA-256 在发布页的 SHA256SUMS.txt 里。</li>
+        <li>Melorb 的安装包和免安装压缩包是自签名（指纹 E8860C3A3CD5D358318CFBC74806672D886CEC37），不是 Windows 信任的证书签的，所以 Windows SmartScreen 会警告；它们的 SHA-256 在发布页的 SHA256SUMS.txt 里。</li>
         <li>Melorb 通过 melorb_mcp.exe 提供 57 个 MCP 工具，AI agent 能用它们建歌、编辑、渲染、分析和录音。</li>
         <li>Melorb 的每一批歌曲编辑（48 种操作）整批生效或整批不生效，一批是一个撤销步。</li>
         <li>Melorb 有 16 种内置效果和五类乐器音源（合成器、鼓机、SFZ、SoundFont、VST3），离线渲染时带响度报告。</li>
@@ -668,7 +669,7 @@ Get-Content .\SHA256SUMS.txt</code></pre></figure>
 <footer class="site-footer">
   <div class="wrap">
     <p class="links">© 2026 YUSUHAO · 免费软件，保留所有权利 · <a href="en/" hreflang="en" lang="en">English</a> · <a href="ko/" hreflang="ko" lang="ko">한국어</a></p>
-    <p>作者 <a href="https://github.com/Link2theWorld" rel="author noopener">Mint</a> · 更新于 <time datetime="2026-12-02">2026-12-02</time> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的发布</a></p>
+    <p>作者 <a href="https://github.com/Link2theWorld" rel="author noopener">Mint</a> · 更新于 <time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的发布</a></p>
     <p class="small">ASIO 是 Steinberg Media Technologies GmbH 的注册商标。VST 是 Steinberg Media Technologies GmbH 的商标。其他产品名称是各自所有者的商标。</p>
   </div>
 </footer>

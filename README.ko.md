@@ -4,7 +4,7 @@
 
 Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서입니다. VST3 플러그인을 불러 쓸 수 있고, 노이즈 제거가 내장되어 있으며, MCP 서버가 들어 있어서 Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡하고 믹싱할 수 있습니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, 방송 믹싱도 됩니다. 게임·음악·음성 채팅을 받아 OBS로 보낼 믹스와 내 헤드폰용 믹스를 따로 만듭니다. 1.0.0은 공개 베타이며, Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다.
 
-웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4)
+웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5)
 
 ## 핵심 정보
 
@@ -19,22 +19,30 @@ Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방�
 | 노이즈 제거 | 내장 min0ise 음성 노이즈 제거 |
 | AI 에이전트 | MCP 서버 `melorb_mcp.exe`, 도구 57개, 모든 MCP 클라이언트에서 사용 |
 | 화면 언어 | 중국어, 영어, 한국어 |
-| 코드 서명 없음 | Windows SmartScreen이 경고함. SHA-256을 확인하세요(아래 참고) |
+| 자체 서명 | Windows가 이 인증서를 신뢰하지 않아 SmartScreen이 경고함. SHA-256과 서명 지문을 확인하세요(아래 참고) |
 
 ## Melorb 다운로드 (Windows)
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
 - [모든 릴리스](https://github.com/Link2theWorld/melorb-app/releases)
 
-**공개 베타이며 코드 서명이 없습니다.** 설치 파일이나 `melorb_host.exe`를 실행하면 Windows SmartScreen이 "Windows에서 PC를 보호했습니다" 같은 화면을 띄울 가능성이 높습니다. 릴리스 페이지에서 받은 파일이고 SHA-256 값이 일치한다면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 체크섬은 파일이 온전하고 릴리스 페이지의 파일과 같다는 것만 보여 줍니다. 누가 빌드했는지는 코드 서명이 있어야 알 수 있습니다.
+**공개 베타이며 자체 서명입니다.** 파일은 자체 서명 인증서(주체 `CN=Mint`, 지문 `E8860C3A3CD5D358318CFBC74806672D886CEC37`)로 서명했습니다. Windows는 이 인증서를 신뢰하지 않으므로 SmartScreen은 계속 경고하고 게시자를 알 수 없다고 표시합니다. 설치 파일이나 `melorb_host.exe`를 실행하면 Windows SmartScreen이 "Windows에서 PC를 보호했습니다" 같은 화면을 띄울 가능성이 높습니다. 릴리스 페이지에서 받은 파일이고 SHA-256 값이 일치한다면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 체크섬은 파일이 온전하고 릴리스 페이지의 파일과 같다는 것만 보여 줍니다. 누가 빌드했는지는 보여 주지 못합니다. 서명은 위 지문의 키로 서명했고 그 뒤에 바뀌지 않았다는 것을 보여 줄 뿐, 그 키를 신뢰할 수 있게 만들지는 않습니다.
 
 먼저 파일을 확인하세요. PowerShell에서 파일을 받은 폴더로 이동해 아래 명령을 실행하고, `SHA256SUMS.txt`에서 같은 파일 이름이 적힌 줄과 비교합니다.
 
 ```powershell
 Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 ```
+
+그다음 서명을 확인합니다.
+
+```powershell
+Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}
+```
+
+`Thumbprint`는 `E8860C3A3CD5D358318CFBC74806672D886CEC37`이어야 하고 `Status`는 `UnknownError`가 정상입니다(Windows가 루트 인증서를 신뢰하지 않음). `HashMismatch`(파일이 바뀜)나 `NotSigned`(서명 없음)이면 실행하지 마세요. 이 인증서를 신뢰할 수 있는 루트 인증서로 가져오지 마세요.
 
 ## 시스템 요구 사항
 
@@ -116,7 +124,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 ## 자주 묻는 질문
 
 - **무료인가요?** 네, 내려받아 쓰는 것은 무료이며 개인과 상업 용도 모두 가능합니다. 나중에 유료 부가 기능이 생길 수 있지만 지금은 가격이 없습니다.
-- **실행해도 안전한가요?** 파일에 코드 서명이 없어서 SmartScreen이 경고합니다. 이 저장소의 릴리스 페이지에서만 받고 위 방법으로 SHA-256을 확인하세요.
+- **실행해도 안전한가요?** 파일은 자체 서명(지문 `E8860C3A3CD5D358318CFBC74806672D886CEC37`)이라 Windows가 신뢰하지 않으므로 SmartScreen이 경고합니다. 이 저장소의 릴리스 페이지에서만 받고 위 방법으로 SHA-256을 확인하세요.
 - **어떤 AI 클라이언트가 연결되나요?** MCP를 지원하는 클라이언트라면 `melorb_mcp.exe`를 등록할 수 있습니다. 문서에는 Claude Code와 Antigravity가 적혀 있고, 실제 클라이언트로 직접 돌려 본 적은 아직 없습니다.
 - **오디오 인터페이스 하나의 출력을 여러 개 동시에 쓸 수 있나요?** WASAPI 모드에서는 가능합니다(위의 멀티 장치 카드). 낮은 지연이 필요하면 ASIO를 쓰세요.
 - **VST3 호스트로 쓸 수 있나요?** 네. VST3 이펙트와 악기를 불러올 수 있고, 플러그인은 각자 별도 프로세스에서 돕니다.

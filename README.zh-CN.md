@@ -4,7 +4,7 @@
 
 Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和直播调音台软件：能加载 VST3 插件，内置降噪，还带 MCP 服务器，所以支持 MCP 的 AI agent（如 Claude Code）可以和你一起编曲、混音。可以在窗口里播放、编辑、录制歌曲，也可以做直播混音：游戏、音乐、语音聊天接进来，一路混给 OBS，一路混给你的耳机。1.0.0 是公开测试版，Melorb 是闭源的免费软件。
 
-官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4)
+官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5)
 
 ## 关键信息
 
@@ -19,22 +19,30 @@ Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和
 | 降噪 | 内置 min0ise 人声降噪 |
 | AI agent | MCP 服务器 `melorb_mcp.exe`，57 个工具，任何 MCP 客户端都能用 |
 | 界面语言 | 中文、英文、韩文 |
-| 没有代码签名 | Windows SmartScreen 会警告；请核对 SHA-256（见下文） |
+| 自签名 | Windows 不信任这张证书，SmartScreen 会警告；请核对 SHA-256 和签名指纹（见下文） |
 
 ## 下载 Melorb（Windows）
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限；安装窗口有中文、英文和韩文。
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt)：发布文件的 SHA-256。
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe)：安装包，按用户安装，不需要管理员权限；安装窗口有中文、英文和韩文。
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip)：免安装压缩包，解压后运行 `melorb_host.exe`。
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt)：发布文件的 SHA-256。
 - [全部版本](https://github.com/Link2theWorld/melorb-app/releases)
 
-**公开测试版，没有代码签名。** 运行安装包或 `melorb_host.exe` 时，Windows SmartScreen 多半会弹出“Windows 已保护你的电脑”。如果文件是从发布页下载的、SHA-256 也对得上，就点**更多信息**，再点**仍要运行**。校验值只能说明文件完整、和发布页上的是同一个，说明不了是谁构建的，那要靠代码签名。
+**公开测试版，自签名。** 文件用一张自签名证书签名（主题 `CN=Mint`，指纹 `E8860C3A3CD5D358318CFBC74806672D886CEC37`）。Windows 不信任它，所以 SmartScreen 仍会警告，发布者显示为未知。运行安装包或 `melorb_host.exe` 时，Windows SmartScreen 多半会弹出“Windows 已保护你的电脑”。如果文件是从发布页下载的、SHA-256 也对得上，就点**更多信息**，再点**仍要运行**。校验值只能说明文件完整、和发布页上的是同一个，说明不了是谁构建的。签名能说明文件是用上面指纹对应的密钥签的、签完后没有被改过；它不会让这把密钥变得可信。
 
 先核对文件：在 PowerShell 里进到下载文件的文件夹，运行下面的命令，把结果和 `SHA256SUMS.txt` 里对应的那一行比较：
 
 ```powershell
 Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 ```
+
+再核对签名：
+
+```powershell
+Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}
+```
+
+`Thumbprint` 必须是 `E8860C3A3CD5D358318CFBC74806672D886CEC37`，`Status` 预期是 `UnknownError`（Windows 不信任根证书）。如果是 `HashMismatch`（文件被改过）或 `NotSigned`（没有签名），不要运行。不要把这张证书导入“受信任的根证书”。
 
 ## 系统要求
 
@@ -116,7 +124,7 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 ## 常见问题
 
 - **免费吗？** 免费下载、免费使用，个人和商业用途都可以。以后可能有付费的增值功能，现在没有定价。
-- **能放心运行吗？** 文件没有代码签名，所以 SmartScreen 会警告。请只从本仓库的发布页下载，并按上面的方法核对 SHA-256。
+- **能放心运行吗？** 文件是自签名的（指纹 `E8860C3A3CD5D358318CFBC74806672D886CEC37`），Windows 不信任它，所以 SmartScreen 会警告。请只从本仓库的发布页下载，并按上面的方法核对 SHA-256。
 - **哪些 AI 客户端能接入？** 任何支持 MCP 的客户端都能登记 `melorb_mcp.exe`，文档里点名的是 Claude Code 和 Antigravity。还没有人在真实客户端里手动跑过。
 - **能同时用一个声卡接口的好几路输出吗？** 能，在 WASAPI 模式下（见上面的多设备声卡）。要低延迟请用 ASIO。
 - **Melorb 是 VST3 宿主吗？** 是。它能加载 VST3 效果和乐器，每个插件在自己的进程里运行。

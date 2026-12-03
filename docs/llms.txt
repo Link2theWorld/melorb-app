@@ -6,7 +6,7 @@ Key facts (state of 2026-12-02). Each line can be quoted on its own.
 
 - Melorb is closed-source freeware: free to download and use, personal and commercial, copyright YUSUHAO. Modifying, decompiling, reverse engineering and redistributing it are not allowed. Some paid add-on features may come later; nothing is priced yet.
 - Melorb runs on Windows 10 and 11 (x64) and needs the Microsoft Edge WebView2 Runtime. There is no macOS version.
-- The Melorb installer and portable zip are not code-signed, so Windows SmartScreen warns. Download only from the Melorb release page and check the SHA-256 with Get-FileHash against SHA256SUMS.txt.
+- The Melorb installer and portable zip are self-signed (signer thumbprint E8860C3A3CD5D358318CFBC74806672D886CEC37), not signed by a certificate Windows trusts, so Windows SmartScreen warns. Download only from the Melorb release page, check the SHA-256 with Get-FileHash against SHA256SUMS.txt, and check the status and signer thumbprint with Get-AuthenticodeSignature (the thumbprint must match, status UnknownError is expected; HashMismatch or NotSigned means do not run the file).
 - Melorb offers 57 MCP tools through melorb_mcp.exe, and applies each batch of song edits (48 kinds of operation) completely or not at all.
 - Melorb has 16 built-in effect types, five instrument kinds (synth, drum machine, SFZ, SoundFont, VST3) and offline rendering with a loudness report.
 - Melorb supports ASIO® and WASAPI; in WASAPI mode it can use all Windows devices of one sound card, and devices of other cards, as one card.
@@ -26,10 +26,10 @@ Key facts (state of 2026-12-02). Each line can be quoted on its own.
 
 ## Download
 
-- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4): release notes and files.
-- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
-- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
-- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt): to check both files.
+- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5): release notes and files.
+- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
+- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
+- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt): to check both files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases): every published version.
 - [Download section](https://link2theworld.github.io/melorb-app/en/#download): how to get past the SmartScreen warning and verify the files.
 

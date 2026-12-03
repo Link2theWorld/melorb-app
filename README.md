@@ -4,7 +4,7 @@
 
 Melorb (弥洛) is a free DAW and live-streaming audio mixer for Windows 10 and 11. It hosts VST3 plugins, has built-in noise suppression, and comes with an MCP server, so an AI agent such as Claude Code can compose and mix with you. Play, edit and record songs in its window, or mix a stream: games, music and voice chat in, one mix for OBS and one for your headphones out. Version 1.0.0 is a public beta, and Melorb is closed-source freeware.
 
-Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.4)
+Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.5)
 
 ## Key facts
 
@@ -19,22 +19,30 @@ Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](http
 | Noise suppression | Built-in min0ise voice denoiser |
 | AI agents | MCP server `melorb_mcp.exe` with 57 tools, for any MCP client |
 | Interface languages | Chinese, English, Korean |
-| Not code-signed | Windows SmartScreen warns; check the SHA-256 (see below) |
+| Self-signed | Windows does not trust the certificate, so SmartScreen warns; check the SHA-256 and the signer thumbprint (see below) |
 
 ## Download Melorb for Windows
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed; its window is in Chinese, English or Korean.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.4/SHA256SUMS.txt): the SHA-256 of the release files.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-setup.exe): installer, per user, no administrator rights needed; its window is in Chinese, English or Korean.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/Melorb-1.0.0-win64-portable.zip): unzip anywhere and run `melorb_host.exe`.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.5/SHA256SUMS.txt): the SHA-256 of the release files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases)
 
-**Public beta, not code-signed.** Windows SmartScreen will probably show "Windows protected your PC" when you run the installer or `melorb_host.exe`. If you downloaded from the release page and the SHA-256 matches, choose **More info**, then **Run anyway**. A checksum shows the file is intact and is the one on the release page; it does not show who built it, which only a code signature would.
+**Public beta, self-signed.** The files are signed with a self-signed certificate (subject `CN=Mint`, thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`). Windows does not trust it, so SmartScreen still warns and shows the publisher as unknown. Windows SmartScreen will probably show "Windows protected your PC" when you run the installer or `melorb_host.exe`. If you downloaded from the release page and the SHA-256 matches, choose **More info**, then **Run anyway**. A checksum shows the file is intact and is the one on the release page; it does not show who built it. The signature does show that the file was signed with the key whose thumbprint is above, and that it was not changed afterwards; it does not make the key trusted.
 
 Check the file first, in PowerShell, in the folder you downloaded to, and compare with the matching line in `SHA256SUMS.txt`:
 
 ```powershell
 Get-FileHash .\Melorb-1.0.0-win64-setup.exe -Algorithm SHA256
 ```
+
+Then check the signature:
+
+```powershell
+Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}
+```
+
+`Thumbprint` must be `E8860C3A3CD5D358318CFBC74806672D886CEC37`, and `Status` is expected to be `UnknownError` (Windows does not trust the root). `HashMismatch` (the file was changed) or `NotSigned`: do not run it. Do not import the certificate as a trusted root.
 
 ## System requirements
 
@@ -116,7 +124,7 @@ This is a public beta. The state on 2026-12-02:
 ## FAQ
 
 - **Is it free?** Yes, to download and use, for personal and commercial work. Some paid add-on features may come later; nothing is priced.
-- **Is it safe to run?** The files are not code-signed, so SmartScreen warns. Download only from this repository's release page and check the SHA-256 as above.
+- **Is it safe to run?** The files are self-signed (thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`), which Windows does not trust, so SmartScreen warns. Download only from this repository's release page and check the SHA-256 as above.
 - **Which AI clients connect?** Any MCP client can register `melorb_mcp.exe`; Claude Code and Antigravity are named in the documentation. None has been run by hand yet.
 - **Can I use several outputs of one audio interface at once?** Yes, in WASAPI mode (see the multi-device card above). Use ASIO when you need low delay.
 - **Is Melorb a VST3 host?** Yes. It loads VST3 effects and instruments, and each plugin runs in its own process.

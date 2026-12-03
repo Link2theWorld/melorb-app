@@ -2,6 +2,71 @@
 
 [English](#english) · [简体中文](#简体中文) · [한국어](#한국어)
 
+## 1.0.0 public beta 5 (2026-12-03)
+
+### English
+
+The fifth public beta of Melorb (tag `v1.0.0-beta.5`, a pre-release): nine small fixes on top of beta 4, and the files are now self-signed. Same file names.
+
+Signing:
+- The installer, the programs and our two DLLs (`libfluidsynth-3.dll`, `min0ise.dll`) are signed with a self-signed certificate: subject `CN=Mint`, thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`. Windows does not trust it, so SmartScreen still warns and shows the publisher as unknown. The signature shows that a file was signed with that key and not changed afterwards.
+- Check it in PowerShell: `Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}`. `Thumbprint` must be the one above and `Status` is expected to be `UnknownError`; `HashMismatch` or `NotSigned` means do not run the file. Do not import the certificate as a trusted root.
+
+Fixed:
+- The CPU estimate prices min0ise as stereo when a source plugin runs before it.
+- The singer no longer overwrites a WAV that was created while it was writing.
+- An export that was refused shows the reason when the export dialog is reopened.
+- A drag in the Pro effect chain is cancelled when the pointer is lost.
+- A mixer bubble is copied when Ctrl is pressed after the drag has already started.
+- Keyboard focus stays on a title-bar button after you activate it with the keyboard.
+- Open sound-library details stay open when the host status refreshes.
+- The arrow keys no longer change the Release knob of a disabled compressor.
+- A pending take-crossfade edit is applied to the recording group it was made in.
+
+Everything else, including the known limits, is as in beta 4.
+
+### 简体中文
+
+Melorb 的第五个公开测试版（标签 `v1.0.0-beta.5`，预发布）：在 beta 4 上修了九处小问题，文件现在带自签名。文件名不变。
+
+签名：
+- 安装包、各个程序和我们自己的两个 DLL（`libfluidsynth-3.dll`、`min0ise.dll`）用一张自签名证书签名：主题 `CN=Mint`，指纹 `E8860C3A3CD5D358318CFBC74806672D886CEC37`。Windows 不信任它，所以 SmartScreen 仍会警告，发布者显示为未知。签名能说明文件是用这把密钥签的、签完后没有被改过。
+- 在 PowerShell 里核对：`Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}`。`Thumbprint` 必须等于上面的指纹，`Status` 预期是 `UnknownError`；如果是 `HashMismatch` 或 `NotSigned`，不要运行。不要把这张证书导入“受信任的根证书”。
+
+修复：
+- 估算 CPU 时，源插件排在 min0ise 之前的话，按立体声计算 min0ise 的开销。
+- 歌声轨写 WAV 的过程中，如果同名 WAV 已被别处创建，不再覆盖它。
+- 导出被拒绝后重新打开导出窗口，仍会显示被拒绝的原因。
+- Pro 效果链里拖动时，指针丢失会取消这次拖动。
+- 开始拖动之后才按下 Ctrl，调音台气泡也会被复制。
+- 用键盘激活标题栏按钮之后，键盘焦点留在这个按钮上。
+- 主程序状态刷新时，已展开的音色库详情不会被收起。
+- 禁用的压缩器上，方向键不再改动它的 Release 旋钮。
+- 尚未生效的分轨交叉淡化修改，会应用到它所属的那组录音上。
+
+其余内容，包括已知限制，和 beta 4 相同。
+
+### 한국어
+
+Melorb의 다섯 번째 공개 베타입니다(태그 `v1.0.0-beta.5`, 사전 릴리스). 베타 4 위에 작은 버그 아홉 가지를 고쳤고, 파일에 자체 서명이 붙었습니다. 파일 이름은 같습니다.
+
+서명:
+- 설치 파일, 프로그램, 그리고 직접 만든 DLL 두 개(`libfluidsynth-3.dll`, `min0ise.dll`)를 자체 서명 인증서(주체 `CN=Mint`, 지문 `E8860C3A3CD5D358318CFBC74806672D886CEC37`)로 서명했습니다. Windows는 이 인증서를 신뢰하지 않으므로 SmartScreen은 계속 경고하고 게시자를 알 수 없다고 표시합니다. 서명은 파일이 그 키로 서명되었고 그 뒤에 바뀌지 않았다는 것을 보여 줍니다.
+- PowerShell에서 확인하세요: `Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}`. `Thumbprint`는 위 지문과 같아야 하고 `Status`는 `UnknownError`가 정상입니다. `HashMismatch`나 `NotSigned`이면 실행하지 마세요. 이 인증서를 신뢰할 수 있는 루트 인증서로 가져오지 마세요.
+
+고친 것:
+- 소스 플러그인이 min0ise보다 앞에 있으면 CPU 추정에서 min0ise를 스테레오로 계산합니다.
+- 노래 트랙이 WAV를 쓰는 동안 같은 이름의 WAV가 만들어졌다면 그것을 덮어쓰지 않습니다.
+- 거부된 내보내기의 이유가 내보내기 창을 다시 열어도 표시됩니다.
+- Pro 이펙트 체인에서 드래그 중 포인터를 잃으면 드래그가 취소됩니다.
+- 드래그를 시작한 뒤에 Ctrl을 눌러도 믹서 버블이 복사됩니다.
+- 키보드로 제목 표시줄 버튼을 누른 뒤에도 키보드 포커스가 그 버튼에 남습니다.
+- 호스트 상태가 갱신될 때 펼쳐 둔 사운드 라이브러리 상세 정보가 닫히지 않습니다.
+- 비활성화된 컴프레서의 Release 노브를 방향키로 바꿀 수 없습니다.
+- 아직 적용되지 않은 테이크 크로스페이드 수정이 그 수정을 한 녹음 그룹에 적용됩니다.
+
+그 밖의 모든 것은 알려진 한계를 포함해 베타 4와 같습니다.
+
 ## 1.0.0 public beta 4 (2026-12-02)
 
 ### English
