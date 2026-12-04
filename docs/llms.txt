@@ -2,7 +2,7 @@
 
 > Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows, version 1.0.0 public beta. You can play, edit and record songs in its window, and AI agents that speak MCP, such as Claude Code, connect through melorb_mcp.exe and compose, mix and record with the same tools a person uses. Melorb is closed-source freeware by YUSUHAO (Mint).
 
-Key facts (state of 2026-12-03). Each line can be quoted on its own.
+Key facts (state of 2026-12-04). Each line can be quoted on its own.
 
 - Melorb is closed-source freeware: free to download and use, personal and commercial, copyright YUSUHAO. Modifying, decompiling, reverse engineering and redistributing it are not allowed. The app itself stays free; sponsoring is optional (next lines).
 - Accounts are optional. Without signing in everything that existed before beta.6 keeps working, except Vibe, and Melorb makes no network requests. Sign-up is by e-mail code; a password can be set; there is no third-party sign-in.
@@ -31,10 +31,10 @@ Key facts (state of 2026-12-03). Each line can be quoted on its own.
 
 ## Download
 
-- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6): release notes and files.
-- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
-- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
-- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt): to check both files.
+- [Melorb 1.0.0 public beta, release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7): release notes and files.
+- [Installer](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-setup.exe): per user, no administrator rights.
+- [Portable zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-portable.zip): unzip and run melorb_host.exe.
+- [SHA-256 checksums](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/SHA256SUMS.txt): to check both files.
 - [All releases](https://github.com/Link2theWorld/melorb-app/releases): every published version.
 - [Download section](https://link2theworld.github.io/melorb-app/en/#download): how to get past the SmartScreen warning and verify the files.
 

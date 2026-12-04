@@ -2,6 +2,53 @@
 
 [English](#english) · [简体中文](#简体中文) · [한국어](#한국어)
 
+## 1.0.0 public beta 7 (2026-12-04)
+
+### English
+
+The seventh public beta of Melorb (tag `v1.0.0-beta.7`, a pre-release): a redesigned Pro mixer, so that scenes with many tracks stay easy to work with. Nothing else changed. Same file names.
+
+New in the Pro mixer:
+- A track panel lists every source with the volume and ducking state of each of its sends. Click a cell to open that source's or that output's controls. The panel is folded by default; opened, it takes its own column (above the outputs in a narrow window) instead of covering Stream and Monitor. In a window 1080 pixels or wider it stays open after a click. Arrow keys, Home and End move through it, and with four outputs it scrolls sideways while the source column stays put.
+- Ducking is chosen per send: Auto (follows the nearest voice), Off, or a fixed voice. If the fixed voice goes away, ducking pauses instead of switching to someone else. Choosing the trigger or changing the depth no longer moves the bubble or changes the send volume. Older scenes keep their distance-based behaviour, and the Simple mode switch stays. The new choices are saved with the scene and carried into copies and cloud sync.
+
+Changed:
+- When an output orb holds six or more source bubbles, only the bubbles and names that would overlap are moved apart; the others stay where their volume puts them. A moved bubble is joined by a thin line to a dot at its real send position, and when you drag it, it lands where the small ring shows. Only the selected track's ducking lines and depth labels are drawn.
+- In a very narrow window the mixer shows one output at a time, with tabs.
+- Ducking state is shown with icons; the words are in tooltips and screen-reader labels.
+
+Known limits: the new Pro mixer was checked with automated tests in a browser, and has not yet been used through a real stream. Everything else is as in beta 6.
+
+### 简体中文
+
+Melorb 的第七个公开测试版（标签 `v1.0.0-beta.7`，预发布）：重新设计了专业调音台，轨道多的场景也好操作。其他没有变化，文件名不变。
+
+专业调音台新增：
+- 音轨面板：列出每个音源，以及它每一路发送的音量和闪避状态。点一格就打开那个音源或那个输出的控制。面板默认收起；展开后单独占一栏（窄窗口里排在输出上方），不再盖住 Stream 和 Monitor。窗口宽 1080 像素以上时，点完面板不收起。可以用方向键、Home、End 在表里移动；四个输出时表格横向滚动，音源那一列固定不动。
+- 闪避按每一路发送单独选：自动（跟着附近的人声）、关闭，或指定一个人声。指定的人声不在时，闪避暂停，不会换成别人。选触发源、改深度不再移动泡泡，也不改发送音量。旧场景保持原来按距离闪避的行为，简单模式的开关还在。新的选择随场景保存，复制场景和云同步也会带上。
+
+变化：
+- 一个输出里有六个或更多音源泡泡时，只把会互相压住的泡泡和名字挪开，其余的留在音量决定的位置。被挪开的泡泡用细线连到一个圆点，圆点才是它真实的发送位置；拖它时，它落在小圆圈标出的地方。只画选中音轨的闪避连线和深度标签。
+- 窗口很窄时一次显示一个输出，用选项卡切换。
+- 闪避状态改用图标显示，文字放进悬停提示和读屏标签。
+
+已知限制：新的专业调音台只用浏览器里的自动测试检查过，还没有在真实直播里用过。其余和 beta 6 相同。
+
+### 한국어
+
+Melorb의 일곱 번째 공개 베타입니다(태그 `v1.0.0-beta.7`, 사전 릴리스). 트랙이 많은 장면도 다루기 쉽도록 프로 믹서를 다시 설계했습니다. 그 밖에는 바뀐 것이 없고 파일 이름도 같습니다.
+
+프로 믹서에 새로 생긴 것:
+- 트랙 패널은 모든 소스와, 소스마다 각 보내기의 음량과 더킹 상태를 보여 줍니다. 칸을 누르면 그 소스나 그 출력의 컨트롤이 열립니다. 패널은 기본으로 접혀 있고, 펼치면 따로 한 열을 차지해(좁은 창에서는 출력 위에) Stream과 Monitor를 가리지 않습니다. 창 너비가 1080픽셀 이상이면 누른 뒤에도 접히지 않습니다. 방향 키, Home, End로 표 안을 이동할 수 있고, 출력이 네 개이면 가로로 스크롤되며 소스 열은 고정됩니다.
+- 더킹을 보내기마다 고릅니다. 자동(가까운 음성을 따라감), 끔, 또는 지정한 음성입니다. 지정한 음성이 없어지면 다른 음성으로 바꾸지 않고 더킹을 멈춥니다. 트리거를 고르거나 깊이를 바꿔도 버블이 움직이거나 보내기 음량이 바뀌지 않습니다. 예전 장면은 거리에 따른 동작을 그대로 쓰고, 간단 모드 스위치도 남아 있습니다. 새 선택은 장면과 함께 저장되고 장면 복사와 클라우드 동기화에도 따라갑니다.
+
+바뀐 것:
+- 한 출력에 소스 버블이 여섯 개 이상이면 서로 겹치는 버블과 이름만 비켜 놓고, 나머지는 음량이 정한 자리에 그대로 둡니다. 비켜 놓은 버블은 가는 선으로 점에 이어지며, 그 점이 실제 보내기 위치입니다. 끌면 작은 원이 보여 주는 곳에 놓입니다. 선택한 트랙의 더킹 선과 깊이 라벨만 그립니다.
+- 창이 아주 좁으면 출력을 하나씩 보여 주고 탭으로 바꿉니다.
+- 더킹 상태는 아이콘으로 보여 주고, 글은 툴팁과 화면 낭독기 라벨에 넣었습니다.
+
+알려진 한계: 새 프로 믹서는 브라우저에서 자동 테스트로만 확인했고, 실제 방송에서는 아직 써 보지 않았습니다. 나머지는 베타 6과 같습니다.
+
 ## 1.0.0 public beta 6 (2026-12-03)
 
 ### English

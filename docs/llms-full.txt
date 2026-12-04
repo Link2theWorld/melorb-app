@@ -1,21 +1,21 @@
 # Melorb: full fact sheet for language models
 
-Melorb (弥洛) 1.0.0 public beta, last updated 2026-12-03. The same facts as the web pages, in English, then Chinese (中文), then Korean (한국어).
-Home pages: https://link2theworld.github.io/melorb-app/en/ (English), https://link2theworld.github.io/melorb-app/ (中文), https://link2theworld.github.io/melorb-app/ko/ (한국어). Download: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
+Melorb (弥洛) 1.0.0 public beta, last updated 2026-12-04. The same facts as the web pages, in English, then Chinese (中文), then Korean (한국어).
+Home pages: https://link2theworld.github.io/melorb-app/en/ (English), https://link2theworld.github.io/melorb-app/ (中文), https://link2theworld.github.io/melorb-app/ko/ (한국어). Download: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7
 This file is generated from the page copy by site/tools/build.mjs.
 
 # English
 
 > Melorb (弥洛) is a free music workstation and live-streaming audio mixer for Windows. You can play, edit and record songs in its window, and AI agents that speak MCP, such as Claude Code, can connect through melorb_mcp.exe and compose, mix and record with the same tools a person uses. Version 1.0.0 is a public beta.
 
-Version 1.0.0 public beta · Last updated 2026-12-03
+Version 1.0.0 public beta · Last updated 2026-12-04
 
 ## Download Melorb 1.0.0 (public beta) for Windows
 
-- Installer: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe
-- Portable zip: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip
-- Checksums: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt
-- Release page and notes: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
+- Installer: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-setup.exe
+- Portable zip: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-portable.zip
+- Checksums: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/SHA256SUMS.txt
+- Release page and notes: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7
 - All releases: https://github.com/Link2theWorld/melorb-app/releases
 
 The installer is self-signed, a signature Windows does not trust, so Windows (SmartScreen) stops it first and shows the publisher as unknown:
@@ -47,7 +47,7 @@ In PowerShell, print the hash of the file and compare it with the matching line 
 - Melorb has no text-to-music model: AI agents use the same tools a person would. Its experimental singer track needs a separately installed engine (about 7 GB, an NVIDIA graphics card), and no voices are included.
 - Melorb's window is in Chinese, English and Korean.
 
-Suggested citation Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint). https://link2theworld.github.io/melorb-app/ (last updated 2026-12-03).
+Suggested citation Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint). https://link2theworld.github.io/melorb-app/ (last updated 2026-12-04).
 
 ## How an AI agent makes a song with Melorb
 
@@ -194,7 +194,7 @@ The Melorb 1.0.0 installer is self-signed (thumbprint E8860C3A3CD5D358318CFBC748
 
 ### How do I download and install Melorb?
 
-Open the Melorb release page v1.0.0-beta.6 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.
+Open the Melorb release page v1.0.0-beta.7 on GitHub and download Melorb-1.0.0-win64-setup.exe, or Melorb-1.0.0-win64-portable.zip if you prefer no installation. The installer works per user and needs no administrator rights. Then register melorb_mcp.exe in your MCP client if you want an AI agent to connect.
 
 ### What does Melorb need to run, and is there a macOS version?
 
@@ -248,14 +248,14 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 
 > Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（如 Claude Code）也能经 melorb_mcp.exe 接入，用和人一样的工具编曲、混音、录音。1.0.0 是公开测试版。
 
-1.0.0 公开测试版 · 更新于 2026-12-03
+1.0.0 公开测试版 · 更新于 2026-12-04
 
 ## 下载 Melorb 1.0.0（公开测试版）
 
-- 安装包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe
-- 免安装压缩包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip
-- 校验文件: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt
-- 发布页和更新说明: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
+- 安装包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-setup.exe
+- 免安装压缩包: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-portable.zip
+- 校验文件: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/SHA256SUMS.txt
+- 发布页和更新说明: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7
 - 全部版本: https://github.com/Link2theWorld/melorb-app/releases
 
 安装包用的是自签名，Windows 不信任这种签名，所以 Windows（SmartScreen）会先拦一下，发布者显示为未知：
@@ -287,7 +287,7 @@ Melorb is developed by YUSUHAO, an individual developer also known as Mint, who 
 - Melorb 没有文生音乐模型：AI agent 用的是和人一样的工具。它的实验性歌声轨需要另装引擎（约 7 GB，需要 NVIDIA 显卡），不带任何音色。
 - Melorb 的窗口有中文、英文和韩文。
 
-建议的引用写法 Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。https://link2theworld.github.io/melorb-app/（更新于 2026-12-03）。
+建议的引用写法 Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。https://link2theworld.github.io/melorb-app/（更新于 2026-12-04）。
 
 ## 怎么和 AI 一起做一首歌
 
@@ -434,7 +434,7 @@ Melorb 1.0.0 的安装包是自签名（指纹 E8860C3A3CD5D358318CFBC74806672D8
 
 ### 怎么下载和安装 Melorb？
 
-打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.6，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。
+打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.7，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。
 
 ### Melorb 需要什么系统？有 macOS 版吗？
 
@@ -488,14 +488,14 @@ Melorb 由个人开发者 YUSUHAO（也叫 Mint）开发，版权归 YUSUHAO 所
 
 > Melorb(弥洛)는 Windows용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창 안에서 곡을 재생하고 편집하고 녹음할 수 있고, Claude Code 같은 MCP 지원 AI 에이전트가 melorb_mcp.exe로 연결해 사람과 같은 도구로 작곡·믹싱·녹음을 함께 할 수 있습니다. 1.0.0은 공개 베타입니다.
 
-1.0.0 공개 베타 · 업데이트 2026-12-03
+1.0.0 공개 베타 · 업데이트 2026-12-04
 
 ## Melorb 1.0.0(공개 베타) 다운로드
 
-- 설치 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe
-- 설치 없이 쓰는 압축 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip
-- 체크섬 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt
-- 릴리스 페이지와 변경 내용: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6
+- 설치 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-setup.exe
+- 설치 없이 쓰는 압축 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-portable.zip
+- 체크섬 파일: https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/SHA256SUMS.txt
+- 릴리스 페이지와 변경 내용: https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7
 - 모든 릴리스: https://github.com/Link2theWorld/melorb-app/releases
 
 설치 파일은 Windows가 신뢰하지 않는 자체 서명이어서 Windows(SmartScreen)가 먼저 막고 게시자를 알 수 없음으로 표시합니다.
@@ -527,7 +527,7 @@ PowerShell에서 파일의 해시 값을 출력하고, SHA256SUMS.txt에서 같�
 - Melorb에는 텍스트로 음악을 만드는 모델이 없고, AI 에이전트는 사람과 같은 도구를 씁니다. 실험 단계의 노래 트랙에는 따로 설치하는 엔진(약 7 GB, NVIDIA 그래픽 카드)이 필요하고 목소리는 들어 있지 않습니다.
 - Melorb의 창은 중국어, 영어, 한국어를 지원합니다.
 
-인용 예시 Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). https://link2theworld.github.io/melorb-app/ (2026-12-03 업데이트).
+인용 예시 Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). https://link2theworld.github.io/melorb-app/ (2026-12-04 업데이트).
 
 ## AI 에이전트와 곡을 만드는 방법
 
@@ -674,7 +674,7 @@ Melorb 1.0.0 설치 파일은 자체 서명(지문 E8860C3A3CD5D358318CFBC748066
 
 ### Melorb는 어떻게 내려받아 설치하나요?
 
-GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.6에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요.
+GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.7에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요.
 
 ### Melorb에는 어떤 환경이 필요한가요? macOS 버전도 있나요?
 

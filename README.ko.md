@@ -4,7 +4,7 @@
 
 Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서입니다. VST3 플러그인을 불러 쓸 수 있고, 노이즈 제거가 내장되어 있으며, MCP 서버가 들어 있어서 Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡하고 믹싱할 수 있습니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, 방송 믹싱도 됩니다. 게임·음악·음성 채팅을 받아 OBS로 보낼 믹스와 내 헤드폰용 믹스를 따로 만듭니다. 1.0.0은 공개 베타이며, Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다.
 
-웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.6)
+웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7)
 
 ## 핵심 정보
 
@@ -24,9 +24,9 @@ Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방�
 
 ## Melorb 다운로드 (Windows)
 
-- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
-- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
-- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.6/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
+- [Melorb-1.0.0-win64-setup.exe](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-setup.exe): 설치 파일. 사용자 단위로 설치되며 관리자 권한이 필요 없고, 설치 창은 중국어·영어·한국어로 볼 수 있습니다.
+- [Melorb-1.0.0-win64-portable.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/Melorb-1.0.0-win64-portable.zip): 설치 없이 쓰는 압축 파일. 풀고 `melorb_host.exe`를 실행하세요.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.7/SHA256SUMS.txt): 릴리스 파일의 SHA-256 값.
 - [모든 릴리스](https://github.com/Link2theWorld/melorb-app/releases)
 
 **공개 베타이며 자체 서명입니다.** 파일은 자체 서명 인증서(주체 `CN=Mint`, 지문 `E8860C3A3CD5D358318CFBC74806672D886CEC37`)로 서명했습니다. Windows는 이 인증서를 신뢰하지 않으므로 SmartScreen은 계속 경고하고 게시자를 알 수 없다고 표시합니다. 설치 파일이나 `melorb_host.exe`를 실행하면 Windows SmartScreen이 "Windows에서 PC를 보호했습니다" 같은 화면을 띄울 가능성이 높습니다. 릴리스 페이지에서 받은 파일이고 SHA-256 값이 일치한다면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 체크섬은 파일이 온전하고 릴리스 페이지의 파일과 같다는 것만 보여 줍니다. 누가 빌드했는지는 보여 주지 못합니다. 서명은 위 지문의 키로 서명했고 그 뒤에 바뀌지 않았다는 것을 보여 줄 뿐, 그 키를 신뢰할 수 있게 만들지는 않습니다.

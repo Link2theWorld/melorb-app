@@ -5,7 +5,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://link2theworld.github.io/melorb-app/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://link2theworld.github.io/melorb-app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://link2theworld.github.io/melorb-app/en/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://link2theworld.github.io/melorb-app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
@@ -99,7 +99,7 @@
   </url>
   <url>
     <loc>https://link2theworld.github.io/melorb-app/ko/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://link2theworld.github.io/melorb-app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://link2theworld.github.io/melorb-app/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://link2theworld.github.io/melorb-app/ko/"/>
