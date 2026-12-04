@@ -157,3 +157,9 @@ Suggested citation: Melorb (弥洛), version 1.0.0 public beta, by YUSUHAO (Mint
 ## Licence
 
 Melorb is closed-source freeware, copyright YUSUHAO (Mint). It is free to use for personal and commercial work under its end-user licence (the `LICENSE` file in the release files and in this repository), which does not allow modifying, decompiling, reverse engineering or redistributing it. Third-party components keep their own licences, listed in `THIRD-PARTY-NOTICES.md`. FluidSynth ships as a replaceable `libfluidsynth-3.dll` under the LGPL-2.1-or-later; its source as used in Melorb is attached to the release as `fluidsynth-source-melorb-1.0.0.zip`, and can also be requested from the author as `LICENSE` section 4 describes.
+
+## 联系 · Contact
+
+问题和建议请提 [Issue](https://github.com/Link2theWorld/melorb-app/issues)，也欢迎 Pull Request；其他事情请发邮件到 [i@fand.dev](mailto:i@fand.dev)。
+
+Questions and suggestions: open an [issue](https://github.com/Link2theWorld/melorb-app/issues); pull requests are welcome. Anything else: [i@fand.dev](mailto:i@fand.dev).
