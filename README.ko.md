@@ -1,8 +1,8 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
 
-# Melorb: 무료 DAW, AI 작곡, 방송용 오디오 믹서 (Windows)
+# Melorb: 무료 DAW, AI 작곡, 방송용 오디오 믹서 (Windows·macOS)
 
-Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서입니다. VST3 플러그인을 불러 쓸 수 있고, 노이즈 제거가 내장되어 있으며, MCP 서버가 들어 있어서 Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡하고 믹싱할 수 있습니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, 방송 믹싱도 됩니다. 게임·음악·음성 채팅을 받아 OBS로 보낼 믹스와 내 헤드폰용 믹스를 따로 만듭니다. 1.0.0은 공개 베타이며, Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다.
+Melorb(弥洛)는 Windows 10·11용(공개 베타 8부터는 Apple 실리콘 Mac용도 있음) 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서입니다. VST3 플러그인을 불러 쓸 수 있고, 노이즈 제거가 내장되어 있으며, MCP 서버가 들어 있어서 Claude Code 같은 MCP 지원 AI 에이전트와 함께 작곡하고 믹싱할 수 있습니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, 방송 믹싱도 됩니다. 게임·음악·음성 채팅을 받아 OBS로 보낼 믹스와 내 헤드폰용 믹스를 따로 만듭니다. 1.0.0은 공개 베타이며, Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다.
 
 웹사이트: <https://link2theworld.github.io/melorb-app/ko/> · [릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7)
 
@@ -12,7 +12,7 @@ Melorb(弥洛)는 Windows 10·11용 무료 DAW(음악 작업 도구)이자 방�
 |---|---|
 | 무엇인가 | 무료 DAW(음악 작업 도구)이자 방송용 오디오 믹서 |
 | 버전 | 1.0.0, 공개 베타 |
-| 플랫폼 | Windows 10·11, 64비트(x64). macOS 버전은 없음 |
+| 플랫폼 | Windows 10·11, 64비트(x64). macOS 26 이상, Apple 실리콘(공개 베타 8부터) |
 | 가격과 라이선스 | 개인·상업 용도 모두 무료. 소스를 공개하지 않는 무료 소프트웨어, 저작권 YUSUHAO(Mint) |
 | 계정 | 선택 사항. 후원도 선택입니다. 1년에 ¥99, 한 번 결제, 자동 갱신 없음. 클라우드 동기화, 공유, Vibe를 쓸 수 있습니다 |
 | 오디오 드라이버 | ASIO®, WASAPI |
@@ -45,12 +45,32 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
 
 `Thumbprint`는 `E8860C3A3CD5D358318CFBC74806672D886CEC37`이어야 하고 `Status`는 `UnknownError`가 정상입니다(Windows가 루트 인증서를 신뢰하지 않음). `HashMismatch`(파일이 바뀜)나 `NotSigned`(서명 없음)이면 실행하지 마세요. 이 인증서를 신뢰할 수 있는 루트 인증서로 가져오지 마세요.
 
+## Melorb 다운로드 (macOS)
+
+공개 베타 8부터 Apple 실리콘 Mac용 macOS 버전이 있으며, macOS 26 이상이 필요합니다. macOS 파일만 담은 별도 릴리스이고, Windows 베타 7보다 새 코드로 빌드했습니다(창 화면의 작은 수정 20개 포함). Windows는 베타 7 그대로입니다.
+
+- [Melorb-1.0.0-macos-arm64.dmg](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.dmg): 디스크 이미지. 열어서 Melorb를 "응용 프로그램"으로 끌어 놓으세요.
+- [Melorb-1.0.0-macos-arm64.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.zip): 같은 앱의 압축 파일.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/SHA256SUMS.txt): macOS 릴리스 파일의 SHA-256 값.
+- [macOS 릴리스 페이지](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.8)
+
+**서명과 공증.** Melorb.app과 그 안의 모든 프로그램은 Apple Developer ID(`Developer ID Application: YU SUHAO (H24RQWGPPP)`)로 서명했고 Apple의 공증을 받았으므로 macOS가 경고 없이 엽니다. 터미널에서 해시를 macOS 릴리스의 `SHA256SUMS.txt`에서 해당 줄과 비교하고, 설치한 뒤 앱을 확인하세요.
+
+```sh
+shasum -a 256 Melorb-1.0.0-macos-arm64.dmg
+spctl --assess --verbose=2 /Applications/Melorb.app
+```
+
+`spctl`은 `accepted`와 `source=Notarized Developer ID`를 보여야 합니다.
+
 ## 시스템 요구 사항
 
-- Windows 10 또는 11, 64비트(x64). macOS 버전은 없습니다.
+- Windows 10 또는 11, 64비트(x64).
 - 창을 띄우려면 Microsoft Edge WebView2 런타임이 필요합니다. Windows 11에는 들어 있고, Windows 10에서 없으면 설치 프로그램이 알려 주지만 내려받지는 않습니다.
 - Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다.
 - 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다.
+
+- macOS: macOS 26 이상, Apple 실리콘(M1 이후) Mac. Intel Mac용 버전은 없습니다. 오디오 인터페이스 입력을 처음 열 때 macOS가 마이크 권한을 묻습니다. 앱별 캡처에는 "시스템 설정 > 개인정보 보호 및 보안 > 화면 및 시스템 오디오 녹음"에서 "시스템 오디오 녹음만" 허용이 필요합니다.
 
 ## 화면
 
@@ -99,10 +119,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 
 ## 빠른 시작
 
-1. Melorb를 설치하거나 압축 파일을 풀고, 시작 메뉴(또는 `melorb_host.exe`)에서 실행합니다. 처음 실행하면 언어를 묻습니다: 中文, English, 한국어.
+1. Melorb를 설치하거나 압축 파일을 풀고, 시작 메뉴(또는 `melorb_host.exe`)에서 실행합니다. 처음 실행하면 언어를 묻습니다: 中文, English, 한국어. Mac에서는 Melorb.app을 "응용 프로그램"으로 끌어 놓고 엽니다.
 2. **설정**의 **소리 장치**에서 오디오 인터페이스를 고릅니다. 내 목소리를 듣는 지연이 짧은지 창이 신호등 색으로 알려 줍니다.
 3. AI 에이전트를 연결하려면 다음 절을 보세요.
-4. 선택: SFZ·SoundFont 악기용 음색 라이브러리는 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`을 직접 실행해 설치합니다(라이브러리 15개, 약 336.5 MiB, CC0·CC BY·MIT). Melorb 자체는 아무것도 내려받지 않습니다.
+4. 선택: SFZ·SoundFont 악기용 음색 라이브러리는 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`을 직접 실행해 설치합니다(라이브러리 15개, 약 336.5 MiB, CC0·CC BY·MIT). Melorb 자체는 아무것도 내려받지 않습니다. 이 스크립트는 Windows용이므로, Mac에서는 음색 라이브러리를 `~/Library/Application Support/Melorb/sounds`에 직접 넣으세요.
 
 ## AI 에이전트를 Melorb에 연결하기 (MCP 서버)
 
@@ -113,6 +133,8 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 ```
 
 `--work`는 에이전트가 쓸 수 있는 폴더이며 여러 번 쓸 수 있습니다. 에이전트가 라이브 랙을 조정하거나 녹음하게 하려면 `melorb_host.exe --agent`로 창을 시작합니다. 연결하면 에이전트는 도구 57개로 곡을 만들고, 음표를 텍스트로 쓰고, 이펙트를 걸고, 렌더링·분석·녹음을 합니다. 하는 일은 모두 창에 보이고 되돌릴 수 있습니다.
+
+Mac에서 서버는 `/Applications/Melorb.app/Contents/MacOS/melorb_mcp`이고(`command`에 넣으세요), 에이전트 연결이 있는 창은 `/Applications/Melorb.app/Contents/MacOS/Melorb --agent`로 시작합니다.
 
 ## 현재 상태와 알려진 한계
 
@@ -128,7 +150,8 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 - min0ise는 테스트 세트와 인터페이스 한 장에서 재 봤을 뿐 들어 보지는 못했습니다. 소스 여러 개, 64프레임 버퍼, 96 kHz는 테스트하지 못했습니다.
 - 노래 트랙은 실험 단계입니다. 따로 설치하는 선택 엔진과, 사용할 권리가 있는 목소리를 직접 녹음한 파일이 필요하며 목소리는 들어 있지 않습니다. 소리가 좋다고 평가된 적은 없고, 지금까지 나온 유일한 평가는 좋지 않다는 것이었습니다. 지금까지 실제 목소리로 불러 본 것은 중국어(표준어)뿐이고, 영어는 잠깐만 해 보았으며 광둥어는 한 번도 해 보지 않았습니다. `melorb_mcp.exe`로 시작한 렌더링이나 노래 작업은 그 프로세스에 속하므로, 호출마다 새 프로세스를 띄우는 클라이언트는 진행 상황을 조회할 수 없습니다.
 - 알려진 한계: 곡에 플러그인이 있으면 재생 중 편집할 때 울리는 음과 리버브 꼬리가 끊깁니다. 재생은 약 0.1초 늦게 시작하고, 메트로놈에는 볼륨 조절이 없습니다.
-- 이번 버전에 없는 것: 텍스트로 곡 만들기(의도적), 피치 보정, 멀티트랙 정렬, 컨볼루션 리버브, MP3·Opus 내보내기, macOS. 기본 음색 팩에는 콘서트 그랜드 피아노, 로즈, 합창, 어쿠스틱 베이스, 스틸 기타가 없습니다.
+- macOS 버전(공개 베타 8)은 자동 테스트로만 확인했습니다. 실제 오디오 인터페이스로는 아직 써 보지 않았고, 앱별 캡처는 실제 소리로 시험하지 않았으며, 플러그인 편집기는 화면 밖에서만 열어 봤습니다. min0ise 노이즈 제거와 ASIO는 없고, 음색과 노래 엔진 설치 스크립트는 Windows용뿐입니다.
+- 이번 버전에 없는 것: 텍스트로 곡 만들기(의도적), 피치 보정, 멀티트랙 정렬, 컨볼루션 리버브, MP3·Opus 내보내기. 기본 음색 팩에는 콘서트 그랜드 피아노, 로즈, 합창, 어쿠스틱 베이스, 스틸 기타가 없습니다.
 
 ## 자주 묻는 질문
 
@@ -142,13 +165,13 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. (ASIO는 St
 - **OBS 방송용 믹서로 쓸 수 있나요?** Melorb는 방송용 믹서로 시작했습니다. 게임·음악·음성 채팅을 앱별로 받아 믹스해서 OBS로 보내고, 헤드폰으로는 내 목소리를 들을 수 있습니다.
 - **배경 노이즈를 없애 주나요?** 내장 min0ise 음성 노이즈 제거가 있고 44.1·48 kHz에서 동작합니다. 아직 아무도 제대로 들어 보지 못했습니다(위의 한계 참고).
 - **한 문장으로 곡 전체를 만들어 주나요?** 아니요, 의도적으로 뺐습니다. 에이전트는 보고 되돌릴 수 있는 도구로 한 단계씩 작업합니다.
-- **macOS 버전이 있나요?** 없습니다.
+- **macOS 버전이 있나요?** 공개 베타 8부터 Apple 실리콘, macOS 26 이상용이 있습니다("Melorb 다운로드 (macOS)" 참고). Core Audio를 쓰며 min0ise 노이즈 제거와 ASIO는 없습니다.
 
 더 많은 질문은 웹사이트에 있습니다: <https://link2theworld.github.io/melorb-app/ko/#faq>.
 
 ## 피드백
 
-이 저장소에 이슈를 남겨 주세요: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Windows 버전, 오디오 인터페이스, WASAPI와 ASIO 중 무엇을 쓰는지, Melorb 폴더의 `VERSION.txt` 내용을 함께 적어 주세요.
+이 저장소에 이슈를 남겨 주세요: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Windows 또는 macOS 버전, 오디오 인터페이스, WASAPI와 ASIO 중 무엇을 쓰는지, Melorb 폴더의 `VERSION.txt` 내용(Mac에서는 공개 베타 8이라는 것)을 함께 적어 주세요.
 
 ## Melorb 인용하기
 

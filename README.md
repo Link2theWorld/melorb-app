@@ -1,8 +1,8 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
 
-# Melorb: free DAW, AI music workstation and live-streaming audio mixer for Windows
+# Melorb: free DAW, AI music workstation and live-streaming audio mixer for Windows and macOS
 
-Melorb (弥洛) is a free DAW and live-streaming audio mixer for Windows 10 and 11. It hosts VST3 plugins, has built-in noise suppression, and comes with an MCP server, so an AI agent such as Claude Code can compose and mix with you. Play, edit and record songs in its window, or mix a stream: games, music and voice chat in, one mix for OBS and one for your headphones out. Version 1.0.0 is a public beta, and Melorb is closed-source freeware.
+Melorb (弥洛) is a free DAW and live-streaming audio mixer for Windows 10 and 11, and from public beta 8 for macOS on Apple silicon. It hosts VST3 plugins, has built-in noise suppression, and comes with an MCP server, so an AI agent such as Claude Code can compose and mix with you. Play, edit and record songs in its window, or mix a stream: games, music and voice chat in, one mix for OBS and one for your headphones out. Version 1.0.0 is a public beta, and Melorb is closed-source freeware.
 
 Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7)
 
@@ -12,15 +12,16 @@ Website: <https://link2theworld.github.io/melorb-app/en/> · [Release page](http
 |---|---|
 | What it is | A free DAW (music workstation) and live-streaming audio mixer |
 | Version | 1.0.0, public beta |
-| Platform | Windows 10 and 11, 64-bit (x64); no macOS version |
+| Platform | Windows 10 and 11, 64-bit (x64); macOS 26 or later on Apple silicon (from public beta 8) |
 | Price and licence | Free for personal and commercial use; closed-source freeware, copyright YUSUHAO (Mint) |
 | Accounts | Optional. Sponsoring is optional too: ¥99 for one year, paid once, no automatic renewal; it adds cloud sync, sharing and Vibe |
-| Audio drivers | ASIO® and WASAPI |
+| Audio drivers | ASIO® and WASAPI on Windows; Core Audio on macOS |
 | Plugins and instruments | VST3 effects and instruments, SFZ and SoundFont instruments, 16 built-in effect types |
-| Noise suppression | Built-in min0ise voice denoiser |
+| Noise suppression | Built-in min0ise voice denoiser (Windows only) |
 | AI agents | MCP server `melorb_mcp.exe` with 57 tools, for any MCP client |
 | Interface languages | Chinese, English, Korean |
 | Self-signed | Windows does not trust the certificate, so SmartScreen warns; check the SHA-256 and the signer thumbprint (see below) |
+| Signed on macOS | Apple Developer ID, notarized by Apple: macOS opens it without a warning |
 
 ## Download Melorb for Windows
 
@@ -45,12 +46,31 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
 
 `Thumbprint` must be `E8860C3A3CD5D358318CFBC74806672D886CEC37`, and `Status` is expected to be `UnknownError` (Windows does not trust the root). `HashMismatch` (the file was changed) or `NotSigned`: do not run it. Do not import the certificate as a trusted root.
 
+## Download Melorb for macOS
+
+From public beta 8 there is a macOS version for Macs with Apple silicon, macOS 26 or later. It has its own release with only macOS files, built from newer code than Windows beta 7 (with 20 small fixes to the window pages); Windows stays at beta 7.
+
+- [Melorb-1.0.0-macos-arm64.dmg](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.dmg): disk image; open it and drag Melorb into Applications.
+- [Melorb-1.0.0-macos-arm64.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.zip): the same app as a zip.
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/SHA256SUMS.txt): the SHA-256 of the macOS release files.
+- [macOS release page](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.8)
+
+**Signed and notarized.** Melorb.app and every program in it are signed with an Apple Developer ID (`Developer ID Application: YU SUHAO (H24RQWGPPP)`) and notarized by Apple, so macOS opens it without a warning. In Terminal, compare the hash with the matching line in the `SHA256SUMS.txt` of the macOS release, and after installing check the app:
+
+```sh
+shasum -a 256 Melorb-1.0.0-macos-arm64.dmg
+spctl --assess --verbose=2 /Applications/Melorb.app
+```
+
+`spctl` should print `accepted` and `source=Notarized Developer ID`.
+
 ## System requirements
 
-- Windows 10 or 11, 64-bit (x64). There is no macOS version.
+- Windows 10 or 11, 64-bit (x64).
 - The Microsoft Edge WebView2 Runtime for the window: included in Windows 11; on Windows 10 the installer tells you if it is missing but does not download it.
 - Windows N and KN editions need the Media Feature Pack first.
 - Per-app audio capture needs Windows 11, or Windows 10 build 20348 or later.
+- macOS: macOS 26 or later on Apple silicon (M1 or newer); there is no version for Intel Macs. macOS asks for the microphone the first time a sound card input is opened. Per-app capture needs "System Audio Recording Only" in System Settings, Privacy & Security, Screen & System Audio Recording.
 
 ## Screenshots
 
@@ -99,10 +119,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a tr
 
 ## Quick start
 
-1. Install Melorb (or unzip the portable zip) and start it from the Start menu (or `melorb_host.exe`). The first run asks for the language: Chinese, English or Korean.
+1. Install Melorb (or unzip the portable zip) and start it from the Start menu (or `melorb_host.exe`). The first run asks for the language: Chinese, English or Korean. On a Mac, drag Melorb.app into Applications and open it.
 2. Open **Settings**, then **Sound devices**, and choose your audio interface. The window says in colour whether hearing yourself is fast.
 3. To let an AI agent in, follow the next section.
-4. Optional sounds for the SFZ and SoundFont instruments: run `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1` yourself (15 libraries, about 336.5 MiB, CC0, CC BY and MIT). Melorb itself downloads nothing.
+4. Optional sounds for the SFZ and SoundFont instruments: run `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1` yourself (15 libraries, about 336.5 MiB, CC0, CC BY and MIT). Melorb itself downloads nothing. The script is for Windows; on a Mac, put sound libraries into `~/Library/Application Support/Melorb/sounds` yourself.
 
 ## Connect an AI agent to Melorb (MCP server)
 
@@ -113,6 +133,8 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH. VST is a tr
 ```
 
 `--work` is a folder the agent may use and can be repeated. To let the agent adjust the live rack or record, start the window with `melorb_host.exe --agent`. The agent then creates songs, writes notes as text, adds effects, renders, analyses and records through the 57 tools, and you see every change in the window and can undo it.
+
+On a Mac the server is `/Applications/Melorb.app/Contents/MacOS/melorb_mcp` (use it as the `command`), and the window with the agent link is `/Applications/Melorb.app/Contents/MacOS/Melorb --agent`.
 
 ## Current status and known limits
 
@@ -128,27 +150,28 @@ This is a public beta. The state on 2026-12-03:
 - min0ise was measured on a test set and on one sound card, not listened to; many sources, 64-frame buffers and 96 kHz were not tested.
 - The singer track is experimental. It needs the optional engine and your own recording of a voice you may use, and no voices are included. Nobody has judged its sound good; the only verdict so far was unfavourable. So far only Mandarin has been sung with a real voice, English only briefly, and Cantonese never. A render or sing job started through `melorb_mcp.exe` belongs to that process, so a client that starts a new process for every call cannot poll it.
 - Known limits: with plugins in a song, editing while playing cuts sounding notes and reverb tails; playback starts about 0.1 s late; the metronome has no volume control.
-- Not in this release: text-to-music (by design), pitch correction, multitrack alignment, convolution reverb, MP3 and Opus export, macOS. The default sound pack has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar.
+- The macOS version (public beta 8) was checked with automated tests only: it has not been used with a real sound card, per-app capture has not been tried with real sound, and plugin editors have only been opened off screen. It has no min0ise denoiser and no ASIO, and the install scripts for sounds and the singer engine are Windows only.
+- Not in this release: text-to-music (by design), pitch correction, multitrack alignment, convolution reverb, MP3 and Opus export. The default sound pack has no concert grand, Rhodes, choir, acoustic bass or steel-string guitar.
 
 ## FAQ
 
 - **Is it free?** Yes, to download and use, for personal and commercial work. Sponsoring is optional: ¥99 for one year, paid once with no automatic renewal, buys cloud sync, sharing and Vibe tuning (see above).
 - **Do I need an account?** No. Without signing in everything that existed before beta 6 keeps working and Melorb itself makes no network requests, except Vibe. An account is made with an e-mail code, and you can set a password.
 - **Why does Vibe need me to sign in?** Up to beta 5 Vibe was free and worked offline. From beta 6 it needs a signed-in sponsor account and a network connection, because the sentence you say is matched on Melorb's server. The server does not store the sentence.
-- **Is it safe to run?** The files are self-signed (thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`), which Windows does not trust, so SmartScreen warns. Download only from this repository's release page and check the SHA-256 as above.
+- **Is it safe to run?** The files are self-signed (thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`), which Windows does not trust, so SmartScreen warns. Download only from this repository's release page and check the SHA-256 as above. The macOS version is signed with an Apple Developer ID and notarized by Apple.
 - **Which AI clients connect?** Any MCP client can register `melorb_mcp.exe`; Claude Code and Antigravity are named in the documentation. None has been run by hand yet.
 - **Can I use several outputs of one audio interface at once?** Yes, in WASAPI mode (see the multi-device card above). Use ASIO when you need low delay.
 - **Is Melorb a VST3 host?** Yes. It loads VST3 effects and instruments, and each plugin runs in its own process.
 - **Can I use it as a mixer for OBS?** Melorb started as a live-streaming mixer: it takes games, music and voice chat in per app, mixes them for OBS, and lets you hear yourself in your headphones.
 - **Does it remove background noise?** Yes: the built-in min0ise voice denoiser, which works at 44.1 and 48 kHz. Nobody has listened critically to it yet (see the limits above).
 - **Does it make a whole song from one sentence?** No, by design. The agent works step by step with tools you can see and undo.
-- **Is there a macOS version?** No.
+- **Is there a macOS version?** Yes, from public beta 8, for Apple silicon and macOS 26 or later (see "Download Melorb for macOS"). It uses Core Audio and has no min0ise denoiser and no ASIO.
 
 More questions are answered on the website: <https://link2theworld.github.io/melorb-app/en/#faq>.
 
 ## Feedback
 
-Please open an issue in this repository: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Include your Windows version, your audio interface, whether you use WASAPI or ASIO, and the content of `VERSION.txt` from the Melorb folder.
+Please open an issue in this repository: <https://github.com/Link2theWorld/melorb-app/issues/new/choose>. Include your Windows or macOS version, your audio interface, whether you use WASAPI or ASIO, and the content of `VERSION.txt` from the Melorb folder (on a Mac, say that it is public beta 8).
 
 ## Cite Melorb
 

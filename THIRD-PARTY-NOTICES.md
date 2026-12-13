@@ -5,7 +5,7 @@ Melorb itself is proprietary software (Copyright (c) 2026 YUSUHAO, all rights re
 This file is generated automatically by `tools/package/generate-notices.ps1` from `third_party/README.md` and the
 licence files under `third_party/`. Do not edit it by hand: regenerate it whenever a third-party dependency changes.
 
-**Package scope:** core Melorb components plus build-specific optional components: app-local Visual C++ Runtime, ASIO®.
+**Package scope:** core Melorb components plus build-specific optional components: app-local Visual C++ Runtime, ASIO®. The macOS build (from public beta 8) has no Visual C++ Runtime, ASIO® or min0ise, and also compiles two functions from Cephes (listed below).
 
 ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
@@ -48,6 +48,7 @@ No licence text was guessed or fabricated.
 | Kiss FFT (sfizz copy) | bundled in sfizz 1.2.3 (4e70dc0bef53b41f2853ed46e26f5911114c92d0) | BSD-3-Clause | `third_party/sfizz/src/external/kiss_fft/COPYING` | FFT library bundled in sfizz |
 | steinwurf/cpuid | bundled in sfizz 1.2.3 (4e70dc0bef53b41f2853ed46e26f5911114c92d0) | BSD-3-Clause | `third_party/sfizz/src/external/cpuid/LICENSE.rst`; `third_party/sfizz/src/external/cpuid/platform/LICENSE.rst` | CPU feature detection bundled in sfizz |
 | [ThreadPool (bundled in sfizz)](https://github.com/progschj/ThreadPool) | bundled in sfizz 1.2.3 (4e70dc0bef53b41f2853ed46e26f5911114c92d0) | Zlib | `third_party/sfizz/external/threadpool/COPYING` | Worker thread pool bundled in sfizz |
+| [Cephes (sfizz copy: i0, chbevl)](http://www.netlib.org/cephes/) | bundled in sfizz 1.2.3 (4e70dc0bef53b41f2853ed46e26f5911114c92d0) | BSD-style permission from the author, Stephen Moshier (no licence of its own; see the note in the licence file) | `third_party/sfizz/external/cephes/LICENSE.txt` | Modified Bessel function I0 for sfizz on macOS, where libc++ has no std::cyl_bessel_i (only `src/i0.c` and `src/chbevl.c` are compiled, and only in the macOS build) |
 | [FluidSynth](https://github.com/FluidSynth/fluidsynth) | v2.6.2 / c3b244ddfd094489a5490beee013c621a504adf2（2026-11-24 取自 https://codeload.github.com/FluidSynth/fluidsynth/tar.gz/refs/tags/v2.6.2；2.6.3 两天前才发，没有用） | LGPL-2.1-or-later | `third_party/fluidsynth/LICENSE` | SoundFont (SF2/SF3) synthesis engine shipped as dynamically linked libfluidsynth-3.dll (users may replace it with their own compatible build per LGPL-2.1; includes local SF3 stb_vorbis patch in third_party/fluidsynth/melorb) |
 | [GCEM](https://github.com/kthohr/gcem) | v1.18.0 / 012ae73c6d0a2cb09ffe86475f5c6fba3926e200（FluidSynth 的子模块固定值；https://codeload.github.com/kthohr/gcem/tar.gz/012ae73c6d0a2cb09ffe86475f5c6fba3926e200） | Apache-2.0 | `third_party/fluidsynth/gcem/LICENSE` | Compile-time math header library used to build libfluidsynth-3.dll |
 | [RtAudio](https://github.com/thestk/rtaudio) | 6.0.1 / b4f04903312e0e0efffbe77655172e0f060dc085 | MIT-style (RtAudio License) | `third_party/rtaudio/LICENSE` | Windows WASAPI (and optional ASIO) audio device backend (statically linked in melorb_rtaudio, with local Melorb patches noted in third_party/README.md) |
@@ -1127,6 +1128,132 @@ freely, subject to the following restrictions:
 
    3. This notice may not be removed or altered from any source
    distribution.
+```
+
+### Cephes (sfizz copy: i0, chbevl)
+
+Source: `third_party/sfizz/external/cephes/LICENSE.txt`
+
+```text
+==== NOTE ====
+The actual cephes library, shipped with and wrapped by this package, is available on The Netlib at http://www.netlib.org/cephes/ . It does not have any license specified. However, its original authors, Stephen Moshier, has kindly granted permission for inclusion in a BSD-licensed package. See email snippet below for reference.
+
+Return-Path: <steve@moshier.net>
+X-Original-To: julien@cornebise.com
+Delivered-To: julien@cornebise.com
+Received: from atl4mhob11.myregisteredsite.com (atl4mhob11.myregisteredsite.com [209.17.115.49])
+    by cornebise.com (Postfix) with ESMTP id D47B139FC0
+    for <julien@cornebise.com>; Fri, 25 Oct 2013 16:32:40 +0200 (CEST)
+Received: from mailpod1.hostingplatform.com ([10.30.71.116])
+    by atl4mhob11.myregisteredsite.com (8.14.4/8.14.4) with ESMTP id r9PEWcwQ003543
+    for <julien@cornebise.com>; Fri, 25 Oct 2013 10:32:38 -0400
+Received: (qmail 11948 invoked by uid 0); 25 Oct 2013 12:36:20 -0000
+X-TCPREMOTEIP: 76.24.25.74
+X-Authenticated-UID: steve@moshier.net
+Received: from unknown (HELO d510.local) (steve@moshier.net@76.24.25.74)
+  by 0 with ESMTPA; 25 Oct 2013 12:36:20 -0000
+Date: Fri, 25 Oct 2013 08:36:19 -0400 (EDT)
+From: Stephen Moshier <steve@moshier.net>
+X-X-Sender: steve@d510
+To: Julien Cornebise <julien@cornebise.com>
+Subject: Re: Cephes: permission to wrap+distribute for Lua
+In-Reply-To: <52653AD3.1010004@cornebise.com>
+Message-ID: <alpine.DEB.2.02.1310250827040.17646@d510>
+References: <52653AD3.1010004@cornebise.com>
+User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+
+
+Julien, thank you for writing.
+BSD license is fine, modification is OK.
+There are more build scripts available in the web site distributions than 
+there are on the Netlib.  I think there is an update to Planck's radiation
+function that I haven't sent to Netlib yet.  But Netlib is a more stable
+site, so it is better to cite that as a reference.
+
+
+On Mon, 21 Oct 2013, Julien Cornebise wrote:
+
+> -----BEGIN PGP SIGNED MESSAGE-----
+> Hash: SHA1
+>
+> Dear Mr Moshier
+>
+> I am a researcher in mathematics and machine learning in London, and
+> am writing about your awesome Cephes library, whom I found at the
+> heart of Scipy.
+>
+> It is so useful that, with your permission, I would like to wrap it
+> for Lua and Torch (a machine learning overlay to Lua, specialized in
+> neural nets, see http://www.torch.ch). I would like to distribute it
+> as a package for Torch, including your source code along the wrapping
+> code.
+> This wouldbe a public package, distributed under BSD License. I have
+> put a first draft on github:
+> https://github.com/jucor/torch-cephes
+>
+> Hence my three questions, please:
+>
+> 1/ How would you like to be acknowledged, beyond the comments that are
+> already in your code? Do you have any standard header/disclaimer that
+> I could add to the documentation?
+>
+> 2/ At the moment, your code is left untouched. However, if I ever need
+> to modify bits of the code, what are the conditions/restrictions?
+> Nothing huge -- I definitely do not want to mess with it: I was
+> planning to use the natural completion of some functions on the
+> completed real line (e.g. CDF returing 1 when called with "infinity",
+> or quantiles returning -Infinity when called with 0), either natively
+> if supported, or by setting a specific flag  via mtherr().
+>
+> 3/ I am currently using the source from Netlib. Do you recommend using
+> the source from your website instead ?
+>
+> Thank you very much for your attention,
+> and, more importantly, for the time and effort your poured into Cephes.
+>
+> Best regards,
+>
+> Julien Cornebise, Ph.D.
+> London, UK
+> http://www.cornebise.com/julien
+> -----BEGIN PGP SIGNATURE-----
+> Version: GnuPG v1.4.14 (Darwin)
+> Comment: GPGTools - http://gpgtools.org
+> Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
+>
+> iEYEARECAAYFAlJlOtEACgkQKYR3gC0rw/gIpQCfZKu6+iDh9ghhm6QfsLXnldKN
+> BuIAn2zZHu1c/IrRAevhjM7N7xGg0LHO
+> =WeP5
+> -----END PGP SIGNATURE-----
+
+
+==== LICENSE ====
+Copyright (c) 2013, Julien Cornebise
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of the organization nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 ### FluidSynth

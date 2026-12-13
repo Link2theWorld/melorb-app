@@ -1,8 +1,8 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
 
-# Melorb 弥洛：免费 DAW、AI 编曲和直播调音台软件（Windows）
+# Melorb 弥洛：免费 DAW、AI 编曲和直播调音台软件（Windows、macOS）
 
-Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和直播调音台软件：能加载 VST3 插件，内置降噪，还带 MCP 服务器，所以支持 MCP 的 AI agent（如 Claude Code）可以和你一起编曲、混音。可以在窗口里播放、编辑、录制歌曲，也可以做直播混音：游戏、音乐、语音聊天接进来，一路混给 OBS，一路混给你的耳机。1.0.0 是公开测试版，Melorb 是闭源的免费软件。
+Melorb（弥洛）是 Windows 10 和 11 上（从公开测试版 8 起也有 Apple 芯片 Mac 的版本）免费的 DAW（音乐工作站）和直播调音台软件：能加载 VST3 插件，内置降噪，还带 MCP 服务器，所以支持 MCP 的 AI agent（如 Claude Code）可以和你一起编曲、混音。可以在窗口里播放、编辑、录制歌曲，也可以做直播混音：游戏、音乐、语音聊天接进来，一路混给 OBS，一路混给你的耳机。1.0.0 是公开测试版，Melorb 是闭源的免费软件。
 
 官网：<https://link2theworld.github.io/melorb-app/> · [发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7)
 
@@ -12,7 +12,7 @@ Melorb（弥洛）是 Windows 10 和 11 上免费的 DAW（音乐工作站）和
 |---|---|
 | 是什么 | 免费的 DAW（音乐工作站）和直播调音台软件 |
 | 版本 | 1.0.0，公开测试版 |
-| 平台 | Windows 10 和 11，64 位（x64）；没有 macOS 版 |
+| 平台 | Windows 10 和 11，64 位（x64）；macOS 26 或更新，Apple 芯片（公开测试版 8 起） |
 | 价格和许可 | 个人和商业用途都免费；闭源免费软件，版权归 YUSUHAO（Mint） |
 | 账号 | 可选。赞助也是可选的：¥99 管一年，一次付清，不自动续费；换云同步、分享和 Vibe |
 | 声卡驱动 | ASIO® 和 WASAPI |
@@ -45,12 +45,32 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
 
 `Thumbprint` 必须是 `E8860C3A3CD5D358318CFBC74806672D886CEC37`，`Status` 预期是 `UnknownError`（Windows 不信任根证书）。如果是 `HashMismatch`（文件被改过）或 `NotSigned`（没有签名），不要运行。不要把这张证书导入“受信任的根证书”。
 
+## 下载 Melorb（macOS）
+
+从公开测试版 8 起有 macOS 版，给 Apple 芯片的 Mac，需要 macOS 26 或更新。它单独发布，只有 macOS 的文件，构建用的代码比 Windows 测试版 7 新（多了 20 个窗口页面的小修复）；Windows 仍是测试版 7。
+
+- [Melorb-1.0.0-macos-arm64.dmg](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.dmg)：磁盘映像，打开后把 Melorb 拖进“应用程序”。
+- [Melorb-1.0.0-macos-arm64.zip](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.zip)：同一个应用的压缩包。
+- [SHA256SUMS.txt](https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/SHA256SUMS.txt)：macOS 版发布文件的 SHA-256。
+- [macOS 版发布页](https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.8)
+
+**已签名并经过公证。**Melorb.app 和里面的每个程序都用 Apple 的 Developer ID 签名（`Developer ID Application: YU SUHAO (H24RQWGPPP)`），并经过 Apple 公证，macOS 打开时不会拦。在“终端”里把哈希和 macOS 版发布页里 `SHA256SUMS.txt` 的对应一行比对，装好以后再检查应用：
+
+```sh
+shasum -a 256 Melorb-1.0.0-macos-arm64.dmg
+spctl --assess --verbose=2 /Applications/Melorb.app
+```
+
+`spctl` 应当显示 `accepted` 和 `source=Notarized Developer ID`。
+
 ## 系统要求
 
-- Windows 10 或 11，64 位（x64）。没有 macOS 版。
+- Windows 10 或 11，64 位（x64）。
 - 窗口需要 Microsoft Edge WebView2 运行时：Windows 11 自带；Windows 10 上缺了，安装程序会提示，但不会替你下载。
 - Windows N 和 KN 版要先装“媒体功能包”。
 - 按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。
+
+- macOS：macOS 26 或更新，Apple 芯片（M1 及以后）的 Mac；没有 Intel Mac 的版本。第一次打开声卡输入时 macOS 会问是否允许使用麦克风。按应用捕获要在“系统设置 > 隐私与安全性 > 录屏与系统录音”里允许“仅系统录音”。
 
 ## 截图
 
@@ -99,10 +119,10 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 
 ## 快速开始
 
-1. 安装 Melorb（或解压免安装压缩包），从开始菜单（或 `melorb_host.exe`）启动。第一次运行会让你选界面语言：中文、English 或 한국어。
+1. 安装 Melorb（或解压免安装压缩包），从开始菜单（或 `melorb_host.exe`）启动。第一次运行会让你选界面语言：中文、English 或 한국어。Mac 上把 Melorb.app 拖进“应用程序”再打开。
 2. 打开**设置**，再打开**声音设备**，选你的声卡。窗口会用红绿灯告诉你耳机里听自己快不快。
 3. 要让 AI agent 接入，看下一节。
-4. 可选：给 SFZ 和 SoundFont 乐器装声音库，自己运行 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`（15 个库，约 336.5 MiB，许可是 CC0、CC BY 和 MIT）。Melorb 本身不下载任何东西。
+4. 可选：给 SFZ 和 SoundFont 乐器装声音库，自己运行 `powershell -ExecutionPolicy Bypass -File tools\get-sounds.ps1`（15 个库，约 336.5 MiB，许可是 CC0、CC BY 和 MIT）。Melorb 本身不下载任何东西。这个脚本只能在 Windows 上用；Mac 上请自己把声音库放进 `~/Library/Application Support/Melorb/sounds`。
 
 ## 把 AI agent 接到 Melorb（MCP 服务器）
 
@@ -113,6 +133,8 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 ```
 
 `--work` 是 agent 能用的文件夹，可以写多个。要让 agent 调直播机架或录音，用 `melorb_host.exe --agent` 启动窗口。接入后，agent 通过这 57 个工具建歌、用文本写音符、挂效果、渲染、分析、录音；做了什么窗口里都看得到，也能撤销。
+
+Mac 上的服务器是 `/Applications/Melorb.app/Contents/MacOS/melorb_mcp`（填作 `command`），带 agent 连接的窗口用 `/Applications/Melorb.app/Contents/MacOS/Melorb --agent` 启动。
 
 ## 现在的状态和已知限制
 
@@ -128,7 +150,8 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 - min0ise 在测试集和一张声卡上量过，没听过；多个音源、64 帧缓冲和 96 kHz 都没测。
 - 歌声轨是实验性质：需要另装的可选引擎和你自己有权使用的人声录音，不带任何音色。没有人评价它的声音好，目前唯一的评价是不好。到目前为止，真实音色只唱过普通话，英语只短暂试过，粤语从来没唱过。用 `melorb_mcp.exe` 开始的渲染或演唱任务属于那个进程，所以每次调用都新起一个进程的客户端查不到它的进度。
 - 已知限制：歌里有插件时，边播边改会切断正在响的音符和混响尾音；起播会晚约 0.1 秒；节拍器没有音量。
-- 这个版本没有：文生音乐（设计选择）、音高修正、多轨对齐、卷积混响、MP3 和 Opus 导出、macOS。默认声音库里没有音乐会三角钢琴、Rhodes、合唱、原声贝斯和钢弦吉他。
+- macOS 版（公开测试版 8）只经过自动测试：还没有接真声卡用过，按应用捕获没有用真实声音试过，插件编辑器只在屏幕外打开过。它没有 min0ise 降噪，也没有 ASIO；音色和歌声引擎的安装脚本只有 Windows 版。
+- 这个版本没有：文生音乐（设计选择）、音高修正、多轨对齐、卷积混响、MP3 和 Opus 导出。默认声音库里没有音乐会三角钢琴、Rhodes、合唱、原声贝斯和钢弦吉他。
 
 ## 常见问题
 
@@ -142,13 +165,13 @@ ASIO is a registered trademark of Steinberg Media Technologies GmbH.（ASIO 是 
 - **能当 OBS 直播的调音台用吗？** Melorb 最初就是直播混音软件：把游戏、音乐、语音按应用接进来，混好后送给 OBS，同时在耳机里听自己。
 - **能降噪、去掉背景噪音吗？** 能：内置 min0ise 人声降噪，支持 44.1 和 48 kHz。还没有人认真听过它的效果（见上面的限制）。
 - **能一句话生成整首歌吗？** 不能，这是设计选择。agent 用你看得见、能撤销的工具一步一步来。
-- **有 macOS 版吗？** 没有。
+- **有 macOS 版吗？** 有，从公开测试版 8 起，给 Apple 芯片、macOS 26 或更新的 Mac（见“下载 Melorb（macOS）”）。它用 Core Audio，没有 min0ise 降噪，也没有 ASIO。
 
 更多问题见官网：<https://link2theworld.github.io/melorb-app/#faq>。
 
 ## 反馈
 
-请在本仓库提 issue：<https://github.com/Link2theWorld/melorb-app/issues/new/choose>。请写上你的 Windows 版本、声卡、用的是 WASAPI 还是 ASIO，以及 Melorb 文件夹里 `VERSION.txt` 的内容。
+请在本仓库提 issue：<https://github.com/Link2theWorld/melorb-app/issues/new/choose>。请写上你的 Windows 或 macOS 版本、声卡、用的是 WASAPI 还是 ASIO，以及 Melorb 文件夹里 `VERSION.txt` 的内容（Mac 上写明是公开测试版 8）。
 
 ## 引用 Melorb
 

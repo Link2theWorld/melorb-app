@@ -95,7 +95,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-12-04"
+      "dateModified": "2026-12-13"
     },
     {
       "@type": "SoftwareApplication",
@@ -106,9 +106,9 @@
       "description": "Melorb(弥洛)는 Windows용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창에서 곡을 재생하고 편집하고 녹음할 수 있고, MCP 지원 AI 에이전트가 melorb_mcp.exe로 연결해 사람과 함께 작곡·믹싱·녹음을 합니다.",
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "디지털 오디오 워크스테이션(DAW), MCP AI 작곡, 방송용 오디오 믹서",
-      "operatingSystem": "Windows 10 (x64), Windows 11 (x64)",
+      "operatingSystem": "Windows 10 (x64), Windows 11 (x64), macOS 26 (Apple silicon)",
       "softwareVersion": "1.0.0",
-      "softwareRequirements": "Windows 10 또는 11 x64, Microsoft Edge WebView2 런타임, 앱별 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상",
+      "softwareRequirements": "Windows 10 또는 11 x64, Microsoft Edge WebView2 런타임, 앱별 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상. 또는 Apple 실리콘의 macOS 26 이상",
       "featureList": [
         "선택 사항인 계정과 후원: 믹서 장면 클라우드 동기화, 공유 코드, 로그인이 필요한 Vibe 튜닝",
         "AI 에이전트가 MCP(melorb_mcp.exe)로 편곡: 도구 57개, 음표 텍스트, 악기 다섯 종류와 실험 단계의 노래 트랙, 묶음 단위로 적용되고 되돌릴 수 있는 편집 작업 48가지",
@@ -210,7 +210,7 @@
           "name": "Melorb는 어떻게 내려받아 설치하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.7에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요."
+            "text": "GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.7에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요. Mac에서는 릴리스 페이지 v1.0.0-beta.8에서 Melorb-1.0.0-macos-arm64.dmg를 받으세요."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "Melorb에는 어떤 환경이 필요한가요? macOS 버전도 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Windows 10 또는 11(x64)과 Microsoft Edge WebView2 런타임이 필요하며, Windows 11에는 WebView2가 들어 있습니다. Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다. 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다. macOS 버전은 없습니다."
+            "text": "Windows 10 또는 11(x64)과 Microsoft Edge WebView2 런타임이 필요하며, Windows 11에는 WebView2가 들어 있습니다. Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다. 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다. 공개 베타 8부터 Apple 실리콘 Mac용 macOS 버전(macOS 26 이상)이 있으며, Core Audio를 쓰고 min0ise 노이즈 제거와 ASIO®는 없습니다."
           }
         },
         {
@@ -290,7 +290,7 @@
           "name": "Melorb에서 아직 안 되는 것은 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "텍스트로 곡 만들기, 피치 보정, MP3·Opus 내보내기, macOS 버전은 없습니다. 전체 목록은 \"알려진 한계\"를 보세요."
+            "text": "텍스트로 곡 만들기, 피치 보정, MP3·Opus 내보내기는 없고, macOS 버전에는 min0ise 노이즈 제거와 ASIO®가 없습니다. 전체 목록은 \"알려진 한계\"를 보세요."
           }
         },
         {
@@ -378,7 +378,7 @@
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h-top">
   <div class="wrap">
-    <p class="eyebrow">무료 · 공개 베타 · Windows</p>
+    <p class="eyebrow">무료 · 공개 베타 · Windows · macOS</p>
     <h1 id="h-top">Melorb: Windows용 무료 DAW이자 방송용 오디오 믹서</h1>
     <p class="definition">Melorb(弥洛)는 Windows용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창 안에서 곡을 재생하고 편집하고 녹음할 수 있고, Claude Code 같은 MCP 지원 AI 에이전트가 melorb_mcp.exe로 연결해 사람과 같은 도구로 작곡·믹싱·녹음을 함께 할 수 있습니다. 1.0.0은 공개 베타입니다.</p>
     <p class="cta">
@@ -386,7 +386,7 @@
       <a class="btn" href="#download">전체 다운로드와 체크섬</a>
       <a class="btn" href="#setup">AI 에이전트 연결하기</a>
     </p>
-    <p class="updated">1.0.0 공개 베타 · 업데이트 <time datetime="2026-12-04">2026-12-04</time></p>
+    <p class="updated">1.0.0 공개 베타 · 업데이트 <time datetime="2026-12-13">2026-12-13</time></p>
     <figure class="shot paper" data-tape="stripes">
       <img src="../assets/img/daw-ko.webp" alt="DAW 모양으로 본 Melorb 작곡 화면: 위쪽에 재생·정지·반복 컨트롤과 녹음·MIDI 컨트롤, 타임라인에 드럼·베이스·패드·리드·샘플 루프 다섯 트랙, 오른쪽에 AI가 바꾼 내용의 기록, 아래쪽에 장치 체인이 보입니다" width="1200" height="750" loading="eager" fetchpriority="high" decoding="async">
       <figcaption>작곡 화면의 DAW 모양, 데모 곡 &quot;밤열차&quot;.</figcaption>
@@ -448,6 +448,27 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
         <li>Microsoft Edge WebView2 런타임이 필요합니다. Windows 11에는 들어 있고, Windows 10에서 없으면 Microsoft에서 설치하세요.</li>
         <li>Windows N·KN 에디션은 먼저 "미디어 기능 팩"을 설치해야 합니다. 없으면 Melorb가 시작되지 않습니다.</li>
         <li>앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다.</li>
+      </ul>
+    </div>
+    <h3 class="after" id="macos">macOS용 Melorb(공개 베타 8)</h3>
+    <p>macOS 버전은 Apple 실리콘 Mac에서 동작하며, 창과 명령줄 프로그램은 Windows 버전과 같습니다. Windows 베타 7보다 새 코드로 빌드했습니다. Developer ID로 서명하고 Apple의 공증을 받았으므로 macOS가 경고 없이 엽니다.</p>
+    <ul class="downloads">
+      <li class="paper" data-tape="zigzag"><h3>디스크 이미지</h3><p>열어서 Melorb를 &quot;응용 프로그램&quot;으로 끌어 놓으세요.</p><p><a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.dmg" rel="noopener">Melorb-1.0.0-macos-arm64.dmg</a></p></li>
+      <li class="paper" data-tape="dots"><h3>압축 파일</h3><p>풀고 Melorb.app을 &quot;응용 프로그램&quot;으로 옮기세요.</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.zip" rel="noopener">Melorb-1.0.0-macos-arm64.zip</a></p></li>
+      <li class="paper" data-tape="checks"><h3>체크섬 파일</h3><p>macOS 파일 두 개의 SHA-256.</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a></p></li>
+    </ul>
+    <p class="links-row"><a href="https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.8" rel="noopener">macOS 릴리스 페이지와 노트</a></p>
+    <p>터미널에서 파일의 해시를 출력해 macOS 릴리스의 SHA256SUMS.txt에서 해당 줄과 비교하세요. 설치한 뒤 spctl은 &quot;source=Notarized Developer ID&quot;를 보여야 합니다.</p>
+    <figure class="code" id="code-verify-mac"><figcaption>터미널</figcaption><pre><code>shasum -a 256 Melorb-1.0.0-macos-arm64.dmg
+cat SHA256SUMS.txt
+spctl --assess --verbose=2 /Applications/Melorb.app</code></pre></figure>
+    <div class="paper" data-tape="plain">
+      <h3>macOS에서의 요구 사항</h3>
+      <ul class="plain">
+        <li>macOS 26 이상, Apple 실리콘(M1 이후) Mac. Intel Mac용 버전은 없습니다.</li>
+        <li>오디오 인터페이스 입력을 처음 열 때 macOS가 마이크 권한을 묻습니다.</li>
+        <li>앱별 소리 캡처에는 "시스템 설정 > 개인정보 보호 및 보안 > 화면 및 시스템 오디오 녹음"에서 "시스템 오디오 녹음만" 허용이 필요합니다.</li>
+        <li>macOS 버전에 없는 것: min0ise 노이즈 제거, ASIO®와 WASAPI(macOS에서는 Core Audio를 씁니다), 사운드 라이브러리와 노래 엔진 설치 스크립트. 사운드 라이브러리는 ~/Library/Application Support/Melorb/sounds에 직접 넣으세요.</li>
       </ul>
     </div>
   </div>
@@ -650,7 +671,8 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
         <li><strong>알려진 한계.</strong>곡에 플러그인이 있으면 재생 중 편집할 때 울리고 있는 음과 리버브 꼬리가 끊깁니다. 재생은 약 0.1초 늦게 시작합니다. 메트로놈에는 볼륨 조절이 없습니다.</li>
         <li><strong>노래 트랙.</strong>실험 단계입니다. 따로 설치하는 선택 엔진과, 사용할 권리가 있는 목소리를 직접 녹음한 파일이 필요하며 목소리는 들어 있지 않습니다. 소리가 좋다고 평가된 적은 없고, 지금까지 나온 유일한 평가는 좋지 않다는 것이었습니다. 지금까지 실제 목소리로 불러 본 것은 중국어(표준어)뿐이고, 영어는 잠깐만 해 보았으며 광둥어는 한 번도 해 보지 않았습니다.</li>
         <li><strong>음색 팩.</strong>기본 구성에는 콘서트 그랜드 피아노, 로즈, 합창, 어쿠스틱 베이스, 스틸 기타가 없습니다. 현악기와 금관악기는 General MIDI 음색뿐입니다.</li>
-        <li><strong>이번 버전에 없는 것.</strong>텍스트로 곡 만들기(의도적으로 뺐습니다), 피치 보정과 오토튠, 멀티트랙 정렬, 컨볼루션 리버브, MP3·Opus 내보내기, macOS 버전.</li>
+        <li><strong>macOS 버전.</strong>공개 베타 8에서 새로 나왔고 자동 테스트로만 확인했습니다. 실제 오디오 인터페이스로는 아직 써 보지 않았고, 앱별 캡처는 실제 소리로 시험하지 않았으며, 플러그인 편집기는 화면 밖에서만 열어 봤습니다. Apple 실리콘과 macOS 26 이상만 지원합니다.</li>
+        <li><strong>이번 버전에 없는 것.</strong>텍스트로 곡 만들기(의도적으로 뺐습니다), 피치 보정과 오토튠, 멀티트랙 정렬, 컨볼루션 리버브, MP3·Opus 내보내기.</li>
       </ul>
     </div>
   </div>
@@ -662,8 +684,8 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
       <div class="faq-item paper"><h3>Melorb는 무엇인가요?</h3><p>Melorb(弥洛)는 Windows용 무료 음악 작업 도구이자 방송용 오디오 믹서입니다. 창 안에서 곡을 재생하고 편집하고 녹음할 수 있고, Claude Code 같은 MCP 지원 AI 에이전트가 melorb_mcp.exe로 연결해 함께 작곡·믹싱·녹음을 할 수 있습니다. 1.0.0은 공개 베타입니다.</p></div>
       <div class="faq-item paper"><h3>Melorb는 무료인가요? 라이선스는 무엇인가요?</h3><p>Melorb는 무료로 내려받아 무료로 쓸 수 있고, 개인과 상업 용도 모두 가능합니다. 소스를 공개하지 않는 무료 소프트웨어이며 저작권은 YUSUHAO에게 있습니다. 자체 최종 사용자 라이선스에 따라 수정, 디컴파일, 리버스 엔지니어링, 재배포가 허용되지 않습니다. 전문은 설치 폴더와 릴리스 저장소의 LICENSE 파일에 있습니다. 후원은 선택 사항이며, 1년에 ¥99로 클라우드 동기화, 공유, Vibe 튜닝을 쓸 수 있습니다. 자세한 내용은 계정과 후원 항목에 있습니다. 서드파티 음색 라이브러리는 각자의 라이선스를 따르며, 시작용 팩은 CC0, CC BY, MIT입니다.</p></div>
       <div class="faq-item paper"><h3>왜 Windows가 SmartScreen 경고를 띄우나요?</h3><p>Melorb 1.0.0 설치 파일은 자체 서명(지문 E8860C3A3CD5D358318CFBC74806672D886CEC37)이며 Windows가 이를 신뢰하지 않아 먼저 경고합니다. Melorb 릴리스 페이지에서 받은 뒤 &quot;추가 정보&quot;를 누르고 &quot;실행&quot;을 선택하세요.</p></div>
-      <div class="faq-item paper"><h3>Melorb는 어떻게 내려받아 설치하나요?</h3><p>GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.7에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요.</p></div>
-      <div class="faq-item paper"><h3>Melorb에는 어떤 환경이 필요한가요? macOS 버전도 있나요?</h3><p>Windows 10 또는 11(x64)과 Microsoft Edge WebView2 런타임이 필요하며, Windows 11에는 WebView2가 들어 있습니다. Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다. 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다. macOS 버전은 없습니다.</p></div>
+      <div class="faq-item paper"><h3>Melorb는 어떻게 내려받아 설치하나요?</h3><p>GitHub의 Melorb 릴리스 페이지 v1.0.0-beta.7에서 Melorb-1.0.0-win64-setup.exe를 받으세요. 설치하지 않고 쓰려면 Melorb-1.0.0-win64-portable.zip을 받으면 됩니다. 설치 파일은 사용자 단위로 설치되며 관리자 권한이 필요 없습니다. AI 에이전트를 연결하려면 MCP 클라이언트에 melorb_mcp.exe를 등록하세요. Mac에서는 릴리스 페이지 v1.0.0-beta.8에서 Melorb-1.0.0-macos-arm64.dmg를 받으세요.</p></div>
+      <div class="faq-item paper"><h3>Melorb에는 어떤 환경이 필요한가요? macOS 버전도 있나요?</h3><p>Windows 10 또는 11(x64)과 Microsoft Edge WebView2 런타임이 필요하며, Windows 11에는 WebView2가 들어 있습니다. Windows N·KN 에디션은 먼저 미디어 기능 팩을 설치해야 합니다. 앱별 소리 캡처는 Windows 11 또는 Windows 10 빌드 20348 이상에서 됩니다. 공개 베타 8부터 Apple 실리콘 Mac용 macOS 버전(macOS 26 이상)이 있으며, Core Audio를 쓰고 min0ise 노이즈 제거와 ASIO®는 없습니다.</p></div>
       <div class="faq-item paper"><h3>어떤 AI 클라이언트가 Melorb에 연결되나요?</h3><p>MCP를 지원하는 클라이언트라면 melorb_mcp.exe를 등록할 수 있습니다. 문서에는 Claude Code와 Antigravity가 적혀 있고, Melorb 창의 밴드 열은 Claude, Codex, Gemini, Grok을 이름으로 알아봅니다.</p></div>
       <div class="faq-item paper"><h3>Melorb는 한 문장으로 곡 전체를 만들어 주나요?</h3><p>아니요. Melorb에는 텍스트로 음악을 만드는 모델이 없고, 일부러 그렇게 했습니다. AI 에이전트는 사람과 같은 도구로 음표를 쓰고 악기를 고르고 이펙트를 걸고 렌더링하고 라우드니스를 잽니다. 모든 단계가 프로젝트에 남아 있어서 사용자가 보고 고칠 수 있습니다.</p></div>
       <div class="faq-item paper"><h3>AI가 내 방송이나 파일을 마음대로 건드릴 수 있나요?</h3><p>허락하지 않은 것은 건드리지 못합니다. 에이전트는 --work로 지정한 폴더와 녹음 폴더만 읽고 쓸 수 있습니다. 오디오 인터페이스, 출력 채널, 캡처할 앱을 바꿀 수 없고 소스를 추가하거나 삭제할 수도 없습니다. Melorb를 --agent로 시작했을 때만 라이브 랙에 접근합니다. 바뀐 내용은 창에 표시되고, 알림 영역 아이콘으로 언제든 AI 녹음을 멈추거나 AI 연결 통로를 닫을 수 있습니다.</p></div>
@@ -672,7 +694,7 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
       <div class="faq-item paper"><h3>Melorb에서 내가 가진 VST3 플러그인을 쓸 수 있나요?</h3><p>네. VST3 이펙트는 라이브 랙과 곡에서, VST3 악기는 곡에서 쓸 수 있습니다. 플러그인은 각자 별도 프로세스에서 돌기 때문에 충돌하거나 멈춰도 Melorb는 영향을 받지 않습니다. VST는 Steinberg Media Technologies GmbH의 상표입니다.</p></div>
       <div class="faq-item paper"><h3>Melorb로 마이크의 배경 소음을 줄일 수 있나요?</h3><p>네. 내장된 min0ise 노이즈 제거(자체 지연 없음)를 쓸 수 있습니다. 44.1 kHz와 48 kHz를 지원하며, 다른 샘플레이트에서는 노이즈 제거가 동작하지 않습니다.</p></div>
       <div class="faq-item paper"><h3>Melorb가 노래도 하나요?</h3><p>실험 단계에서 됩니다. 노래 트랙은 음표마다 쓴 가사를 따로 설치하는 엔진이 중국어(표준어)·광둥어·영어로 불러 줍니다. 엔진은 설치 스크립트를 직접 실행해 설치해야 하고(약 7 GB, NVIDIA 그래픽 카드와 64비트 Python 3.12 필요) 목소리는 들어 있지 않으니, 사용할 권리가 있는 목소리를 녹음해 직접 만들어야 합니다. 소리가 좋다고 평가된 적은 아직 없습니다. 지금까지 실제 목소리로 불러 본 것은 중국어(표준어)뿐이고, 영어는 잠깐만 해 보았으며 광둥어는 한 번도 해 보지 않았습니다. Melorb에 텍스트로 음악을 만드는 모델이 없다는 점은 그대로입니다.</p></div>
-      <div class="faq-item paper"><h3>Melorb에서 아직 안 되는 것은 무엇인가요?</h3><p>텍스트로 곡 만들기, 피치 보정, MP3·Opus 내보내기, macOS 버전은 없습니다. 전체 목록은 &quot;알려진 한계&quot;를 보세요.</p></div>
+      <div class="faq-item paper"><h3>Melorb에서 아직 안 되는 것은 무엇인가요?</h3><p>텍스트로 곡 만들기, 피치 보정, MP3·Opus 내보내기는 없고, macOS 버전에는 min0ise 노이즈 제거와 ASIO®가 없습니다. 전체 목록은 &quot;알려진 한계&quot;를 보세요.</p></div>
       <div class="faq-item paper"><h3>Melorb에 계정이 필요한가요?</h3><p>아니요. 로그인하지 않으면 beta.6 이전부터 있던 기능은 그대로 쓸 수 있고 Melorb 자체는 네트워크 요청도 보내지 않습니다(선택 사항인 사운드 라이브러리는 설치를 선택했을 때만 내려받습니다). Vibe는 예외입니다. beta.6부터 Vibe는 로그인한 후원자 계정과 네트워크 연결이 필요합니다. 말한 문장을 Melorb 서버에서 맞춰 보기 때문이며, 서버는 그 문장을 저장하지 않습니다. 계정은 이메일 인증 코드로 만들고 비밀번호를 따로 설정할 수 있습니다.</p></div>
       <div class="faq-item paper"><h3>Melorb는 누가 만들었나요?</h3><p>Melorb는 개인 개발자 YUSUHAO(Mint라고도 합니다)가 만들었고 저작권도 YUSUHAO에게 있습니다. GitHub 계정은 Link2theWorld입니다.</p></div>
     </div>
@@ -687,7 +709,7 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
         <li>Melorb 계정은 선택 사항이며, 로그인하지 않으면 Melorb 자체는 네트워크 요청을 보내지 않습니다. 후원은 자발적이고 1년에 ¥99이며 자동으로 갱신되지 않습니다. Vibe 튜닝은 로그인한 후원자 계정과 네트워크 연결이 필요합니다.</li>
         <li>Melorb는 Windows용 무료 음악 작업 도구이자 방송용 오디오 믹서이며, 버전은 1.0.0 공개 베타입니다.</li>
         <li>Melorb는 소스를 공개하지 않는 무료 소프트웨어입니다. 무료로 내려받아 쓸 수 있고, 저작권은 YUSUHAO에게 있으며, 수정·디컴파일·재배포는 허용되지 않습니다.</li>
-        <li>Melorb는 Windows 10과 11(x64)에서 동작하고 Microsoft Edge WebView2 런타임이 필요하며, macOS 버전은 없습니다.</li>
+        <li>Melorb는 Windows 10과 11(x64)에서 동작하며 Microsoft Edge WebView2 런타임이 필요하고, 공개 베타 8부터는 Apple 실리콘의 macOS 26 이상에서도 동작합니다.</li>
         <li>Melorb 설치 파일과 압축 파일은 자체 서명(지문 E8860C3A3CD5D358318CFBC74806672D886CEC37)이며 Windows가 신뢰하는 인증서가 아니어서 Windows SmartScreen이 경고하며, 두 파일의 SHA-256 값은 릴리스 페이지의 SHA256SUMS.txt에 있습니다.</li>
         <li>Melorb는 melorb_mcp.exe로 MCP 도구 57개를 제공하며, AI 에이전트가 이 도구로 곡을 만들고 편집하고 렌더링하고 분석하고 녹음할 수 있습니다.</li>
         <li>Melorb는 곡 편집(48가지 작업)을 묶음 단위로 전부 적용하거나 전혀 적용하지 않으며, 한 묶음이 실행 취소 한 단계입니다.</li>
@@ -698,14 +720,14 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
       </ul>
     </div>
     <p class="after"><strong>인용 예시</strong></p>
-    <p class="cite"><code>Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). https://link2theworld.github.io/melorb-app/ (2026-12-04 업데이트).</code></p>
+    <p class="cite"><code>Melorb(弥洛), 1.0.0 공개 베타, 제작 YUSUHAO(Mint). https://link2theworld.github.io/melorb-app/ (2026-12-13 업데이트).</code></p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <p class="links">© 2026 YUSUHAO · 무료 소프트웨어, 모든 권리 보유 · <a href="../" hreflang="zh-CN" lang="zh-CN">中文</a> · <a href="../en/" hreflang="en" lang="en">English</a></p>
-    <p>제작 <a href="https://github.com/Link2theWorld" rel="author noopener">Mint</a> · 업데이트 <time datetime="2026-12-04">2026-12-04</time> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 릴리스</a></p>
+    <p>제작 <a href="https://github.com/Link2theWorld" rel="author noopener">Mint</a> · 업데이트 <time datetime="2026-12-13">2026-12-13</time> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 릴리스</a></p>
     <p class="small">ASIO는 Steinberg Media Technologies GmbH의 등록 상표입니다. VST는 Steinberg Media Technologies GmbH의 상표입니다. 그 밖의 제품 이름은 각 소유자의 상표입니다.</p>
   </div>
 </footer>

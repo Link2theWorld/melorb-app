@@ -1,49 +1,52 @@
-## Melorb 1.0.0 public beta 7 · 公开测试版 7 · 공개 베타 7
+## Melorb 1.0.0 public beta 8 (macOS) · 公开测试版 8（macOS） · 공개 베타 8(macOS)
 
 [English](#english) · [简体中文](#简体中文) · [한국어](#한국어)
 
 ### English
 
-The seventh public beta of Melorb: a redesigned Pro mixer on beta 6 (a track panel, ducking chosen per send, and crowded outputs that stay readable). A free music workstation and live-streaming audio mixer for Windows 10 and 11 (x64), with AI agents over MCP. Website: https://link2theworld.github.io/melorb-app/en/
+The eighth public beta of Melorb is the first macOS version: Melorb for Macs with Apple silicon (macOS 26 or later), with the same window, the same 57 MCP tools and the same command-line programs as on Windows. This release has only macOS files; Windows stays at public beta 7 (https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7). Website: https://link2theworld.github.io/melorb-app/en/
 
-- **Files:** `Melorb-1.0.0-win64-setup.exe` (22.6 MB; installer, per user, no administrator rights; its window is in Chinese, English or Korean) and `Melorb-1.0.0-win64-portable.zip` (21.2 MB; unzip and run `melorb_host.exe`). Checksums are below and in `SHA256SUMS.txt`.
-- **Self-signed.** The installer, the programs and our two DLLs are signed with a self-signed certificate (subject `CN=Mint`), SHA-1 thumbprint `E8860C3A3CD5D358318CFBC74806672D886CEC37`. Windows does not trust it, so SmartScreen still warns and shows the publisher as unknown; the signature shows that the file was signed with that key and not changed afterwards. Check the SHA-256 (`Get-FileHash`), then `Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}`: `Thumbprint` must match and `Status` is expected to be `UnknownError`; `HashMismatch` or `NotSigned` means do not run the file. Do not import the certificate as a trusted root. Then choose More info, then Run anyway.
-- **New: a redesigned Pro mixer.** A track panel lists every source with the volume and ducking state of each send; click a cell for that source's or that output's controls. It is folded by default and, when open, no longer covers Stream and Monitor. Ducking is chosen per send: Auto (the nearest voice), Off, or a fixed voice, which pauses instead of switching when that voice goes away; choosing the trigger or the depth no longer moves the bubble or changes its volume. Older scenes keep their behaviour, and the new choices are saved with scenes, copies and cloud sync.
-- **Changed:** in an output with six or more bubbles only the ones that would overlap are moved apart, each joined by a thin line to a dot at its real send position; a very narrow window shows one output at a time, with tabs; ducking state is shown with icons. See `CHANGELOG.md`.
-- **Needs** the Microsoft Edge WebView2 Runtime (included in Windows 11). Windows N and KN need the Media Feature Pack.
-- **Known limits:** the new Pro mixer was checked with automated tests in a browser and has not yet been used through a real stream. The terms of service and the privacy notice for accounts are drafts, not final. Otherwise as in beta 6: nobody has listened critically to any output; not run by hand with a real MCP client; tested on one sound card; recording alignment, hardware MIDI keyboards and third-party VST3 instruments in songs unverified; the singer track is experimental, nobody has judged its sound good, and so far only Mandarin has been sung with a real voice. The README lists everything.
+- **Files:** `Melorb-1.0.0-macos-arm64.dmg` (23.1 MB; open it and drag Melorb into Applications) and `Melorb-1.0.0-macos-arm64.zip` (22.2 MB; the same app). Checksums are below and in `SHA256SUMS.txt`.
+- **Signed and notarized.** Melorb.app and every program in it are signed with an Apple Developer ID (`Developer ID Application: YU SUHAO (H24RQWGPPP)`) with the hardened runtime, and notarized by Apple, with the ticket stapled to the app and the disk image, so macOS opens it without a warning. Check the SHA-256 with `shasum -a 256 Melorb-1.0.0-macos-arm64.dmg`; after installing, `spctl --assess --verbose=2 /Applications/Melorb.app` should print `accepted` and `source=Notarized Developer ID`.
+- **What is in it:** the window app (the same pages as on Windows, in macOS's own WebKit), `melorb_mcp` for AI agents, `melorb_agent_host`, `melorb_backend`, and VST3 plugins in their own processes, all in `Melorb.app/Contents/MacOS`. Sound devices go through Core Audio. For an MCP client, the command is `/Applications/Melorb.app/Contents/MacOS/melorb_mcp`.
+- **Also new compared with Windows beta 7:** 20 small fixes to the window pages (pointer capture, focus, stale results of cancelled actions), not yet in a Windows release. See `CHANGELOG.md`.
+- **Needs** macOS 26 or later on Apple silicon. macOS asks for the microphone the first time a sound card input is opened; per-app capture needs "System Audio Recording Only" in System Settings, Privacy & Security, Screen & System Audio Recording.
+- **Not on macOS:** the min0ise denoiser, ASIO® and WASAPI, and the install scripts for the sound libraries and the singer engine (put sound libraries into `~/Library/Application Support/Melorb/sounds` yourself).
+- **Known limits:** checked with automated tests only. It has not been used with a real sound card, per-app capture has not been tried with real sound, and plugin editors have only been opened off screen. Everything in Windows beta 7's limits applies too. The README lists everything.
 
 ### 简体中文
 
-Melorb 的第七个公开测试版：在 beta 6 上重新设计了专业调音台（音轨面板、按每一路发送选闪避、挤满的输出也看得清）。Windows 10 和 11（x64）上免费的音乐工作站和直播调音台，支持经 MCP 接入 AI agent。官网：https://link2theworld.github.io/melorb-app/
+Melorb 的第八个公开测试版是第一个 macOS 版：给 Apple 芯片 Mac（macOS 26 或更新）的 Melorb，窗口、57 个 MCP 工具和命令行程序都和 Windows 版相同。这次发布只有 macOS 的文件；Windows 仍是公开测试版 7（https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7）。官网：https://link2theworld.github.io/melorb-app/
 
-- **文件：**`Melorb-1.0.0-win64-setup.exe`（22.6 MB；安装包，按用户安装，不需要管理员权限，安装窗口有中文、英文和韩文）和 `Melorb-1.0.0-win64-portable.zip`（21.2 MB；解压后运行 `melorb_host.exe`）。校验值在下面，也在 `SHA256SUMS.txt` 里。
-- **自签名。**安装包、各个程序和我们自己的两个 DLL 用一张自签名证书签名（主题 `CN=Mint`），SHA-1 指纹 `E8860C3A3CD5D358318CFBC74806672D886CEC37`。Windows 不信任它，所以 SmartScreen 仍会警告，发布者显示为未知；签名能说明文件是用这把密钥签的、签完后没有被改过。先核对 SHA-256（`Get-FileHash`），再运行 `Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}`：`Thumbprint` 必须一致，`Status` 预期是 `UnknownError`；如果是 `HashMismatch` 或 `NotSigned`，不要运行。不要把这张证书导入“受信任的根证书”。然后点“更多信息”，再点“仍要运行”。
-- **新增：重新设计的专业调音台。**音轨面板列出每个音源和它每一路发送的音量、闪避状态，点一格就打开那个音源或那个输出的控制；默认收起，展开后不再盖住 Stream 和 Monitor。闪避按每一路发送选：自动（附近的人声）、关闭，或指定人声；指定的人声不在时闪避暂停，不换成别人；选触发源、改深度不再移动泡泡，也不改音量。旧场景保持原来的行为，新的选择随场景、复制和云同步保存。
-- **变化：**一个输出里有六个或更多泡泡时，只把会互相压住的挪开，并用细线连到表示真实发送位置的圆点；窗口很窄时一次显示一个输出，用选项卡切换；闪避状态改用图标显示。见 `CHANGELOG.md`。
-- **需要** Microsoft Edge WebView2 运行时（Windows 11 自带）。Windows N 和 KN 版要先装“媒体功能包”。
-- **已知限制：**新的专业调音台只用浏览器里的自动测试检查过，还没有在真实直播里用过。账号的服务条款和隐私说明还是草稿，不是定稿。其余和 beta 6 相同：没有人认真听过任何输出；没有在真实的 MCP 客户端里手动跑过；只在一张声卡上测过；录音的落点、硬件 MIDI 键盘和歌里的第三方 VST3 乐器没有验证；歌声轨是实验性质，没有人评价它的声音好，真实音色目前只唱过普通话。完整清单见 README。
+- **文件：**`Melorb-1.0.0-macos-arm64.dmg`（23.1 MB；打开后把 Melorb 拖进“应用程序”）和 `Melorb-1.0.0-macos-arm64.zip`（22.2 MB；同一个应用）。校验值在下面，也在 `SHA256SUMS.txt` 里。
+- **已签名并经过公证。**Melorb.app 和里面的每个程序都用 Apple 的 Developer ID 签名（`Developer ID Application: YU SUHAO (H24RQWGPPP)`），开了 hardened runtime，并经过 Apple 公证，票据装订在应用和磁盘映像里，macOS 打开时不会拦。用 `shasum -a 256 Melorb-1.0.0-macos-arm64.dmg` 核对 SHA-256；装好以后，`spctl --assess --verbose=2 /Applications/Melorb.app` 应当显示 `accepted` 和 `source=Notarized Developer ID`。
+- **里面有什么：**窗口程序（和 Windows 版同一套页面，在 macOS 自带的 WebKit 里运行）、给 AI agent 用的 `melorb_mcp`、`melorb_agent_host`、`melorb_backend`，以及在独立进程里运行的 VST3 插件，都在 `Melorb.app/Contents/MacOS` 里。声卡走 Core Audio。在 MCP 客户端里，命令填 `/Applications/Melorb.app/Contents/MacOS/melorb_mcp`。
+- **比 Windows 测试版 7 多的：**窗口页面的 20 个小修复（指针捕获、焦点、取消的操作留下的过期结果），还没有进 Windows 的发布。见 `CHANGELOG.md`。
+- **需要** Apple 芯片、macOS 26 或更新。第一次打开声卡输入时 macOS 会问是否允许使用麦克风；按应用捕获要在“系统设置 > 隐私与安全性 > 录屏与系统录音”里允许“仅系统录音”。
+- **macOS 版没有的：**min0ise 降噪、ASIO® 和 WASAPI、音色库和歌声引擎的安装脚本（音色库请自己放进 `~/Library/Application Support/Melorb/sounds`）。
+- **已知限制：**只经过自动测试。还没有接真声卡用过，按应用捕获没有用真实声音试过，插件编辑器只在屏幕外打开过。Windows 测试版 7 的已知限制也都适用。完整清单见 README。
 
 ### 한국어
 
-Melorb의 일곱 번째 공개 베타입니다. 베타 6 위에 프로 믹서를 다시 설계했습니다(트랙 패널, 보내기마다 고르는 더킹, 버블이 많은 출력도 읽기 쉽게). Windows 10·11(x64)용 무료 음악 작업 도구이자 방송용 오디오 믹서이며, MCP로 AI 에이전트를 연결할 수 있습니다. 웹사이트: https://link2theworld.github.io/melorb-app/ko/
+Melorb의 여덟 번째 공개 베타는 첫 macOS 버전입니다. Apple 실리콘 Mac(macOS 26 이상)용 Melorb이며, 창, MCP 도구 57개, 명령줄 프로그램이 Windows 버전과 같습니다. 이번 릴리스에는 macOS 파일만 있고, Windows는 공개 베타 7 그대로입니다(https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.7). 웹사이트: https://link2theworld.github.io/melorb-app/ko/
 
-- **파일:** `Melorb-1.0.0-win64-setup.exe`(22.6 MB, 설치 파일, 사용자 단위, 관리자 권한 불필요, 설치 창은 중국어·영어·한국어)와 `Melorb-1.0.0-win64-portable.zip`(21.2 MB, 풀고 `melorb_host.exe` 실행). 체크섬은 아래와 `SHA256SUMS.txt`에 있습니다.
-- **자체 서명.** 설치 파일, 프로그램, 직접 만든 DLL 두 개를 자체 서명 인증서(주체 `CN=Mint`)로 서명했고 SHA-1 지문은 `E8860C3A3CD5D358318CFBC74806672D886CEC37`입니다. Windows는 이 인증서를 신뢰하지 않으므로 SmartScreen은 계속 경고하고 게시자를 알 수 없다고 표시합니다. 서명은 파일이 그 키로 서명되었고 그 뒤에 바뀌지 않았다는 것을 보여 줍니다. SHA-256을 확인(`Get-FileHash`)한 뒤 `Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @{n='Thumbprint';e={$_.SignerCertificate.Thumbprint}}`를 실행하세요. `Thumbprint`가 일치해야 하고 `Status`는 `UnknownError`가 정상입니다. `HashMismatch`나 `NotSigned`이면 실행하지 마세요. 이 인증서를 신뢰할 수 있는 루트 인증서로 가져오지 마세요. 그다음 "추가 정보"와 "실행"을 선택하세요.
-- **새로운 것: 다시 설계한 프로 믹서.** 트랙 패널은 모든 소스와 각 보내기의 음량, 더킹 상태를 보여 주고, 칸을 누르면 그 소스나 그 출력의 컨트롤이 열립니다. 기본으로 접혀 있고 펼쳐도 Stream과 Monitor를 가리지 않습니다. 더킹은 보내기마다 자동(가까운 음성), 끔, 지정한 음성 중에서 고르며, 지정한 음성이 없어지면 다른 음성으로 바꾸지 않고 멈춥니다. 트리거나 깊이를 바꿔도 버블이 움직이거나 음량이 바뀌지 않습니다. 예전 장면은 원래 동작을 유지하고, 새 선택은 장면, 복사, 클라우드 동기화에 함께 저장됩니다.
-- **바뀐 것:** 한 출력에 버블이 여섯 개 이상이면 겹치는 버블만 비켜 놓고, 가는 선으로 실제 보내기 위치를 나타내는 점에 잇습니다. 창이 아주 좁으면 출력을 하나씩 탭으로 보여 줍니다. 더킹 상태는 아이콘으로 표시합니다. `CHANGELOG.md`를 보세요.
-- **필요한 것:** Microsoft Edge WebView2 런타임(Windows 11에는 들어 있음). Windows N·KN은 미디어 기능 팩이 먼저 필요합니다.
-- **알려진 한계:** 새 프로 믹서는 브라우저에서 자동 테스트로만 확인했고 실제 방송에서는 아직 써 보지 않았습니다. 계정의 이용약관과 개인정보 안내는 초안이며 확정본이 아닙니다. 그 밖에는 베타 6과 같습니다. 아무도 결과물을 제대로 들어 보지 못했고, 실제 MCP 클라이언트로 직접 돌려 보지 못했고, 오디오 인터페이스 한 장에서만 테스트했습니다. 녹음 위치, 하드웨어 MIDI 키보드, 곡 안의 서드파티 VST3 악기는 확인하지 못했습니다. 노래 트랙은 실험 단계이며 소리가 좋다고 평가된 적은 없고, 실제 목소리로 불러 본 것은 지금까지 중국어(표준어)뿐입니다. 전체 목록은 README에 있습니다.
+- **파일:** `Melorb-1.0.0-macos-arm64.dmg`(23.1 MB, 열어서 Melorb를 "응용 프로그램"으로 끌어 놓기)와 `Melorb-1.0.0-macos-arm64.zip`(22.2 MB, 같은 앱). 체크섬은 아래와 `SHA256SUMS.txt`에 있습니다.
+- **서명과 공증.** Melorb.app과 그 안의 모든 프로그램은 Apple Developer ID(`Developer ID Application: YU SUHAO (H24RQWGPPP)`)로 hardened runtime과 함께 서명했고, Apple의 공증을 받아 티켓을 앱과 디스크 이미지에 붙였으므로 macOS가 경고 없이 엽니다. `shasum -a 256 Melorb-1.0.0-macos-arm64.dmg`로 SHA-256을 확인하세요. 설치한 뒤 `spctl --assess --verbose=2 /Applications/Melorb.app`은 `accepted`와 `source=Notarized Developer ID`를 보여야 합니다.
+- **들어 있는 것:** 창 프로그램(Windows와 같은 화면을 macOS 자체 WebKit에서 실행), AI 에이전트용 `melorb_mcp`, `melorb_agent_host`, `melorb_backend`, 그리고 별도 프로세스에서 도는 VST3 플러그인이 모두 `Melorb.app/Contents/MacOS`에 있습니다. 오디오 장치는 Core Audio를 씁니다. MCP 클라이언트에는 `/Applications/Melorb.app/Contents/MacOS/melorb_mcp`를 명령으로 넣으세요.
+- **Windows 베타 7보다 새로운 것:** 창 화면의 작은 수정 20개(포인터 캡처, 포커스, 취소한 작업의 오래된 결과). 아직 Windows 릴리스에는 없습니다. `CHANGELOG.md`를 보세요.
+- **필요한 것:** Apple 실리콘, macOS 26 이상. 오디오 인터페이스 입력을 처음 열 때 macOS가 마이크 권한을 묻습니다. 앱별 캡처에는 "시스템 설정 > 개인정보 보호 및 보안 > 화면 및 시스템 오디오 녹음"에서 "시스템 오디오 녹음만" 허용이 필요합니다.
+- **macOS에 없는 것:** min0ise 노이즈 제거, ASIO®와 WASAPI, 음색 라이브러리와 노래 엔진 설치 스크립트(음색 라이브러리는 `~/Library/Application Support/Melorb/sounds`에 직접 넣으세요).
+- **알려진 한계:** 자동 테스트로만 확인했습니다. 실제 오디오 인터페이스로는 아직 써 보지 않았고, 앱별 캡처는 실제 소리로 시험하지 않았으며, 플러그인 편집기는 화면 밖에서만 열어 봤습니다. Windows 베타 7의 알려진 한계도 모두 해당합니다. 전체 목록은 README에 있습니다.
 
 ### SHA-256
 
 <!-- SHA256 -->
 ```
-2c62ff044ea61315088221a7cd694e28ebea4cc03d1cf7be3bc08bb7137c5352  Melorb-1.0.0-win64-setup.exe
-9d8db8a026f6ed445848d811215805b0e2dec38aa41f8651227d29444fd490f6  Melorb-1.0.0-win64-portable.zip
-5ad99026c805dcaab4c142647446f646649a8ca686bf706a6a736244b290ff9b  fluidsynth-source-melorb-1.0.0.zip
+0f9176908b54c77514556a12e39558f4b9e9eabe60c66eef172ea256c01b921d  Melorb-1.0.0-macos-arm64.dmg
+09afc41ba77b3674bffd06151614efa92d8d838f646a805a70289e0490b7b819  Melorb-1.0.0-macos-arm64.zip
+2706978ef70f40f9566473176db98fdfb4b854534a8f7b1adb5849bcbfdc417d  fluidsynth-source-melorb-1.0.0.zip
 ```
 
-`fluidsynth-source-melorb-1.0.0.zip` is the FluidSynth source as used in Melorb (LGPL-2.1-or-later). · FluidSynth 的对应源码。 · Melorb에 쓰인 FluidSynth 소스입니다.
+`fluidsynth-source-melorb-1.0.0.zip` is the FluidSynth source as used in the macOS build (LGPL-2.1-or-later). · macOS 版所用的 FluidSynth 对应源码。 · macOS 빌드에 쓰인 FluidSynth 소스입니다.
 
 Melorb supports ASIO®. ASIO is a registered trademark of Steinberg Media Technologies GmbH.

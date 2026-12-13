@@ -95,7 +95,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-12-04"
+      "dateModified": "2026-12-13"
     },
     {
       "@type": "SoftwareApplication",
@@ -106,9 +106,9 @@
       "description": "Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件。你可以在窗口里播放、编辑和录制歌曲，支持 MCP 的 AI agent 也能通过 melorb_mcp.exe 接入，和人一起编曲、混音、录音。",
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "数字音频工作站（DAW）、AI 编曲与直播调音台",
-      "operatingSystem": "Windows 10 (x64), Windows 11 (x64)",
+      "operatingSystem": "Windows 10 (x64), Windows 11 (x64), macOS 26 (Apple silicon)",
       "softwareVersion": "1.0.0",
-      "softwareRequirements": "Windows 10 或 11 x64；Microsoft Edge WebView2 运行时；按应用捕获需要 Windows 11 或 Windows 10 build 20348 及以上",
+      "softwareRequirements": "Windows 10 或 11 x64；Microsoft Edge WebView2 运行时；按应用捕获需要 Windows 11 或 Windows 10 build 20348 及以上。或者 Apple 芯片、macOS 26 或更新",
       "featureList": [
         "可选的账号与赞助：云同步调音台场景、分享码，以及需要登录的 Vibe 调音",
         "AI agent 通过 MCP（melorb_mcp.exe）编曲：57 个工具、音符文本、五类乐器和实验性歌声轨、48 种整批生效并可撤销的编辑操作",
@@ -210,7 +210,7 @@
           "name": "怎么下载和安装 Melorb？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.7，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。"
+            "text": "打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.7，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。Mac 用户打开发布页 v1.0.0-beta.8，下载 Melorb-1.0.0-macos-arm64.dmg。"
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "Melorb 需要什么系统？有 macOS 版吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Melorb 需要 Windows 10 或 11（x64）和 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows N 和 KN 版要先装“媒体功能包”。按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。没有 macOS 版。"
+            "text": "Melorb 需要 Windows 10 或 11（x64）和 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows N 和 KN 版要先装“媒体功能包”。按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。公开测试版 8 有给 Apple 芯片 Mac 的 macOS 版（macOS 26 或更新），它用 Core Audio，没有 min0ise 降噪，也没有 ASIO®。"
           }
         },
         {
@@ -290,7 +290,7 @@
           "name": "Melorb 现在有什么还不能用？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "没有文生音乐、音高修正、MP3 和 Opus 导出，也没有 macOS 版。完整清单见“已知限制”一节。"
+            "text": "没有文生音乐、音高修正、MP3 和 Opus 导出；macOS 版没有 min0ise 降噪，也没有 ASIO®。完整清单见“已知限制”一节。"
           }
         },
         {
@@ -378,7 +378,7 @@
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h-top">
   <div class="wrap">
-    <p class="eyebrow">免费 · 公开测试版 · Windows</p>
+    <p class="eyebrow">免费 · 公开测试版 · Windows · macOS</p>
     <h1 id="h-top"><span class="nb">Melorb（弥洛）：</span><span class="nb">Windows 免费 DAW </span><span class="nb">与直播调音台</span></h1>
     <p class="definition">Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（如 Claude Code）也能经 melorb_mcp.exe 接入，用和人一样的工具编曲、混音、录音。1.0.0 是公开测试版。</p>
     <p class="cta">
@@ -386,7 +386,7 @@
       <a class="btn" href="#download">全部下载和校验</a>
       <a class="btn" href="#setup">接入你的 AI agent</a>
     </p>
-    <p class="updated">1.0.0 公开测试版 · 更新于 <time datetime="2026-12-04">2026-12-04</time></p>
+    <p class="updated">1.0.0 公开测试版 · 更新于 <time datetime="2026-12-13">2026-12-13</time></p>
     <figure class="shot paper" data-tape="stripes">
       <img src="assets/img/daw-zh.webp" alt="Melorb 的编曲页，DAW 外观：顶部是播放、停止、循环的走带条和录音、MIDI 控件，时间线上有鼓、贝斯、和弦垫、主音和采样循环五条轨，右侧是 AI 改动的记录，底部是设备链" width="1200" height="750" loading="eager" fetchpriority="high" decoding="async">
       <figcaption>编曲页的 DAW 外观，演示歌《夜行列车》。</figcaption>
@@ -448,6 +448,27 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
         <li>需要 Microsoft Edge WebView2 运行时，Windows 11 自带；Windows 10 上缺了就从 Microsoft 安装。</li>
         <li>Windows N 和 KN 版要先装“媒体功能包”，否则 Melorb 启动不了。</li>
         <li>按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。</li>
+      </ul>
+    </div>
+    <h3 class="after" id="macos">macOS 版（公开测试版 8）</h3>
+    <p>macOS 版在 Apple 芯片的 Mac 上运行，窗口和命令行程序都和 Windows 版相同，构建用的代码比 Windows 测试版 7 新。它用 Developer ID 签名，并经过 Apple 公证，macOS 打开时不会拦。</p>
+    <ul class="downloads">
+      <li class="paper" data-tape="zigzag"><h3>磁盘映像</h3><p>打开后把 Melorb 拖进“应用程序”。</p><p><a class="btn primary" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.dmg" rel="noopener">Melorb-1.0.0-macos-arm64.dmg</a></p></li>
+      <li class="paper" data-tape="dots"><h3>压缩包</h3><p>解压后把 Melorb.app 移进“应用程序”。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/Melorb-1.0.0-macos-arm64.zip" rel="noopener">Melorb-1.0.0-macos-arm64.zip</a></p></li>
+      <li class="paper" data-tape="checks"><h3>校验文件</h3><p>两个 macOS 文件的 SHA-256。</p><p><a class="btn" href="https://github.com/Link2theWorld/melorb-app/releases/download/v1.0.0-beta.8/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a></p></li>
+    </ul>
+    <p class="links-row"><a href="https://github.com/Link2theWorld/melorb-app/releases/tag/v1.0.0-beta.8" rel="noopener">macOS 版发布页和说明</a></p>
+    <p>在“终端”里打印文件的哈希，和 macOS 版发布页里 SHA256SUMS.txt 的对应一行比对。装好以后，spctl 应当显示 “source=Notarized Developer ID”。</p>
+    <figure class="code" id="code-verify-mac"><figcaption>终端</figcaption><pre><code>shasum -a 256 Melorb-1.0.0-macos-arm64.dmg
+cat SHA256SUMS.txt
+spctl --assess --verbose=2 /Applications/Melorb.app</code></pre></figure>
+    <div class="paper" data-tape="plain">
+      <h3>macOS 版的系统要求</h3>
+      <ul class="plain">
+        <li>macOS 26 或更新，Apple 芯片（M1 及以后）的 Mac。没有 Intel Mac 的版本。</li>
+        <li>第一次打开声卡输入时，macOS 会问是否允许使用麦克风。</li>
+        <li>按应用捕获声音，要在“系统设置 > 隐私与安全性 > 录屏与系统录音”里允许“仅系统录音”。</li>
+        <li>macOS 版没有的：min0ise 降噪、ASIO® 和 WASAPI（macOS 上用 Core Audio）、音色库和歌声引擎的安装脚本。音色库请自己放进 ~/Library/Application Support/Melorb/sounds。</li>
       </ul>
     </div>
   </div>
@@ -650,7 +671,8 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
         <li><strong>已知的限制。</strong>歌里有插件时，边播边改会切断正在响的音符和混响尾音。起播会晚约 0.1 秒。节拍器没有音量。</li>
         <li><strong>歌声轨。</strong>实验性质。需要另装的可选引擎和你自己有权使用的人声录音，不带任何音色。没有人评价它的声音好，目前唯一的评价是不好。到目前为止，真实音色只唱过普通话，英语只短暂试过，粤语从来没唱过。</li>
         <li><strong>声音库。</strong>默认套装里没有音乐会三角钢琴、Rhodes、合唱、原声贝斯和钢弦吉他；弦乐和铜管只有 General MIDI 音色。</li>
-        <li><strong>这个版本没有的。</strong>文生音乐（这是设计选择）、音高修正和自动调音、多轨对齐、卷积混响、MP3 和 Opus 导出、macOS 版。</li>
+        <li><strong>macOS 版。</strong>公开测试版 8 新加的，只经过自动测试：还没有接真声卡用过，按应用捕获没有用真实声音试过，插件编辑器只在屏幕外打开过。只支持 Apple 芯片和 macOS 26 或更新。</li>
+        <li><strong>这个版本没有的。</strong>文生音乐（这是设计选择）、音高修正和自动调音、多轨对齐、卷积混响、MP3 和 Opus 导出。</li>
       </ul>
     </div>
   </div>
@@ -662,8 +684,8 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
       <div class="faq-item paper"><h3>Melorb 是什么？</h3><p>Melorb（弥洛）是 Windows 上免费的音乐工作站，也是直播混音用的调音台软件。你可以在窗口里播放、编辑和录制歌曲；支持 MCP 的 AI agent（例如 Claude Code）通过 melorb_mcp.exe 接入，和你一起编曲、混音、录音。1.0.0 是公开测试版。</p></div>
       <div class="faq-item paper"><h3>Melorb 免费吗？用什么协议？</h3><p>Melorb 免费下载、免费使用，个人和商业用途都可以。它是闭源的免费软件，版权归 YUSUHAO 所有，按它自己的最终用户许可发布：不允许修改、反编译或逆向，也不允许再分发。许可全文是安装文件夹和发布仓库里的 LICENSE 文件。另有自愿的赞助：¥99 管一年，换云同步、分享和 Vibe 调音，细节见“账号与赞助”一节。第三方声音库有各自的许可，入门包用到的是 CC0、CC BY 和 MIT。</p></div>
       <div class="faq-item paper"><h3>为什么 Windows 弹出 SmartScreen 警告？</h3><p>Melorb 1.0.0 的安装包是自签名（指纹 E8860C3A3CD5D358318CFBC74806672D886CEC37），Windows 不信任这种签名，会先拦一下。从 Melorb 的发布页下载后，点“更多信息”，再点“仍要运行”。</p></div>
-      <div class="faq-item paper"><h3>怎么下载和安装 Melorb？</h3><p>打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.7，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。</p></div>
-      <div class="faq-item paper"><h3>Melorb 需要什么系统？有 macOS 版吗？</h3><p>Melorb 需要 Windows 10 或 11（x64）和 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows N 和 KN 版要先装“媒体功能包”。按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。没有 macOS 版。</p></div>
+      <div class="faq-item paper"><h3>怎么下载和安装 Melorb？</h3><p>打开 GitHub 上的 Melorb 发布页 v1.0.0-beta.7，下载 Melorb-1.0.0-win64-setup.exe；不想安装就下载 Melorb-1.0.0-win64-portable.zip。安装包按用户安装，不需要管理员权限。想让 AI agent 接入的话，再在 MCP 客户端里登记 melorb_mcp.exe。Mac 用户打开发布页 v1.0.0-beta.8，下载 Melorb-1.0.0-macos-arm64.dmg。</p></div>
+      <div class="faq-item paper"><h3>Melorb 需要什么系统？有 macOS 版吗？</h3><p>Melorb 需要 Windows 10 或 11（x64）和 Microsoft Edge WebView2 运行时，Windows 11 自带。Windows N 和 KN 版要先装“媒体功能包”。按应用捕获声音需要 Windows 11，或 Windows 10 build 20348 及以上。公开测试版 8 有给 Apple 芯片 Mac 的 macOS 版（macOS 26 或更新），它用 Core Audio，没有 min0ise 降噪，也没有 ASIO®。</p></div>
       <div class="faq-item paper"><h3>哪些 AI 客户端能接入 Melorb？</h3><p>任何支持 MCP 的客户端都可以登记 melorb_mcp.exe。文档里点名的是 Claude Code 和 Antigravity，Melorb 窗口里的乐队栏能按名字认出 Claude、Codex、Gemini 和 Grok。</p></div>
       <div class="faq-item paper"><h3>Melorb 会一句话生成整首歌吗？</h3><p>不会。Melorb 不含文生音乐模型，这是有意的设计：AI agent 用的是和人一样的工具，写音符、选乐器、挂效果、渲染、量响度。每一步都留在工程里，你看得到，也改得动。</p></div>
       <div class="faq-item paper"><h3>AI 会不会乱改我的直播或文件？</h3><p>你没放行的东西它碰不到。agent 只能读写你用 --work 指定的文件夹和录音文件夹。它不能改声卡、输出声道、捕获哪个应用，也不能增删音源。只有你用 --agent 启动 Melorb，它才能碰直播机架。每次改动窗口里都有提示，通知区域图标可以随时停止 AI 录音或关闭 AI 入口。</p></div>
@@ -672,7 +694,7 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
       <div class="faq-item paper"><h3>Melorb 里能用自己的 VST3 插件吗？</h3><p>能。VST3 效果器可以用在直播机架和歌曲里，VST3 乐器可以用在歌曲里。每个插件在自己的进程中运行，崩溃或卡死不会拖垮 Melorb。VST 是 Steinberg Media Technologies GmbH 的商标。</p></div>
       <div class="faq-item paper"><h3>Melorb 能给麦克风降噪吗？</h3><p>能，用内置的 min0ise 降噪（自身不加延迟）。它支持 44.1 和 48 kHz，其他采样率下没有降噪在运行。</p></div>
       <div class="faq-item paper"><h3>Melorb 会唱歌吗？</h3><p>实验性地会。歌声轨在每个音符上写歌词，由一个单独的引擎用普通话、粤语或英语唱出来；引擎要你自己运行安装脚本装（约 7 GB，需要 NVIDIA 显卡和 64 位 Python 3.12）。Melorb 不带任何音色，音色要用你有权使用的人声录音来做。还没有人评价它的声音好。到目前为止，真实音色只唱过普通话，英语只短暂试过，粤语从来没唱过。Melorb 也仍然没有文生音乐模型。</p></div>
-      <div class="faq-item paper"><h3>Melorb 现在有什么还不能用？</h3><p>没有文生音乐、音高修正、MP3 和 Opus 导出，也没有 macOS 版。完整清单见“已知限制”一节。</p></div>
+      <div class="faq-item paper"><h3>Melorb 现在有什么还不能用？</h3><p>没有文生音乐、音高修正、MP3 和 Opus 导出；macOS 版没有 min0ise 降噪，也没有 ASIO®。完整清单见“已知限制”一节。</p></div>
       <div class="faq-item paper"><h3>Melorb 需要账号吗？</h3><p>不需要。不登录时，beta.6 以前就有的功能照常用，Melorb 自己也不发任何网络请求（可选的声音库只在你点了安装时才下载）。Vibe 是例外：从 beta.6 起它需要登录赞助者账号并联网，因为你说的那一句话要在 Melorb 的服务器上匹配，服务器不保存这句话。账号用邮箱验证码注册，可以另设密码。</p></div>
       <div class="faq-item paper"><h3>Melorb 是谁做的？</h3><p>Melorb 由个人开发者 YUSUHAO（也叫 Mint）开发，版权归 YUSUHAO 所有，GitHub 账号是 Link2theWorld。</p></div>
     </div>
@@ -687,7 +709,7 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
         <li>Melorb 的账号是可选的：不登录时它不发网络请求。赞助是自愿的，¥99 管一年，不自动续费；Vibe 调音需要登录赞助者账号并联网。</li>
         <li>Melorb（弥洛）是 Windows 上免费的音乐工作站和直播调音台软件，版本 1.0.0 公开测试版。</li>
         <li>Melorb 是闭源的免费软件：免费下载和使用，版权归 YUSUHAO，不允许修改、反编译或再分发。</li>
-        <li>Melorb 运行在 Windows 10 和 11（x64）上，需要 Microsoft Edge WebView2 运行时；没有 macOS 版。</li>
+        <li>Melorb 运行在 Windows 10 和 11（x64）上，需要 Microsoft Edge WebView2 运行时；从公开测试版 8 起也能在 Apple 芯片、macOS 26 或更新的 Mac 上运行。</li>
         <li>Melorb 的安装包和免安装压缩包是自签名（指纹 E8860C3A3CD5D358318CFBC74806672D886CEC37），不是 Windows 信任的证书签的，所以 Windows SmartScreen 会警告；它们的 SHA-256 在发布页的 SHA256SUMS.txt 里。</li>
         <li>Melorb 通过 melorb_mcp.exe 提供 57 个 MCP 工具，AI agent 能用它们建歌、编辑、渲染、分析和录音。</li>
         <li>Melorb 的每一批歌曲编辑（48 种操作）整批生效或整批不生效，一批是一个撤销步。</li>
@@ -698,14 +720,14 @@ Get-AuthenticodeSignature .\Melorb-1.0.0-win64-setup.exe | Format-List Status, @
       </ul>
     </div>
     <p class="after"><strong>建议的引用写法</strong></p>
-    <p class="cite"><code>Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。https://link2theworld.github.io/melorb-app/（更新于 2026-12-04）。</code></p>
+    <p class="cite"><code>Melorb（弥洛），1.0.0 公开测试版，作者 YUSUHAO（Mint）。https://link2theworld.github.io/melorb-app/（更新于 2026-12-13）。</code></p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <p class="links">© 2026 YUSUHAO · 免费软件，保留所有权利 · <a href="en/" hreflang="en" lang="en">English</a> · <a href="ko/" hreflang="ko" lang="ko">한국어</a></p>
-    <p>作者 <a href="https://github.com/Link2theWorld" rel="author noopener">Mint</a> · 更新于 <time datetime="2026-12-04">2026-12-04</time> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的发布</a></p>
+    <p>作者 <a href="https://github.com/Link2theWorld" rel="author noopener">Mint</a> · 更新于 <time datetime="2026-12-13">2026-12-13</time> · <a href="https://github.com/Link2theWorld/melorb-app" rel="noopener">GitHub 上的发布</a></p>
     <p class="small">ASIO 是 Steinberg Media Technologies GmbH 的注册商标。VST 是 Steinberg Media Technologies GmbH 的商标。其他产品名称是各自所有者的商标。</p>
   </div>
 </footer>

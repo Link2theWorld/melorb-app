@@ -2,6 +2,53 @@
 
 [English](#english) · [简体中文](#简体中文) · [한국어](#한국어)
 
+## 1.0.0 public beta 8 (2026-12-13): macOS
+
+### English
+
+The eighth public beta of Melorb (tag `v1.0.0-beta.8`, a pre-release) is the first macOS version. It has only macOS files; Windows stays at public beta 7.
+
+New:
+- Melorb for macOS: `Melorb.app` for Macs with Apple silicon, macOS 26 or later, with the same window (the same pages, in macOS's own WebKit), the same 57 MCP tools and the same command-line programs as on Windows: `melorb_mcp`, `melorb_agent_host`, `melorb_backend`, and VST3 plugins in their own processes (`melorb_plugin_host`, `melorb_plugin_scanner`), all in `Melorb.app/Contents/MacOS`. Sound devices go through Core Audio; per-app capture uses Core Audio process taps and needs the "System Audio Recording Only" permission. Settings, logs and plugin lists are in `~/Library/Application Support/Melorb`, recordings in `~/Music/Melorb`, and VST3 plugins are scanned from `/Library/Audio/Plug-Ins/VST3` and `~/Library/Audio/Plug-Ins/VST3`.
+- Signed with an Apple Developer ID (`Developer ID Application: YU SUHAO (H24RQWGPPP)`) with the hardened runtime, and notarized by Apple, with the ticket stapled to the app and the disk image: macOS opens it without a warning.
+- Files: `Melorb-1.0.0-macos-arm64.dmg`, `Melorb-1.0.0-macos-arm64.zip`, `SHA256SUMS.txt`, and `fluidsynth-source-melorb-1.0.0.zip` (the FluidSynth source as used in the macOS build).
+
+Fixed (in the window pages; not yet in a Windows release): 20 small fixes. Share codes and cloud history ignore stale errors and cancelled restores; pending Vibe commands are dropped when you switch mixer scenes; automation lanes keep their selection and focus through drags, undo and edits, and a drag no longer counts as a click; the scene manager works with the keyboard; ProEQ band solo, duck-depth drags and Song mixer drags end when the pointer is lost; the mini-mode toolbar stays inside the window and clear of the window buttons; onboarding keeps focus on the app choices; export cancel stays clickable and a cancelled input calibration is ignored; audition stops when its render leaves the list; Flashback save keeps focus while its timer runs; recording file actions close when the folder changes; Go Live reports an unavailable Stream output; take comping swipes stay with the pointer they started with; stale clipboard reads no longer overwrite lyrics; Tracks send clicks survive live table updates; and the nickname draft is kept after a failed save.
+
+Not on macOS: the min0ise denoiser, ASIO® and WASAPI, and the install scripts for the sound libraries and the singer engine (put sound libraries into `~/Library/Application Support/Melorb/sounds` yourself).
+
+Known limits: the macOS version was checked with automated tests only (the C++ tests and the app's self-tests pass on macOS 26 on Apple silicon; tests that need a sound card or the singer engine were skipped). It has not been used with a real sound card, per-app capture has not been tried with real sound, and plugin editors have only been opened off screen. Everything in beta 7's limits applies too.
+
+### 简体中文
+
+Melorb 的第八个公开测试版（标签 `v1.0.0-beta.8`，预发布）是第一个 macOS 版。只有 macOS 的文件；Windows 仍是公开测试版 7。
+
+新增：
+- macOS 版：给 Apple 芯片、macOS 26 或更新的 Mac 的 `Melorb.app`。窗口（同一套页面，在 macOS 自带的 WebKit 里运行）、57 个 MCP 工具和命令行程序都和 Windows 版相同：`melorb_mcp`、`melorb_agent_host`、`melorb_backend`，以及在独立进程里运行的 VST3 插件（`melorb_plugin_host`、`melorb_plugin_scanner`），都在 `Melorb.app/Contents/MacOS` 里。声卡走 Core Audio；按应用捕获用 Core Audio 的进程采集（process tap），需要“仅系统录音”权限。设置、日志和插件列表在 `~/Library/Application Support/Melorb`，录音在 `~/Music/Melorb`，VST3 插件从 `/Library/Audio/Plug-Ins/VST3` 和 `~/Library/Audio/Plug-Ins/VST3` 扫描。
+- 用 Apple 的 Developer ID 签名（`Developer ID Application: YU SUHAO (H24RQWGPPP)`），开了 hardened runtime，并经过 Apple 公证，公证票据装订在应用和磁盘映像里：macOS 打开时不会拦。
+- 文件：`Melorb-1.0.0-macos-arm64.dmg`、`Melorb-1.0.0-macos-arm64.zip`、`SHA256SUMS.txt`，以及 `fluidsynth-source-melorb-1.0.0.zip`（macOS 版所用的 FluidSynth 源码）。
+
+修复（窗口页面里的，还没有进 Windows 的发布）：20 个小修复。分享码和云端历史不再被过期的错误和取消的恢复打扰；切换调音台场景时丢掉还没执行的 Vibe 命令；自动化曲线在拖动、撤销和编辑后保持选中和焦点，拖动不再算作点击；场景管理可以用键盘操作；ProEQ 频段独听、闪避深度的拖动和编曲调音台的拖动在指针丢失时结束；迷你模式的工具栏留在窗口里，也不挡窗口按钮；引导页的应用选择不丢焦点；导出时“取消”一直能点，取消的输入校准结果会被忽略；试听在它的渲染离开列表时停止；闪回保存在计时器更新时保持焦点；录音文件夹变化时关闭文件操作；开播时报告 Stream 输出不可用；take 划选只跟起始的指针；过期的剪贴板读取不再覆盖歌词；音轨表实时更新时发送按钮的点击不丢；资料保存失败后保留昵称草稿。
+
+macOS 版没有的：min0ise 降噪、ASIO® 和 WASAPI、音色库和歌声引擎的安装脚本（音色库请自己放进 `~/Library/Application Support/Melorb/sounds`）。
+
+已知限制：macOS 版只经过自动测试（C++ 测试和应用自检在 Apple 芯片的 macOS 26 上通过；需要声卡或歌声引擎的测试跳过了）。还没有接真声卡用过，按应用捕获没有用真实声音试过，插件编辑器只在屏幕外打开过。beta 7 的已知限制也都适用。
+
+### 한국어
+
+Melorb의 여덟 번째 공개 베타(태그 `v1.0.0-beta.8`, 사전 릴리스)는 첫 macOS 버전입니다. macOS 파일만 있고, Windows는 공개 베타 7 그대로입니다.
+
+새로운 것:
+- macOS용 Melorb: Apple 실리콘, macOS 26 이상의 Mac을 위한 `Melorb.app`. 창(같은 화면을 macOS 자체 WebKit에서 실행), MCP 도구 57개, 명령줄 프로그램이 Windows 버전과 같습니다. `melorb_mcp`, `melorb_agent_host`, `melorb_backend`, 그리고 별도 프로세스에서 도는 VST3 플러그인(`melorb_plugin_host`, `melorb_plugin_scanner`)이 모두 `Melorb.app/Contents/MacOS`에 있습니다. 오디오 장치는 Core Audio를 쓰고, 앱별 캡처는 Core Audio 프로세스 탭을 쓰며 "시스템 오디오 녹음만" 권한이 필요합니다. 설정·로그·플러그인 목록은 `~/Library/Application Support/Melorb`, 녹음은 `~/Music/Melorb`에 있고, VST3 플러그인은 `/Library/Audio/Plug-Ins/VST3`와 `~/Library/Audio/Plug-Ins/VST3`에서 찾습니다.
+- Apple Developer ID(`Developer ID Application: YU SUHAO (H24RQWGPPP)`)로 hardened runtime과 함께 서명했고, Apple의 공증을 받아 공증 티켓을 앱과 디스크 이미지에 붙였습니다. macOS가 경고 없이 엽니다.
+- 파일: `Melorb-1.0.0-macos-arm64.dmg`, `Melorb-1.0.0-macos-arm64.zip`, `SHA256SUMS.txt`, 그리고 `fluidsynth-source-melorb-1.0.0.zip`(macOS 빌드에 쓰인 FluidSynth 소스).
+
+고친 것(창 화면, 아직 Windows 릴리스에는 없음): 작은 수정 20개. 공유 코드와 클라우드 기록이 오래된 오류와 취소된 복원에 흔들리지 않습니다. 믹서 장면을 바꾸면 아직 실행되지 않은 Vibe 명령을 버립니다. 오토메이션 레인은 드래그·실행 취소·편집 뒤에도 선택과 포커스를 유지하고, 드래그를 클릭으로 세지 않습니다. 장면 관리자를 키보드로 쓸 수 있습니다. ProEQ 밴드 솔로, 더킹 깊이 드래그, 곡 믹서 드래그는 포인터를 놓치면 끝납니다. 미니 모드 도구 막대가 창 안에 머물고 창 버튼을 가리지 않습니다. 온보딩의 앱 선택에서 포커스가 사라지지 않습니다. 내보내기 중에도 취소를 누를 수 있고, 취소한 입력 보정 결과는 무시합니다. 미리 듣기는 렌더가 목록에서 빠지면 멈춥니다. 플래시백 저장은 타이머가 바뀌어도 포커스를 유지합니다. 녹음 폴더가 바뀌면 파일 작업을 닫습니다. 방송 시작 때 Stream 출력을 쓸 수 없으면 알려 줍니다. 테이크 스와이프는 처음 누른 포인터만 따릅니다. 오래된 클립보드 읽기가 가사를 덮어쓰지 않습니다. 트랙 표가 실시간으로 바뀌어도 보내기 버튼 클릭이 사라지지 않습니다. 프로필 저장에 실패해도 닉네임 초안이 남습니다.
+
+macOS에 없는 것: min0ise 노이즈 제거, ASIO®와 WASAPI, 음색 라이브러리와 노래 엔진 설치 스크립트(음색 라이브러리는 `~/Library/Application Support/Melorb/sounds`에 직접 넣으세요).
+
+알려진 한계: macOS 버전은 자동 테스트로만 확인했습니다(C++ 테스트와 앱 자체 테스트가 Apple 실리콘의 macOS 26에서 통과했고, 오디오 인터페이스나 노래 엔진이 필요한 테스트는 건너뛰었습니다). 실제 오디오 인터페이스로는 아직 써 보지 않았고, 앱별 캡처는 실제 소리로 시험하지 않았으며, 플러그인 편집기는 화면 밖에서만 열어 봤습니다. 베타 7의 알려진 한계도 모두 해당합니다.
+
 ## 1.0.0 public beta 7 (2026-12-04)
 
 ### English
